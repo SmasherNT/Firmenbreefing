@@ -683,7 +683,9 @@ class Seite:
             teile.append("Fokus: " + ", ".join(f.get("titel", "") for f in self.a["fokus"]))
         if self.a.get("personen"):
             teile.append("Gesprächspartner: " + "; ".join(p.get("name", "") + (" · " + p["position_laut_nutzer"] if p.get("position_laut_nutzer") else "") for p in self.a["personen"]))
-        badge = "Ungeprüfte Faktenbasis & Analysteninterpretation" if not self.p else B.ERGEBNIS.get(self.p.get("ergebnis"), "Geprüft") + " · Fakten & Analysteninterpretation"
+        mit_interpretation = any(self.d.get("interpretation", {}).values())
+        badge = ("Ungeprüfte Faktenbasis" if not self.p else B.ERGEBNIS.get(self.p.get("ergebnis"), "Geprüft") + " · Fakten") + (
+            " & Analysteninterpretation" if mit_interpretation else "")
         werte = {"TITLE": esc(self.firma), "DATE": esc(self.a.get("stichtag")), "SCOPE": esc(" · ".join(teile)), "BADGE": esc(badge), "TABS": tabs, "CONTENT": inhalt}
         rahmen = vorlage("briefing.html")
         seite = re.sub(r"__([A-Z]+)__", lambda m: werte.get(m[1], m[0]), rahmen)

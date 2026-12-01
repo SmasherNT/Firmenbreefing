@@ -233,7 +233,6 @@ steht. Ausnahme: `{"regel": "<id>", "grund": "Suchwege und Ergebnis, mindestens 
 | unternehmen.profil | Profil mit mindestens vier belegten Zeilen |
 | unternehmen.medien | mindestens zwei Nachrichten- oder Fachmedien |
 | personen.quellen | je Person mindestens zwei verschiedene Quellen |
-| portfolio.angebote_je_feld | je Geschäftsfeld mindestens zwei Angebote |
 | portfolio.geschaeftsbericht | mindestens ein Geschäftsbericht oder eine Investorenunterlage |
 | portfolio.medien | mindestens zwei Nachrichten- oder Fachmedien |
 | portfolio.status | höchstens die Hälfte der Angebote `nicht_belegt` |
@@ -246,6 +245,33 @@ steht. Ausnahme: `{"regel": "<id>", "grund": "Suchwege und Ergebnis, mindestens 
 | fokus.kennzahlen | je Fokus mindestens vier Kennzahlen |
 | fokus.akteure | je Fokus mindestens drei Akteure |
 | fokus.kernaussagen | je Fokus drei bis fünf Kernaussagen |
+
+Keine Mindestzahl an Angeboten je Geschäftsfeld: Aufgenommen wird nur, was es
+tatsächlich gibt. Eine ältere Ausnahme `portfolio.angebote_je_feld` meldet das
+Skript nur noch als Hinweis.
+
+## Vertiefungsrunden: `zusammenfuehren --ergaenzen`
+
+Ohne `--ergaenzen` ersetzt ein Teil ganze Kapitel bzw. Geschäftsfelder,
+Fokusthemen und Personen über `name`/`id`. Mit `--ergaenzen` bleibt alles
+Vorhandene erhalten:
+
+- Listeneinträge werden über ihren Schlüssel wiedererkannt und ergänzt, neue
+  angehängt. Schlüssel: Geschäftsfeld und Angebot `name`, Akteur `name`,
+  Beziehung `von`+`zu`+`typ`, Kennzahl `kennzahl`, Vergleichszeile
+  `akteur`+`angebot`, Kriterium `id`, Präsenz `region`, Aktivität
+  `akteur`+`land`+`ort`+`funktion`, Profilzeile `feld`, Timeline
+  `datum`+`ereignis`, Person `name`, Fokus `id`, Fokus-Akteur `akteur`.
+- Claim-Listen werden vereinigt, Lücken und Ausnahmen ergänzt.
+- Einfache Werte (z. B. `status_stufe`, `status`) ersetzt der neue Wert, wenn
+  er nicht leer ist. Darum ein bestehendes Angebot nur mit Namen, geänderten
+  Feldern und neuen Claims schicken.
+- Die Interpretation wird je Block ersetzt, wie ohne `--ergaenzen`.
+- Entfernen geht nur ohne `--ergaenzen` (ganzes Kapitel neu) bzw. für Claims
+  über `entfernen`.
+
+Das Skript meldet, welche Einträge neu sind. `stand` zeigt den Überblick, die
+nächsten freien Claim-IDs, Lücken, Ausnahmen und Hinweise.
 
 ## pruefung (nur Prüf-Agent)
 

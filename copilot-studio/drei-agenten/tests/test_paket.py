@@ -95,11 +95,24 @@ class Validierung(unittest.TestCase):
 
     def test_mindestregel_und_ausnahme(self):
         d = recherche()
+        d["inhalt"]["cluster"]["beziehungen"] = d["inhalt"]["cluster"]["beziehungen"][:2]
+        self.assertTrue(any("cluster.beziehungen" in f for f in self.fehler(d)))
+        d["inhalt"]["cluster"]["ausnahmen"] = [{"regel": "cluster.beziehungen", "grund": "Nur zwei Beziehungen öffentlich belegt; Register, Bericht und Medien durchsucht."}]
+        self.assertFalse(any("cluster.beziehungen" in f for f in self.fehler(d)))
+
+    def test_keine_mindestzahl_an_angeboten_je_feld(self):
+        d = recherche()
         d["inhalt"]["portfolio"]["felder"][0]["angebote"] = d["inhalt"]["portfolio"]["felder"][0]["angebote"][:1]
         d["interpretation"]["reife"] = [r for r in d["interpretation"]["reife"] if r["angebot"] != "HT-200"]
-        self.assertTrue(any("portfolio.angebote_je_feld" in f for f in self.fehler(d)))
+        self.assertFalse(any("Geschäftsfeld" in f and "Mindestregel" in f for f in self.fehler(d)))
+        self.assertNotIn("portfolio.angebote_je_feld", B.REGELN)
+
+    def test_ausnahme_zu_entfallener_regel_ist_nur_hinweis(self):
+        d = recherche()
         d["inhalt"]["portfolio"]["ausnahmen"] = [{"regel": "portfolio.angebote_je_feld", "grund": "Das Geschäftsfeld umfasst laut Geschäftsbericht nur ein Produkt."}]
-        self.assertEqual(self.fehler(d), [])
+        fehler, hinweise = B.validieren(d)
+        self.assertEqual(fehler, [])
+        self.assertTrue(any("kann entfallen" in h for h in hinweise))
 
     def test_kurze_ausnahme_und_unbekannte_regel(self):
         d = recherche()
@@ -246,6 +259,9 @@ class Html(unittest.TestCase):
         d["inhalt"].pop("unternehmen")
         d["claims"] = [c for c in d["claims"] if c["id"].startswith("P")]
         s = H.rendern(d)
+        self.assertIn("Ungeprüfte Faktenbasis<", s)
+        self.assertNotIn("Ungeprüfte Faktenbasis &amp; Analysteninterpretation", s)
+        self.assertIn("Ungeprüfte Faktenbasis &amp; Analysteninterpretation", H.rendern(recherche()))
         self.assertIn("Modulauftrag: Portfolio", s)
         self.assertIn('id="briefing-portfolio"', s)
         self.assertNotIn('id="executive-summary"', s)
@@ -259,6 +275,80 @@ class Html(unittest.TestCase):
             self.assertEqual(H.main(["--daten", pfad, "--out", os.path.join(t, "b.html")]), 0)
             self.assertEqual(B.main(["validieren", "--daten", pfad]), 0)
 
+
+
+class Vertiefungsrunde(unittest.TestCase):
+    """Agent 1 vertieft einen fertigen Stand mehrfach mit --ergaenzen; nichts geht verloren."""
+
+    def teil(self, feld, angebote, claims, quellen):
+        return {"quellen": quellen, "claims": claims, "inhalt": {"portfolio": {"felder": [{"name": feld, "angebote": angebote}]}}}
+
+    def setUp(self):
+        self.d = recherche()
+        self.feld = self.d["inhalt"]["portfolio"]["felder"][0]
+        self.vorher = [a["name"] for a in self.feld["angebote"]]
+        self.naechste = B.naechste_ids(self.d)["P"]
+        q = [{"id": "Q1", "url": "https://example.com/neu-%s" % self.naechste, "titel": "Neue Quelle", "typ": "fachmedien",
+              "datum": "2026-11-01", "geoeffnet": True}]
+        c = [{"id": self.naechste, "aussage": "Neues Angebot laut Fachmedium.", "quellen": ["Q1"], "stufe": "A",
+              "belegstelle": "Absatz 1", "status": "vorgestellt", "ursprung": "medien"}]
+        erstes = self.vorher[0]
+        self.teil_neu = self.teil(self.feld["name"], [
+            {"name": "Neues System Z", "anwendung": "Test", "eigenschaften": "Test", "status_stufe": "prototyp",
+             "status": "Prototyp laut Fachmedium, 2026-11", "claims": [self.naechste]},
+            {"name": erstes, "status": "Neuer Beleg laut Fachmedium, 2026-11", "claims": [self.naechste]}], c, q)
+
+    def test_ergaenzen_behaelt_vorhandenes_und_meldet_neues(self):
+        d, meldung = B.zusammenfuehren(self.d, self.teil_neu, ergaenzen_modus=True)
+        namen = [a["name"] for a in d["inhalt"]["portfolio"]["felder"][0]["angebote"]]
+        self.assertEqual(namen, self.vorher + ["Neues System Z"])
+        erstes = d["inhalt"]["portfolio"]["felder"][0]["angebote"][0]
+        self.assertIn(self.naechste, erstes["claims"])
+        self.assertTrue(erstes.get("status_stufe") and erstes.get("anwendung"))
+        self.assertEqual(erstes["status"], "Neuer Beleg laut Fachmedium, 2026-11")
+        self.assertIn("portfolio.felder.angebote +1 (Neues System Z)", meldung)
+
+    def test_ohne_ergaenzen_wird_das_feld_ersetzt(self):
+        d, _ = B.zusammenfuehren(self.d, self.teil_neu)
+        self.assertEqual(len(d["inhalt"]["portfolio"]["felder"][0]["angebote"]), 2)
+
+    def test_zweite_runde_ohne_neues(self):
+        d, _ = B.zusammenfuehren(self.d, self.teil_neu, ergaenzen_modus=True)
+        vorher = json.dumps(d, sort_keys=True)
+        d, meldung = B.zusammenfuehren(d, copy.deepcopy(self.teil_neu), ergaenzen_modus=True)
+        self.assertIn("neu im Inhalt: nichts", meldung)
+        self.assertEqual(json.dumps(d, sort_keys=True), vorher)
+
+    def test_ergaenzen_mit_neuer_beziehung_und_pruefer(self):
+        d = geprueft()
+        akteur = d["inhalt"]["cluster"]["akteure"][0]["name"]
+        anzahl = len(d["inhalt"]["cluster"]["beziehungen"])
+        cid = B.naechste_ids(d)["C"]
+        teil = {"quellen": [{"id": "Q1", "url": "https://example.com/kooperation", "titel": "Kooperation", "typ": "pressemitteilung",
+                             "datum": "2026-11-02", "geoeffnet": True}],
+                "claims": [{"id": cid, "aussage": "Kooperation vereinbart.", "quellen": ["Q1"], "stufe": "A", "belegstelle": "Absatz 1",
+                            "status": "vereinbart", "ursprung": "unternehmen"}],
+                "inhalt": {"cluster": {"beziehungen": [{"von": d["auftrag"]["kurzname"], "zu": akteur, "typ": "Kooperation",
+                                                        "art": "direkt", "datum": "2026-11", "gegenstand": "Test", "claims": [cid]}]}}}
+        d, meldung = B.zusammenfuehren(d, teil, pruefer=True, ergaenzen_modus=True)
+        self.assertEqual(len(d["inhalt"]["cluster"]["beziehungen"]), anzahl + 1)
+        self.assertTrue(d.get("pruefung"))
+        self.assertTrue(any(x.get("id") == cid and x.get("art") == "ergaenzt" for x in d["pruefung"]["aenderungen"]))
+
+    def test_stand_zeigt_felder_ids_und_hinweise(self):
+        text = B.stand(self.d)
+        self.assertIn("nächste freie IDs: ", text)
+        self.assertIn(self.naechste, text)
+        self.assertIn("%s (%d): " % (self.feld["name"], len(self.vorher)), text)
+
+    def test_kommandozeile_stand_und_ergaenzen(self):
+        with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()) as out:
+            pd, pt = os.path.join(t, "d.json"), os.path.join(t, "t.json")
+            B.speichere(pd, self.d)
+            B.speichere(pt, self.teil_neu)
+            self.assertEqual(B.main(["zusammenfuehren", "--daten", pd, "--teil", pt, "--ergaenzen"]), 0)
+            self.assertEqual(B.main(["stand", "--daten", pd]), 0)
+        self.assertIn("Neues System Z", out.getvalue())
 
 
 class Paket(unittest.TestCase):

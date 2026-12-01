@@ -18,5 +18,5 @@ fokusthema, interpretation
 
 - Briefing zu [Firma], Fokus: [Thema], Gesprächspartner: [Name], [Position]
 - Nur Portfolio zu [Firma]
-- weiter
+- weiter (setzt fort oder startet eine Vertiefungsrunde, wenn alles fertig ist)
 - Korrekturen aus der geprüften Datei umsetzen

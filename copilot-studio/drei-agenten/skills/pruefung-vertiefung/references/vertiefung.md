@@ -22,10 +22,13 @@ wie der Recherche-Agent.
 - Neue Claims bekommen die nächste freie Nummer je Präfix. Das Skript markiert
   sie im Prüfermodus als `herkunft: vertiefung` und protokolliert sie.
 - Neue Inhalte in die bestehenden Kapitel einfügen, z. B. weitere Angebote,
-  Beziehungen, Vergleichszeilen, Fokus-Kennzahlen. Portfolio-Geschäftsfelder
-  werden einzeln ersetzt; andere Kapitel ganz, also vorher den aktuellen Stand
-  übernehmen und erweitern.
-- Zusammenführen immer mit `--pruefer`, bei geänderten IDs mit `--ersetzen`.
+  Beziehungen, Vergleichszeilen, Fokus-Kennzahlen. Dafür mit
+  `--ergaenzen --pruefer` zusammenführen: Vorhandenes bleibt erhalten, der Teil
+  enthält nur Neues und Geändertes (siehe datenformat.md, Vertiefungsrunden).
+- Nur zum Entfernen oder Umbauen ganzer Einträge ohne `--ergaenzen`; dann das
+  vollständige Kapitel bzw. Geschäftsfeld schicken.
+- Zusammenführen immer mit `--pruefer`, bei geänderten Claim-IDs mit `--ersetzen`.
+- Keine Mindestzahl an Angeboten je Geschäftsfeld; nie auffüllen.
 - Urteil für neue Claims: `neu_aus_vertiefung`, mit `beleg` und `begruendung`.
 - Danach abhängige Interpretationen nach ableitungspruefung.md anpassen.
 - Ergebnis je Bereich in `pruefung.vertiefung`: `{"bereich": "…", "ergebnis": "…"}`.

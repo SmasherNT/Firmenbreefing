@@ -21,9 +21,13 @@ Namen anbietet. **Ein Geschäftsfeld oder eine Division ist nie ein Angebot.**
 | Geschäftsfeld „Fahrzeuge“, Angebot „Militärfahrzeuge“ | Angebote „Radpanzer E“, „Schützenpanzer F“, „Logistik-Lkw G“ |
 | Status „aktuelles Portfolio laut Hersteller“ | Stufe `serie`, Status „Serienfertigung laut Geschäftsbericht 2025, S. 34“ |
 
-Je Geschäftsfeld die wichtigsten Angebote, in der Regel drei bis acht, mindestens
-zwei. Wichtig heißt: im Geschäftsbericht oder auf der Website hervorgehoben, mit
-Aufträgen oder Lieferungen in den Medien, oder für die Fokusthemen relevant.
+Je Geschäftsfeld alle wesentlichen Angebote, die es tatsächlich gibt. Es gibt
+**keine Mindestzahl**: Hat ein Feld nur ein Angebot, bleibt es bei einem. Nie
+auffüllen, nie eine Division oder Variante künstlich als weiteres Angebot führen.
+Wesentlich heißt: im Geschäftsbericht, in der Investorenpräsentation oder auf der
+Website hervorgehoben, mit Aufträgen oder Lieferungen in den Medien, oder für die
+Fokusthemen relevant. Abgleich: Jede Produktfamilie, die das Unternehmen dort
+selbst nennt, gehört hinein, oder die Lücken nennen, warum nicht.
 Keine vollständige Artikelliste. Varianten getrennt führen, wenn Funktion oder
 Stand wesentlich abweichen; eine Plattformreife gilt nicht für neue Varianten.
 
@@ -76,6 +80,11 @@ weder technische Überlegenheit noch Serienreife.
    eine Ausnahme mit Suchumfang eintragen (siehe briefing-grundlagen).
 4. Bei vielen Geschäftsfeldern nach zwei bis drei Feldern Zwischenstand ausgeben
    und um „weiter“ bitten. Lieber vollständig in mehreren Runden als flach in einer.
+5. **Vertiefungsrunde** (Portfolio schon fertig): mit `stand` beginnen. Suchen,
+   was fehlt: weitere Produktfamilien aus Geschäftsbericht, Investorenpräsentation
+   und Produktübersicht; datierte Statusbelege, wo `stand` „Status ohne datierten
+   Beleg“ meldet; neuere Aufträge und Lieferungen in den Medien. Nur Neues und
+   Geändertes in den Teil, Zusammenführen mit `--ergaenzen`.
 
 ## 5 Claims
 

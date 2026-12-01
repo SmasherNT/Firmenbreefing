@@ -108,11 +108,16 @@ zusammen. Regeln für Teile:
   Fokusthemen und Personen werden einzeln über `id` bzw. `name` ersetzt,
   Portfolio-Geschäftsfelder einzeln über `name`; Lücken und Ausnahmen im
   Portfolio werden ergänzt.
+- **Vertiefungsrunde** auf einem fertigen Stand: immer mit `--ergaenzen`. Dann
+  bleibt alles Vorhandene erhalten; der Teil enthält nur Neues und Geändertes.
+  Ohne `--ergaenzen` gingen nicht mitgeschickte Angebote eines Felds verloren.
 
 ## Mindestregeln und Ausnahmen
 
-Das Skript prüft je Kapitel einen Mindestumfang, z. B. mindestens zwei Angebote je
-Geschäftsfeld, ein Geschäftsbericht im Portfolio, zwei Medienquellen je Kapitel.
+Das Skript prüft je Kapitel einen Mindestumfang, z. B. ein Geschäftsbericht im
+Portfolio, zwei Medienquellen je Kapitel, drei Beziehungen im Cluster. Für die
+Zahl der Angebote je Geschäftsfeld gibt es keine Mindestzahl.
+Mindestregeln sind Untergrenzen, keine Zielgrößen.
 Die Liste zeigt `python3 scripts/briefing.py regeln`; Details in references/datenformat.md.
 
 - Ein Fehler zu einer Mindestregel heißt: **weiter recherchieren**, nicht abschwächen.
@@ -137,6 +142,8 @@ python3 scripts/briefing.py version
 python3 scripts/briefing.py regeln
 python3 scripts/briefing.py zusammenfuehren --daten briefing-daten.json --teil teil-portfolio.json
 python3 scripts/briefing.py zusammenfuehren --daten briefing-daten.json --teil korrektur.json --ersetzen
+python3 scripts/briefing.py stand --daten briefing-daten.json
+python3 scripts/briefing.py zusammenfuehren --daten briefing-daten.json --teil teil-vertiefung-2.json --ergaenzen
 python3 scripts/briefing.py zusammenfuehren --daten briefing-daten.json --teil pruefung.json --ersetzen --pruefer
 python3 scripts/briefing.py validieren --daten briefing-daten.json
 python3 scripts/briefing.py auswerten --daten briefing-daten.json
@@ -147,6 +154,9 @@ python3 scripts/briefing.py extrahieren --html briefing.html --out briefing-date
 
 - Der erste `zusammenfuehren` legt `briefing-daten.json` an; der erste Teil
   braucht dann den Block `auftrag`.
+- `stand` zeigt kompakt, was da ist: Angebote je Feld mit Stufe, Zahl der
+  Beziehungen, Kennzahlen usw., nächste freie Claim-IDs, Lücken, Ausnahmen,
+  Fehler und Hinweise. Damit beginnt jede Vertiefungsrunde.
 - **Fehler** der Validierung sofort beheben. Ein Fehler zu einer
   **Mindestregel** heißt: weiter recherchieren. **Hinweise** beheben, wenn sie
   einen echten Mangel zeigen.

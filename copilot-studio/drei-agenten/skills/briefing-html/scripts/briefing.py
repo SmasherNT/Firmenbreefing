@@ -15,7 +15,7 @@ Die HTML erzeugt ausschließlich der Skill briefing-html (Agent 3).
 """
 import argparse, calendar, datetime, json, os, re, sys
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 SCHEMA = "firmenbriefing/2"
 FACT_RE = re.compile(r"^(T|H|P|C|M|F_[A-Za-z0-9-]+_)\d+$")
 INTERP_RE = re.compile(r"^[IS][A-Za-z0-9_-]*$")
@@ -63,7 +63,6 @@ REGELN = {
     "unternehmen.profil": "Das Profil hat mindestens vier belegte Zeilen.",
     "unternehmen.medien": "Firmenbasis nutzt mindestens zwei Nachrichten- oder Fachmedien.",
     "personen.quellen": "Je Person mindestens zwei verschiedene Quellen.",
-    "portfolio.angebote_je_feld": "Jedes Geschäftsfeld hat mindestens zwei Angebote (Produktfamilien oder Systeme).",
     "portfolio.geschaeftsbericht": "Das Portfolio stützt sich auf mindestens einen Geschäftsbericht oder eine Investorenunterlage.",
     "portfolio.medien": "Das Portfolio nutzt mindestens zwei Nachrichten- oder Fachmedien zur Gegenrecherche.",
     "portfolio.status": "Höchstens die Hälfte der Angebote hat den Status „nicht_belegt“.",
@@ -76,6 +75,21 @@ REGELN = {
     "fokus.kennzahlen": "Je Fokusthema mindestens vier Kennzahlen.",
     "fokus.akteure": "Je Fokusthema mindestens drei Akteure.",
     "fokus.kernaussagen": "Je Fokusthema drei bis fünf Kernaussagen.",
+}
+# Regeln früherer Versionen; Ausnahmen dazu sind kein Fehler mehr.
+ENTFALLEN = {"portfolio.angebote_je_feld": "Keine Mindestzahl an Angeboten je Geschäftsfeld mehr; nur aufnehmen, was es gibt."}
+# --ergaenzen erkennt Listeneinträge über diese Felder wieder (Pfad ab inhalt, ohne Indizes).
+ERGAENZEN_SCHLUESSEL = {
+    "unternehmen.profil": ("feld",), "unternehmen.timeline": ("datum", "ereignis"),
+    "personen": ("name",), "personen.snapshot": ("feld",), "personen.werdegang": ("organisation", "rolle", "zeitraum"),
+    "personen.verantwortung": ("titel",), "personen.fachprofil": ("titel",), "personen.medien": ("titel", "datum"),
+    "portfolio.felder": ("name",), "portfolio.felder.angebote": ("name",), "portfolio.felder.angebote.abschnitte": ("titel",),
+    "cluster.akteure": ("name",), "cluster.berichte": ("bericht",), "cluster.beziehungen": ("von", "zu", "typ"),
+    "markt.kennzahlen": ("kennzahl",), "markt.vergleich.kriterien": ("id",), "markt.vergleich.zeilen": ("akteur", "angebot"),
+    "markt.praesenz": ("region",), "markt.praesenz.aktivitaeten": ("akteur", "land", "ort", "funktion"),
+    "fokus": ("id",), "fokus.kennzahlen": ("kennzahl",), "fokus.akteure": ("akteur",),
+    "fokus.entwicklungen": ("datum", "ereignis"), "fokus.kernaussagen": ("titel",), "fokus.segmente": ("titel",),
+    "fokus.fragen": ("frage",),
 }
 
 
@@ -129,12 +143,63 @@ def protokolliere(haupt, eintrag):
     p.setdefault("aenderungen", []).append(eintrag)
 
 
-def zusammenfuehren(haupt, teil, ersetzen=False, pruefer=False):
+def _wiedererkennung(pfad, eintrag):
+    felder = ERGAENZEN_SCHLUESSEL.get(pfad) or (("regel",) if pfad.endswith("ausnahmen") else None)
+    if felder and isinstance(eintrag, dict) and any(eintrag.get(f) not in (None, "") for f in felder):
+        return tuple(str(eintrag.get(f, "")).strip().lower() for f in felder)
+    return None
+
+
+def beschriftung(eintrag):
+    if eintrag.get("von") and eintrag.get("zu"):
+        return "%s → %s" % (eintrag["von"], eintrag["zu"])
+    for k in ("name", "akteur", "kennzahl", "titel", "ereignis", "feld", "region", "frage", "id", "regel"):
+        if eintrag.get(k):
+            return str(eintrag[k])[:60]
+    return "Eintrag"
+
+
+def ergaenzen(alt, neu, pfad, neu_eintraege):
+    """Fügt neu in alt ein, ohne Vorhandenes zu löschen.
+
+    Listeneinträge werden über ERGAENZEN_SCHLUESSEL wiedererkannt und rekursiv ergänzt, neue angehängt;
+    Claim-Listen werden vereinigt; einfache Werte ersetzt der neue Wert, wenn er nicht leer ist.
+    """
+    if isinstance(alt, dict) and isinstance(neu, dict):
+        for k, v in neu.items():
+            unter = "%s.%s" % (pfad, k) if pfad else k
+            if k not in alt:
+                alt[k] = v
+            elif v not in (None, "", [], {}):
+                alt[k] = ergaenzen(alt[k], v, unter, neu_eintraege)
+        return alt
+    if isinstance(alt, list) and isinstance(neu, list):
+        index = {}
+        for i, x in enumerate(alt):
+            w = _wiedererkennung(pfad, x)
+            if w is not None:
+                index[w] = i
+        for x in neu:
+            w = _wiedererkennung(pfad, x)
+            if w is not None and w in index:
+                alt[index[w]] = ergaenzen(alt[index[w]], x, pfad, neu_eintraege)
+            elif x not in alt:
+                alt.append(x)
+                if w is not None:
+                    index[w] = len(alt) - 1
+                if isinstance(x, dict):
+                    neu_eintraege.append((pfad, beschriftung(x)))
+        return alt
+    return alt if neu in (None, "") else neu
+
+
+def zusammenfuehren(haupt, teil, ersetzen=False, pruefer=False, ergaenzen_modus=False):
     """Führt einen Teil in die Arbeitsdaten ein.
 
     pruefer=True: Agent 2 korrigiert und vertieft. Die Prüfung bleibt erhalten, jede Änderung
     an Claims wird automatisch protokolliert. Ohne pruefer veraltet eine vorhandene Prüfung,
     sobald sich Inhalte ändern, und wird entfernt.
+    ergaenzen_modus=True (Vertiefungsrunde): Inhalte werden eingefügt statt ersetzt; Vorhandenes bleibt.
     """
     if haupt is None:
         if "auftrag" not in teil:
@@ -208,8 +273,14 @@ def zusammenfuehren(haupt, teil, ersetzen=False, pruefer=False):
                                       "beleg": "", "grund": teil.get("entfernen_grund", "nicht belegt")})
             entfernt += 1
         haupt["claims"] = [c for c in haupt["claims"] if c["id"] not in weg]
+    neu_eintraege = []
     for k, v in teil.get("inhalt", {}).items():
-        if k in ("fokus", "personen") and isinstance(v, list):
+        if ergaenzen_modus and k in haupt["inhalt"]:
+            haupt["inhalt"][k] = ergaenzen(haupt["inhalt"][k], v, k, neu_eintraege)
+        elif ergaenzen_modus:
+            haupt["inhalt"][k] = v
+            neu_eintraege.append((k, "Kapitel neu"))
+        elif k in ("fokus", "personen") and isinstance(v, list):
             schluessel = "id" if k == "fokus" else "name"
             liste = haupt["inhalt"].setdefault(k, [])
             for eintrag in v:
@@ -242,6 +313,12 @@ def zusammenfuehren(haupt, teil, ersetzen=False, pruefer=False):
     haupt["phasen"].update(teil.get("phasen", {}))
     meldung = "%d Quellen neu, %d mit vorhandenen zusammengeführt, %d Claims neu, %d ersetzt, %d entfernt" % (
         neu_q, alt_q, neu_c, ersetzt, entfernt)
+    if ergaenzen_modus:
+        gruppen = {}
+        for pfad, name in neu_eintraege:
+            gruppen.setdefault(pfad, []).append(name)
+        meldung += "; neu im Inhalt: " + ("; ".join("%s +%d (%s)" % (pfad, len(n), ", ".join(n[:8]) + (" …" if len(n) > 8 else ""))
+                                                   for pfad, n in gruppen.items()) or "nichts")
     if hatte_pruefung and not pruefer and any(teil.get(k) for k in ("quellen", "claims", "inhalt", "interpretation", "entfernen")):
         haupt.pop("pruefung", None)
         meldung += "; vorhandene Prüfung entfernt, weil sich Inhalte geändert haben – bitte erneut prüfen lassen"
@@ -271,6 +348,65 @@ def zusammenfuehren(haupt, teil, ersetzen=False, pruefer=False):
         haupt["pruefung"].pop("ergebnis", None)
         haupt["pruefung"].pop("auswertung", None)
     return haupt, meldung
+
+
+def naechste_ids(daten):
+    hoechste = {}
+    for c in daten.get("claims", []):
+        m = re.match(r"^(T|H|P|C|M|F_[A-Za-z0-9-]+_)(\d+)$", str(c.get("id", "")))
+        if m:
+            hoechste[m.group(1)] = max(hoechste.get(m.group(1), 0), int(m.group(2)))
+    return {k: "%s%d" % (k, n + 1) for k, n in sorted(hoechste.items())}
+
+
+def stand(daten):
+    """Kompakter Überblick für eine Vertiefungsrunde: was da ist, was fehlt, nächste freie IDs."""
+    a, inhalt = daten.get("auftrag", {}), daten.get("inhalt", {})
+    z = ["%s · Stichtag %s · %s" % (a.get("firma"), a.get("stichtag"),
+         "Module: " + ", ".join(a.get("module", [])) if a.get("modus") == "modul" else "Vollbriefing")]
+    z.append("Phasen: " + ", ".join("%s %s" % (k, v) for k, v in daten.get("phasen", {}).items()))
+    typen = {}
+    for q in daten.get("quellen", []):
+        typen[q.get("typ")] = typen.get(q.get("typ"), 0) + 1
+    z.append("Quellen: %d (%s)" % (len(daten.get("quellen", [])), ", ".join("%s %d" % kv for kv in sorted(typen.items(), key=lambda x: -x[1]))))
+    z.append("Claims: %d · nächste freie IDs: %s" % (len(daten.get("claims", [])), ", ".join(naechste_ids(daten).values()) or "keine"))
+    u = inhalt.get("unternehmen")
+    if isinstance(u, dict):
+        z.append("Unternehmen: %d Profilzeilen, %d Timeline-Einträge" % (len(u.get("profil", [])), len(u.get("timeline", []))))
+    for p in inhalt.get("personen", []):
+        z.append("Person %s: %d Werdegang, %d Medien" % (p.get("name"), len(p.get("werdegang", [])), len(p.get("medien", []))))
+    pf = inhalt.get("portfolio")
+    if isinstance(pf, dict):
+        felder = pf.get("felder", [])
+        z.append("Portfolio: %d Geschäftsfelder, %d Angebote" % (len(felder), sum(len(f.get("angebote", [])) for f in felder)))
+        for f in felder:
+            z.append("  %s (%d): %s" % (f.get("name"), len(f.get("angebote", [])),
+                     ", ".join("%s [%s]" % (x.get("name"), x.get("status_stufe")) for x in f.get("angebote", []))))
+    cl = inhalt.get("cluster")
+    if isinstance(cl, dict):
+        z.append("Cluster: %d Akteure, %d Beziehungen" % (len(cl.get("akteure", [])), len(cl.get("beziehungen", []))))
+    m = inhalt.get("markt")
+    if isinstance(m, dict):
+        v = m.get("vergleich") or {}
+        z.append("Markt: %d Kennzahlen, Vergleich %d Zeilen × %d Kriterien, Präsenz %d Regionen" % (
+            len(m.get("kennzahlen", [])), len(v.get("zeilen", [])), len(v.get("kriterien", [])), len(m.get("praesenz", []))))
+    for f in inhalt.get("fokus", []):
+        z.append("Fokus %s: %d Kennzahlen, %d Akteure, %d Entwicklungen" % (
+            f.get("id"), len(f.get("kennzahlen", [])), len(f.get("akteure", [])), len(f.get("entwicklungen", []))))
+    if daten.get("interpretation"):
+        z.append("Interpretation: " + ", ".join(sorted(k for k, v in daten["interpretation"].items() if v)))
+    luecken = list(daten.get("offen", {}).get("luecken", []))
+    for k in ("unternehmen", "portfolio", "cluster", "markt"):
+        if isinstance(inhalt.get(k), dict):
+            luecken += inhalt[k].get("luecken", [])
+    for x in luecken:
+        z.append("Lücke: " + str(x))
+    for ort, aus in alle_ausnahmen(daten):
+        z.append("Ausnahme %s (%s): %s" % (aus.get("regel"), ort, str(aus.get("grund", ""))[:120]))
+    fehler, hinweise = validieren(daten)
+    for x in fehler + hinweise:
+        z.append(("Fehler: " if x in fehler else "Hinweis: ") + x)
+    return "\n".join(z)
 
 
 # ---------------------------------------------------------------- Hilfen für Validierung und Darstellung
@@ -358,7 +494,6 @@ def mindestregeln(daten):
     if isinstance(pf, dict):
         alle = []
         for f in pf.get("felder", []):
-            pruefe(len(f.get("angebote", [])) >= 2, "portfolio.angebote_je_feld", "Geschäftsfeld %s" % f.get("name"), pf)
             alle += f.get("angebote", [])
         pruefe(any(q.get("typ") in BERICHTE for q in quellen_von(daten, pf).values()), "portfolio.geschaeftsbericht", "Portfolio", pf)
         pruefe(anzahl_medien(daten, pf) >= 2, "portfolio.medien", "Portfolio", pf)
@@ -636,7 +771,9 @@ def validieren(daten):
                     H("Fokus %s: Entwicklung %s liegt außerhalb des Sechsmonatsfensters" % (f.get("id"), t["datum"]))
     # Ausnahmen und Mindestregeln
     for ort, aus in alle_ausnahmen(daten):
-        if aus.get("regel") not in REGELN:
+        if aus.get("regel") in ENTFALLEN:
+            H("%s: Ausnahme %s kann entfallen. %s" % (ort, aus.get("regel"), ENTFALLEN[aus["regel"]]))
+        elif aus.get("regel") not in REGELN:
             F("%s: Ausnahme für unbekannte Regel %r" % (ort, aus.get("regel")))
         elif len(str(aus.get("grund", ""))) < 40:
             F("%s: Ausnahme %s braucht einen konkreten Grund mit Suchumfang (mindestens 40 Zeichen)" % (ort, aus.get("regel")))
@@ -795,6 +932,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="befehl", required=True)
     s = sub.add_parser("zusammenfuehren"); s.add_argument("--daten", required=True); s.add_argument("--teil", required=True)
     s.add_argument("--ersetzen", action="store_true"); s.add_argument("--pruefer", action="store_true")
+    s.add_argument("--ergaenzen", action="store_true", help="Vertiefungsrunde: einfügen statt ersetzen")
+    s = sub.add_parser("stand"); s.add_argument("--daten", required=True)
     s = sub.add_parser("validieren"); s.add_argument("--daten", required=True)
     s = sub.add_parser("auswerten"); s.add_argument("--daten", required=True)
     s = sub.add_parser("excel"); s.add_argument("--daten", required=True); s.add_argument("--out", required=True)
@@ -811,9 +950,11 @@ def main(argv=None):
                 print("%-28s %s" % (k, v))
         elif a.befehl == "zusammenfuehren":
             haupt = lade(a.daten) if os.path.exists(a.daten) else None
-            haupt, meldung = zusammenfuehren(haupt, lade(a.teil), a.ersetzen, a.pruefer)
+            haupt, meldung = zusammenfuehren(haupt, lade(a.teil), a.ersetzen, a.pruefer, a.ergaenzen)
             speichere(a.daten, haupt)
             print(meldung)
+        elif a.befehl == "stand":
+            print(stand(lade(a.daten)))
         elif a.befehl == "validieren":
             fehler, hinweise = validieren(lade(a.daten))
             for f in fehler:

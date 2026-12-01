@@ -60,7 +60,12 @@ Jeder Agent arbeitet für sich. Du gibst die Excel-Datei von Hand weiter: herunt
 ## Teil 6: Erster Durchlauf
 
 20. Bei „Firmenbriefing Recherche“: `Nur Portfolio zu [bekannte Firma]`.
-    Bei mehreren Runden jeweils `weiter`. Am Ende briefing-daten.xlsx herunterladen.
+    Bei mehreren Runden jeweils `weiter`.
+    Ist die Recherche fertig, startet jedes weitere `weiter` eine
+    **Vertiefungsrunde** auf dem letzten Stand: Der Agent sucht nur, was noch
+    fehlt, und hängt es an; Vorhandenes bleibt. Zwei bis drei Vertiefungsrunden
+    lohnen sich meist. Meldet er „Die Recherche ist ausgeschöpft“, aufhören.
+    Am Ende die **zuletzt** ausgegebene briefing-daten.xlsx herunterladen.
 21. Bei „Firmenbriefing HTML“: briefing-daten.xlsx anhängen und
     `Erstelle die HTML` senden. briefing.html herunterladen und im Browser öffnen.
 22. Optional bei „Firmenbriefing Prüfung“: briefing-daten.xlsx anhängen und
@@ -80,6 +85,8 @@ Jeder Agent arbeitet für sich. Du gibst die Excel-Datei von Hand weiter: herunt
 | Keine Skills-Option sichtbar | Lizenz oder Richtlinie fehlt; mit der IT klären. |
 | Agent schreibt, das Skript laufe nicht | Machbarkeitstest Probe 1 wiederholen; Fehlermeldung an die IT. |
 | Recherche beginnt nach „weiter“ von vorn | Die letzte briefing-daten.xlsx anhängen und erneut `weiter` schreiben. |
+| Nach einer Vertiefungsrunde fehlen Angebote, die vorher da waren | Dem Agenten schreiben: `Führe Vertiefungsteile nur mit --ergaenzen zusammen.` und mit der vorherigen Excel neu ansetzen. |
+| Vertiefung in einem neuen Chat | Die letzte briefing-daten.xlsx anhängen und `weiter` schreiben. |
 | HTML-Agent meldet Fehler | Die Fehler zeigen, welcher Agent nacharbeiten muss; Datei dort hochladen und die Fehler nennen. |
 | Datei nach einiger Zeit weg | Dateien immer sofort herunterladen. |
 
