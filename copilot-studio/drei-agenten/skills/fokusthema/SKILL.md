@@ -46,6 +46,13 @@ Mindestens vier Kennzahlen, drei Akteure und drei bis fünf Kernaussagen je Them
 Fehlt nach gezielter Suche etwas, im Fokuseintrag eine Ausnahme mit Suchumfang
 eintragen, z. B. `{"regel": "fokus.kennzahlen", "grund": "…"}`. Keine Füllzahlen.
 
+## Vertiefungsrunde
+
+Mit `stand` beginnen. Weitere Kennzahlen mit Definition (Budgets, Volumen,
+Stückzahlen, Kapazitäten), weitere Akteure je Segment, Entwicklungen der letzten
+sechs Monate, Wertschöpfung und offene Fragen. Nur Neues und Geändertes,
+Zusammenführen mit `--ergaenzen`.
+
 ## Teil schreiben
 
 Die HTML zeigt jedes Fokusthema als eigenen Reiter. Felder genau nach

@@ -60,11 +60,12 @@ Jeder Agent arbeitet für sich. Du gibst die Excel-Datei von Hand weiter: herunt
 ## Teil 6: Erster Durchlauf
 
 20. Bei „Firmenbriefing Recherche“: `Nur Portfolio zu [bekannte Firma]`.
-    Bei mehreren Runden jeweils `weiter`.
-    Ist die Recherche fertig, startet jedes weitere `weiter` eine
-    **Vertiefungsrunde** auf dem letzten Stand: Der Agent sucht nur, was noch
-    fehlt, und hängt es an; Vorhandenes bleibt. Zwei bis drei Vertiefungsrunden
-    lohnen sich meist. Meldet er „Die Recherche ist ausgeschöpft“, aufhören.
+    Der Agent arbeitet **Modul für Modul**: erst die Grundrecherche, dann eine
+    bis zwei **Vertiefungsrunden** desselben Moduls, dann das nächste Modul.
+    Du schreibst nach jeder Runde nur `weiter`; er sagt jeweils, was neu ist und
+    was als Nächstes kommt. Mit `nächstes Modul` überspringst du die Vertiefung.
+    Sind alle Module fertig, startet `weiter` eine Gesamtvertiefung; meldet er
+    „Die Recherche ist ausgeschöpft“, aufhören.
     Am Ende die **zuletzt** ausgegebene briefing-daten.xlsx herunterladen.
 21. Bei „Firmenbriefing HTML“: briefing-daten.xlsx anhängen und
     `Erstelle die HTML` senden. briefing.html herunterladen und im Browser öffnen.
@@ -75,7 +76,8 @@ Jeder Agent arbeitet für sich. Du gibst die Excel-Datei von Hand weiter: herunt
     Prüfstatus, Prüfbericht und Änderungsprotokoll.
 24. Danach das Vollbriefing:
     `Briefing zu [Firma], Fokus: [Thema], Gesprächspartner: [Name], [Position]`.
-    Rechne mit 8 bis 12 Runden „weiter“.
+    Rechne mit etwa 15 bis 20 Runden „weiter“: je Modul Grundrecherche und ein
+    bis zwei Vertiefungen, zuletzt die Interpretation.
 
 ## Häufige Probleme
 

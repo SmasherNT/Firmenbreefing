@@ -62,6 +62,10 @@ Je Urteil `beleg` (URL und Stelle, die du gelesen hast) und kurze `begruendung`.
   korrigieren, sondern `abweichend` mit Vorschlag in `korrektur` lassen.
 - **Nicht belegt:** Claim entfernen (`"entfernen": ["P7"]`, `"entfernen_grund"`)
   oder durch einen belegten Claim ersetzen. Alle Zeilen, die ihn nutzen, anpassen.
+- **Belegstelle fehlt oder ist ein Platzhalter** („Siehe Quelle“): Stimmt die
+  Aussage, die gefundene Stelle (Seite, Abschnitt, Tabelle, kurzes Zitat) als
+  `belegstelle` eintragen, gleiche ID, `korrekturgrund` „Belegstelle ergänzt“,
+  Zusammenführen mit `--ersetzen --pruefer`. Das Skript lehnt Platzhalter ab.
 - Nach jeder Korrektur alle abhängigen Inhalte nachziehen: Portfolio-Zeile und
   `status_stufe`, Matrixzellen, Präsenz, Netzwerkbeziehung, Summary, Keyfacts,
   Reife, Präsenzstufe, Positionierung, SWOT.

@@ -76,6 +76,12 @@ Divisionen sowie Verzögerungen bei zwei Programmen.“ Richtig: je Division und
 Verzögerung ein eigener Claim. Jede sichtbare Tabellenzeile braucht mindestens
 einen A-Claim; B-Claims ergänzen nur.
 
+**Belegstelle (`belegstelle`) konkret:** Seite, Abschnitt, Tabelle, Absatz oder
+ein kurzes Zitat, an dem man die Aussage im Original wiederfindet, z. B.
+„S. 34, Segmentbericht“ oder „Absatz 3: ‚20 Systeme bestellt‘“. Platzhalter
+wie „Siehe Quelle“ oder dieselbe Floskel bei vielen Claims lehnt das Skript ab.
+Wer die Stelle nicht nennen kann, hat die Quelle nicht gelesen: erst lesen.
+
 ## Claim-IDs
 
 Ein Claim ist genau eine belegte Aussage. Präfix nach Kapitel, dann fortlaufende Nummer:
@@ -111,6 +117,15 @@ zusammen. Regeln für Teile:
 - **Vertiefungsrunde** auf einem fertigen Stand: immer mit `--ergaenzen`. Dann
   bleibt alles Vorhandene erhalten; der Teil enthält nur Neues und Geändertes.
   Ohne `--ergaenzen` gingen nicht mitgeschickte Angebote eines Felds verloren.
+
+## Ablauf Modul für Modul (`phasen`)
+
+Jede Faktenphase (firmenbasis, person, portfolio, cluster, markt, je Fokus
+`fokus:<id>`) läuft in eigenen Runden: **Grundrecherche** → Status `basis`;
+**Vertiefungsrunde 1** → `vertieft`; Vertiefungsrunde 2 nur, wenn Runde 1
+wesentlich Neues brachte → `fertig`. Bringt eine Runde nichts Neues, sofort
+`fertig`. Erst dann das nächste Modul. Die Interpretation kommt zuletzt, ohne
+Vertiefungsrunden. `stand` nennt den nächsten Schritt.
 
 ## Mindestregeln und Ausnahmen
 

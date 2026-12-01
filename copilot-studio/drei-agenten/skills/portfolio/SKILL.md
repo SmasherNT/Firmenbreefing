@@ -20,6 +20,7 @@ Namen anbietet. **Ein Geschäftsfeld oder eine Division ist nie ein Angebot.**
 | Geschäftsfeld „Luftverteidigung“, Angebot „Luft- und Drohnenabwehr“ | Angebote „Flugabwehrkanone A“, „Flugabwehrsystem B“, „Radar C“, „Führungssystem D“ |
 | Geschäftsfeld „Fahrzeuge“, Angebot „Militärfahrzeuge“ | Angebote „Radpanzer E“, „Schützenpanzer F“, „Logistik-Lkw G“ |
 | Status „aktuelles Portfolio laut Hersteller“ | Stufe `serie`, Status „Serienfertigung laut Geschäftsbericht 2025, S. 34“ |
+| Oberbegriff „Mittelkalibermunition“ oder „Sensorik“ als Angebot | konkrete Produktfamilie mit Eigennamen oder Typbezeichnung; nennt das Unternehmen nur Kategorien, die Kategorie in `luecken` erwähnen |
 
 Je Geschäftsfeld alle wesentlichen Angebote, die es tatsächlich gibt. Es gibt
 **keine Mindestzahl**: Hat ein Feld nur ein Angebot, bleibt es bei einem. Nie
@@ -69,8 +70,12 @@ weder technische Überlegenheit noch Serienreife.
 
 ## 4 Vorgehen in Runden
 
-1. **Überblick:** Geschäftsbericht und Divisionsseiten öffnen, Geschäftsfelder
-   festlegen. Unternehmensweite Breite, nicht nur Fokusthemen.
+1. **Überblick und Abgleich:** neuesten Geschäfts- oder Quartalsbericht,
+   Investorenpräsentation und Produktübersicht öffnen. Die **aktuellen Segmente**
+   des Unternehmens sind die Geschäftsfelder (bei Übersetzung `segment` angeben).
+   Segmente und die dort genannten Produktfamilien als `abgleich` mit Claim
+   festhalten (Format in datenformat.md). Unternehmensweite Breite, nicht nur
+   Fokusthemen.
 2. **Je Geschäftsfeld eine Runde:** wichtigste Angebote bestimmen, Produktseiten
    öffnen, Statusbelege und Medien suchen, Claims schreiben, Teil
    `teil-portfolio-<feld>.json` mit genau diesem Feld zusammenführen. Felder
@@ -80,11 +85,14 @@ weder technische Überlegenheit noch Serienreife.
    eine Ausnahme mit Suchumfang eintragen (siehe briefing-grundlagen).
 4. Bei vielen Geschäftsfeldern nach zwei bis drei Feldern Zwischenstand ausgeben
    und um „weiter“ bitten. Lieber vollständig in mehreren Runden als flach in einer.
-5. **Vertiefungsrunde** (Portfolio schon fertig): mit `stand` beginnen. Suchen,
-   was fehlt: weitere Produktfamilien aus Geschäftsbericht, Investorenpräsentation
-   und Produktübersicht; datierte Statusbelege, wo `stand` „Status ohne datierten
-   Beleg“ meldet; neuere Aufträge und Lieferungen in den Medien. Nur Neues und
-   Geändertes in den Teil, Zusammenführen mit `--ergaenzen`.
+5. Nach der Grundrecherche `phasen.portfolio` = `basis`.
+6. **Vertiefungsrunde:** mit `stand` beginnen und abarbeiten, was er zeigt:
+   „Produktfamilien laut Unternehmen noch nicht aufgenommen“ (aufnehmen oder mit
+   Grund unter `weggelassen`), „Status ohne datierten Beleg“ (datierten Auftrag,
+   Lieferung oder Test suchen), Oberbegriffe durch konkrete Produktfamilien
+   ersetzen, neuere Aufträge und Lieferungen in den Medien. Nur Neues und
+   Geändertes in den Teil, Zusammenführen mit `--ergaenzen`. Danach `vertieft`
+   bzw. `fertig`.
 
 ## 5 Claims
 

@@ -128,6 +128,17 @@
    ],
    "belegstelle": "Absatz 3",
    "stufe": "A"
+  },
+  {
+   "id": "P9",
+   "aussage": "Der Geschäftsbericht 2025 gliedert Musterwerk in die Segmente Wärmepumpen und Service und nennt als Produktfamilien HT-400, HT-200, HT-100, Wartungsverträge und Fernüberwachung.",
+   "ursprung": "hersteller",
+   "status": "Segmentbericht",
+   "quellen": [
+    "Q1"
+   ],
+   "belegstelle": "Segmentbericht, S. 12",
+   "stufe": "A"
   }
  ],
  "inhalt": {
@@ -188,7 +199,45 @@
     }
    ],
    "luecken": [],
-   "ausnahmen": []
+   "ausnahmen": [],
+   "abgleich": {
+    "quelle": "Geschäftsbericht 2025, Segmentbericht",
+    "segmente": [
+     "Wärmepumpen",
+     "Service"
+    ],
+    "produktfamilien": [
+     {
+      "name": "HT-400",
+      "segment": "Wärmepumpen"
+     },
+     {
+      "name": "HT-200",
+      "segment": "Wärmepumpen"
+     },
+     {
+      "name": "HT-100",
+      "segment": "Wärmepumpen"
+     },
+     {
+      "name": "Wartungsverträge",
+      "segment": "Service"
+     },
+     {
+      "name": "Fernüberwachung",
+      "segment": "Service"
+     }
+    ],
+    "weggelassen": [
+     {
+      "name": "HT-100",
+      "grund": "Laut Geschäftsbericht 2025 ausgelaufen; keine aktuelle Vermarktung gefunden."
+     }
+    ],
+    "claims": [
+     "P9"
+    ]
+   }
   }
  },
  "phasen": {

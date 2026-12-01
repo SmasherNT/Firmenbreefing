@@ -65,7 +65,15 @@ ohne Jahr und Bezugsobjekt.
   Interview, Konferenzprogramm oder Registereintrag.
 - Fehlt nach gezielter Suche etwas, Ausnahme mit Suchumfang statt Fülltext.
 
-## 6 Teil schreiben
+## 6 Vertiefungsrunde
+
+Mit `stand` beginnen. Unternehmen: weitere Profilkennzahlen (Segmentumsätze,
+Auftragsbestand, Ergebnis, Mitarbeitende) aus dem neuesten Bericht; fehlende
+Ereignisse der letzten vier Monate. Person: weitere Interviews, Reden und
+Fachbeiträge, Lücken im Werdegang, Verantwortungsbereiche. Nur berufliche
+Angaben. Nur Neues und Geändertes, Zusammenführen mit `--ergaenzen`.
+
+## 7 Teil schreiben
 
 - Felder genau nach references/datenformat.md im Skill briefing-grundlagen:
   `inhalt.unternehmen` mit `profil`, `timeline`, `luecken`, `ausnahmen`;

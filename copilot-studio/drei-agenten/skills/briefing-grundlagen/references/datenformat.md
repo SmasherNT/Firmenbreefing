@@ -21,7 +21,10 @@ erlaubten Werte und Mindestregeln.
 }
 ```
 
-`pruefung` schreibt nur der Prüf-Agent. `phasen`: `fertig`, `teilweise`, `offen`.
+`pruefung` schreibt nur der Prüf-Agent. `phasen` je Modul (`firmenbasis`, `person`,
+`portfolio`, `cluster`, `markt`, `fokus:<id>`, `interpretation`): `offen`,
+`teilweise` (Grundrecherche läuft), `basis` (Grundrecherche fertig), `vertieft`
+(eine Vertiefungsrunde gemacht), `fertig`.
 
 ## auftrag
 
@@ -58,7 +61,10 @@ Ziffern, `_` und `-`.
 ```
 
 Pflicht: `id`, `aussage`, `ursprung` (`fakt`, `hersteller`, `partner`, `medien`,
-`nutzer`), `quellen`, `stufe` (`A` oder `B`). Bei A immer `belegstelle`. Der
+`nutzer`), `quellen`, `stufe` (`A` oder `B`). Bei A immer `belegstelle`, konkret:
+Seite, Abschnitt, Tabelle, Absatz oder kurzes Zitat. Platzhalter („Siehe Quelle“,
+„Abschnitt“) und dieselbe Belegstelle bei vielen Claims aus verschiedenen Quellen
+sind Fehler. Der
 Prüf-Agent setzt bei neuen Claims `herkunft: "vertiefung"` automatisch und bei
 Korrekturen optional `korrekturgrund`.
 
@@ -99,10 +105,29 @@ Snapshot höchstens sechs Felder. Medien: Veröffentlichungen der letzten vier M
  "luecken": ["…"], "ausnahmen": []}
 ```
 
-Ein Angebot ist eine Produktfamilie oder ein System, nie die Division. Namen
-eindeutig. `status_stufe`: `angekuendigt`, `prototyp`, `test`, `kundenauftrag`,
+Ein Angebot ist eine Produktfamilie oder ein System mit eigenem Namen, nie die
+Division und nie ein Oberbegriff wie „Mittelkalibermunition“. Namen eindeutig.
+`status_stufe`: `angekuendigt`, `prototyp`, `test`, `kundenauftrag`,
 `im_einsatz`, `serie`, `eingestellt`, `nicht_belegt`. Geschäftsfelder werden
-beim Zusammenführen einzeln über `name` ersetzt.
+beim Zusammenführen einzeln über `name` ersetzt. Heißt ein Feld anders als das
+Segment des Unternehmens (z. B. übersetzt), das Segment in `"segment"` angeben.
+
+**Abgleich (`abgleich`, Pflicht):** Segmente und Produktfamilien, die das
+Unternehmen selbst nennt (aktueller Geschäfts- oder Quartalsbericht,
+Investorenpräsentation, Produktübersicht), mit Beleg:
+
+```json
+"abgleich": {"quelle": "Quartalsmitteilung Q3 2026; Produktübersicht",
+  "segmente": ["Segment A", "Segment B"],
+  "produktfamilien": [{"name": "System B", "segment": "Segment A"}],
+  "weggelassen": [{"name": "Produkt X", "grund": "Laut Bericht ausgelaufen; keine Vermarktung mehr gefunden."}],
+  "claims": ["P1"]}
+```
+
+Jedes Segment braucht ein Geschäftsfeld (Name oder `segment`) oder einen Eintrag
+in `weggelassen` mit Grund; sonst Fehler. Produktfamilien, die noch fehlen,
+meldet das Skript als Hinweis und `stand` als Liste für die Vertiefungsrunde.
+Aufgenommen wird nur, was es gibt; nichts auffüllen.
 
 ## inhalt.cluster
 

@@ -220,6 +220,11 @@ class Html(unittest.TestCase):
         self.assertNotIn('id="pruefbericht"', s)
         self.assertIsNone(re.search(r"__[A-Z_]+__", s), "Platzhalter der Vorlage nicht ersetzt")
 
+    def test_abgleich_in_datenluecken(self):
+        s = H.rendern(recherche())
+        self.assertIn("Abgleich mit den Angaben des Unternehmens", s)
+        self.assertIn("Bewusst weggelassen: HT-100", s)
+
     def test_netzwerkdaten_vollstaendig(self):
         s = H.rendern(recherche())
         roh = re.search(r'<script type="application/json" class="cn-data">(.*?)</script>', s, re.S).group(1)
@@ -275,6 +280,90 @@ class Html(unittest.TestCase):
             self.assertEqual(H.main(["--daten", pfad, "--out", os.path.join(t, "b.html")]), 0)
             self.assertEqual(B.main(["validieren", "--daten", pfad]), 0)
 
+
+
+class Belegstellen(unittest.TestCase):
+    def test_platzhalter_ist_fehler_seitenangabe_nicht(self):
+        d = recherche()
+        d["claims"][0]["belegstelle"] = "Siehe angegebene Quelle und Abschnitt."
+        d["claims"][1]["belegstelle"] = "Quelle"
+        d["claims"][2]["belegstelle"] = "S. 7"
+        f = B.validieren(d)[0]
+        self.assertTrue(any(d["claims"][0]["id"] in x and "Platzhalter" in x for x in f))
+        self.assertTrue(any(d["claims"][1]["id"] in x and "Platzhalter" in x for x in f))
+        self.assertFalse(any(d["claims"][2]["id"] + ":" in x for x in f))
+
+    def test_a_claim_ohne_belegstelle_ist_fehler(self):
+        d = recherche()
+        a = next(c for c in d["claims"] if c["stufe"] == "A")
+        a.pop("belegstelle", None)
+        self.assertTrue(any(a["id"] in x and "ohne belegstelle" in x for x in B.validieren(d)[0]))
+
+    def test_gleiche_belegstelle_bei_vielen_quellen(self):
+        d = recherche()
+        for c in d["claims"][:6]:
+            c["belegstelle"] = "Abschnitt im Artikel zu den Zahlen"
+        self.assertTrue(any("Dieselbe belegstelle" in x for x in B.validieren(d)[0]))
+
+
+class Abgleich(unittest.TestCase):
+    def setUp(self):
+        self.d = recherche()
+        self.ab = self.d["inhalt"]["portfolio"]["abgleich"]
+
+    def test_beispiel_ist_vollstaendig_abgeglichen(self):
+        self.assertEqual(B.abgleich_offen(self.d), ([], []))
+
+    def test_fehlendes_segment_ist_fehler_ausser_zugeordnet_oder_weggelassen(self):
+        self.ab["segmente"].append("Kältetechnik")
+        self.assertTrue(any("Kältetechnik" in x and "Segment" in x for x in B.validieren(self.d)[0]))
+        self.d["inhalt"]["portfolio"]["felder"][0]["segment"] = "Kältetechnik"
+        self.assertFalse(any("Kältetechnik" in x for x in B.validieren(self.d)[0]))
+        self.d["inhalt"]["portfolio"]["felder"][0].pop("segment")
+        self.ab["weggelassen"].append({"name": "Kältetechnik", "grund": "Segment ohne eigene Produkte, nur Vertrieb von Partnergeräten."})
+        self.assertFalse(any("Kältetechnik" in x for x in B.validieren(self.d)[0]))
+
+    def test_fehlende_produktfamilie_ist_hinweis_kein_fehler(self):
+        self.ab["produktfamilien"].append({"name": "HT-800", "segment": "Wärmepumpen"})
+        fehler, hinweise = B.validieren(self.d)
+        self.assertFalse(any("HT-800" in x for x in fehler))
+        self.assertTrue(any("HT-800" in x for x in hinweise))
+        self.assertIn("noch nicht aufgenommen: HT-800", B.stand(self.d))
+
+    def test_namen_werden_tolerant_verglichen(self):
+        self.assertTrue(B.passt("Lynx", ["Lynx KF41"]))
+        self.assertTrue(B.passt("Boxer 8x8", ["Boxer"]))
+        self.assertFalse(B.passt("Munition", ["Großkalibermunition"]))
+
+    def test_ohne_abgleich_mindestregel(self):
+        self.d["inhalt"]["portfolio"].pop("abgleich")
+        self.assertTrue(any("portfolio.abgleich" in x for x in B.validieren(self.d)[0]))
+
+
+class Ablauf(unittest.TestCase):
+    """Modul für Modul: Grundrecherche, Vertiefung 1, ggf. Vertiefung 2, dann nächstes Modul."""
+
+    def test_reihenfolge_mit_vertiefung_je_modul(self):
+        d = recherche()
+        d["phasen"] = {"auftrag": "fertig"}
+        self.assertEqual(B.naechster_schritt(d), "Grundrecherche firmenbasis")
+        d["phasen"]["firmenbasis"] = "basis"
+        self.assertEqual(B.naechster_schritt(d), "Vertiefungsrunde 1 firmenbasis")
+        d["phasen"]["firmenbasis"] = "vertieft"
+        self.assertTrue(B.naechster_schritt(d).startswith("Vertiefungsrunde 2 firmenbasis"))
+        d["phasen"]["firmenbasis"] = "fertig"
+        self.assertEqual(B.naechster_schritt(d), "Grundrecherche person")
+        for p in B.phasenfolge(d)[:-1]:
+            d["phasen"][p] = "fertig"
+        self.assertEqual(B.naechster_schritt(d), "Interpretation erstellen")
+        d["phasen"]["interpretation"] = "fertig"
+        self.assertTrue(B.naechster_schritt(d).startswith("Alle Module fertig"))
+
+    def test_fokus_je_thema_und_unbekannter_status(self):
+        d = recherche()
+        self.assertIn("fokus:%s" % d["auftrag"]["fokus"][0]["id"], B.phasenfolge(d))
+        d["phasen"]["portfolio"] = "halb"
+        self.assertTrue(any("phasen.portfolio" in h for h in B.validieren(d)[1]))
 
 
 class Vertiefungsrunde(unittest.TestCase):

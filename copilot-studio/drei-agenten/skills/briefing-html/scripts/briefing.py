@@ -15,7 +15,7 @@ Die HTML erzeugt ausschließlich der Skill briefing-html (Agent 3).
 """
 import argparse, calendar, datetime, json, os, re, sys
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 SCHEMA = "firmenbriefing/2"
 FACT_RE = re.compile(r"^(T|H|P|C|M|F_[A-Za-z0-9-]+_)\d+$")
 INTERP_RE = re.compile(r"^[IS][A-Za-z0-9_-]*$")
@@ -64,6 +64,7 @@ REGELN = {
     "unternehmen.medien": "Firmenbasis nutzt mindestens zwei Nachrichten- oder Fachmedien.",
     "personen.quellen": "Je Person mindestens zwei verschiedene Quellen.",
     "portfolio.geschaeftsbericht": "Das Portfolio stützt sich auf mindestens einen Geschäftsbericht oder eine Investorenunterlage.",
+    "portfolio.abgleich": "Das Portfolio enthält einen belegten Abgleich mit den Segmenten laut Unternehmen (portfolio.abgleich).",
     "portfolio.medien": "Das Portfolio nutzt mindestens zwei Nachrichten- oder Fachmedien zur Gegenrecherche.",
     "portfolio.status": "Höchstens die Hälfte der Angebote hat den Status „nicht_belegt“.",
     "cluster.beziehungen": "Mindestens drei belegte Beziehungen.",
@@ -76,6 +77,13 @@ REGELN = {
     "fokus.akteure": "Je Fokusthema mindestens drei Akteure.",
     "fokus.kernaussagen": "Je Fokusthema drei bis fünf Kernaussagen.",
 }
+PHASEN_STATUS = {"offen", "teilweise", "basis", "vertieft", "fertig"}
+PHASEN_FOLGE = ("firmenbasis", "person", "portfolio", "cluster", "markt", "fokus", "interpretation")
+# Belegstellen, die nichts Konkretes nennen.
+PLATZHALTER_RE = re.compile(
+    r"^\s*(siehe|vgl\b|see\b)|angegebenen?\s+quelle|quelle\s+und\s+abschnitt|"
+    r"^\s*(quelle|abschnitt|absatz|text|artikel|webseite|website|seite|dokument|pdf|bericht|meldung|"
+    r"pressemitteilung|produktseite|datenblatt|gesamter? (text|artikel)|ganze[rs]? (text|artikel|dokument))\s*\.?\s*$", re.I)
 # Regeln früherer Versionen; Ausnahmen dazu sind kein Fehler mehr.
 ENTFALLEN = {"portfolio.angebote_je_feld": "Keine Mindestzahl an Angeboten je Geschäftsfeld mehr; nur aufnehmen, was es gibt."}
 # --ergaenzen erkennt Listeneinträge über diese Felder wieder (Pfad ab inhalt, ohne Indizes).
@@ -350,6 +358,64 @@ def zusammenfuehren(haupt, teil, ersetzen=False, pruefer=False, ergaenzen_modus=
     return haupt, meldung
 
 
+def _woerter(text):
+    return re.sub(r"[^0-9a-zäöüß]+", " ", str(text or "").lower()).split()
+
+
+def passt(name, kandidaten):
+    """Gleicher Name, oder alle Wörter des kürzeren Namens kommen im längeren vor (Lynx ~ Lynx KF41)."""
+    a = _woerter(name)
+    for k in kandidaten:
+        b = _woerter(k)
+        if a and b:
+            kurz, lang = (a, b) if len(a) <= len(b) else (b, a)
+            if all(w in lang for w in kurz):
+                return True
+    return False
+
+
+def abgleich_offen(daten):
+    """Segmente und Produktfamilien laut Unternehmen, die weder im Portfolio stehen noch begründet weggelassen sind."""
+    pf = daten.get("inhalt", {}).get("portfolio") or {}
+    ab = pf.get("abgleich") or {}
+    felder = pf.get("felder", [])
+    feldnamen = [f.get("name") for f in felder] + [f.get("segment") for f in felder if f.get("segment")]
+    angebote = [x.get(k) for f in felder for x in f.get("angebote", []) for k in ("name", "kurzname") if x.get(k)]
+    weg = [w.get("name") for w in ab.get("weggelassen", []) if isinstance(w, dict)]
+    segmente = [x for x in ab.get("segmente", []) if not passt(x, feldnamen) and not passt(x, weg)]
+    familien = [x.get("name") if isinstance(x, dict) else x for x in ab.get("produktfamilien", [])]
+    familien = [x for x in familien if not passt(x, angebote) and not passt(x, weg)]
+    return segmente, familien
+
+
+def phasenfolge(daten):
+    a = daten.get("auftrag", {})
+    module = a.get("module") or []
+    folge = []
+    for m in PHASEN_FOLGE:
+        if m not in module or (m == "person" and not a.get("personen")):
+            continue
+        folge += ["fokus:%s" % f.get("id") for f in a.get("fokus", [])] if m == "fokus" else [m]
+    return folge
+
+
+def naechster_schritt(daten):
+    """Ablauf Modul für Modul: Grundrecherche, Vertiefungsrunde 1, bei Bedarf Vertiefungsrunde 2, dann nächstes Modul."""
+    ph = daten.get("phasen", {})
+    for p in phasenfolge(daten):
+        st = ph.get(p, "offen")
+        if st in ("offen", "teilweise"):
+            return ("Interpretation erstellen" if p == "interpretation" else "Grundrecherche %s" % p)
+        if p == "interpretation":
+            continue
+        if st == "basis":
+            return "Vertiefungsrunde 1 %s" % p
+        if st == "vertieft":
+            return ("Vertiefungsrunde 2 %s, nur wenn Runde 1 wesentlich Neues brachte; sonst %s auf fertig setzen "
+                    "und mit dem nächsten Modul weitermachen" % (p, p))
+    return "Alle Module fertig. Weitere Runden: Gesamtvertiefung über alle Module"
+
+
 def naechste_ids(daten):
     hoechste = {}
     for c in daten.get("claims", []):
@@ -365,6 +431,7 @@ def stand(daten):
     z = ["%s · Stichtag %s · %s" % (a.get("firma"), a.get("stichtag"),
          "Module: " + ", ".join(a.get("module", [])) if a.get("modus") == "modul" else "Vollbriefing")]
     z.append("Phasen: " + ", ".join("%s %s" % (k, v) for k, v in daten.get("phasen", {}).items()))
+    z.append("Nächster Schritt: " + naechster_schritt(daten))
     typen = {}
     for q in daten.get("quellen", []):
         typen[q.get("typ")] = typen.get(q.get("typ"), 0) + 1
@@ -382,6 +449,17 @@ def stand(daten):
         for f in felder:
             z.append("  %s (%d): %s" % (f.get("name"), len(f.get("angebote", [])),
                      ", ".join("%s [%s]" % (x.get("name"), x.get("status_stufe")) for x in f.get("angebote", []))))
+        ab = pf.get("abgleich") or {}
+        if ab:
+            seg, fam = abgleich_offen(daten)
+            z.append("Abgleich: %d Segmente und %d Produktfamilien laut Unternehmen, %d begründet weggelassen" % (
+                len(ab.get("segmente", [])), len(ab.get("produktfamilien", [])), len(ab.get("weggelassen", []))))
+            if seg:
+                z.append("  Segmente laut Unternehmen ohne Geschäftsfeld: " + ", ".join(seg))
+            if fam:
+                z.append("  Produktfamilien laut Unternehmen noch nicht aufgenommen: " + ", ".join(fam))
+        else:
+            z.append("Abgleich: fehlt (Segmente und Produktfamilien laut Unternehmen in portfolio.abgleich festhalten)")
     cl = inhalt.get("cluster")
     if isinstance(cl, dict):
         z.append("Cluster: %d Akteure, %d Beziehungen" % (len(cl.get("akteure", [])), len(cl.get("beziehungen", []))))
@@ -496,6 +574,8 @@ def mindestregeln(daten):
         for f in pf.get("felder", []):
             alle += f.get("angebote", [])
         pruefe(any(q.get("typ") in BERICHTE for q in quellen_von(daten, pf).values()), "portfolio.geschaeftsbericht", "Portfolio", pf)
+        ab = pf.get("abgleich") or {}
+        pruefe(bool(ab.get("segmente")) and bool(ab.get("claims")), "portfolio.abgleich", "Portfolio", pf)
         pruefe(anzahl_medien(daten, pf) >= 2, "portfolio.medien", "Portfolio", pf)
         offen = sum(1 for a in alle if a.get("status_stufe") == "nicht_belegt")
         pruefe(not alle or offen * 2 <= len(alle), "portfolio.status", "Portfolio", pf)
@@ -586,11 +666,38 @@ def validieren(daten):
                 F("Claim %s verweist auf unbekannte Quelle %s" % (cid, s))
             elif c.get("stufe") == "A" and quellen[s].get("geoeffnet") is False:
                 H("A-Claim %s stützt sich auf nicht geöffnete Quelle %s" % (cid, s))
-        if c.get("stufe") == "A" and not c.get("belegstelle"):
-            H("A-Claim %s ohne belegstelle" % cid)
+        beleg = str(c.get("belegstelle") or "").strip()
+        if c.get("stufe") == "A" and not beleg:
+            F("A-Claim %s ohne belegstelle: Seite, Abschnitt, Tabelle oder kurzes Zitat nennen" % cid)
+        elif beleg and ((len(beleg) < 6 and not re.search(r"\d", beleg)) or PLATZHALTER_RE.search(beleg)):
+            F("Claim %s: belegstelle %r ist ein Platzhalter; Seite, Abschnitt, Tabelle oder kurzes Zitat nennen" % (cid, beleg))
         d = datum(c.get("datum"))
         if d and stichtag and d > stichtag:
             H("Claim %s: datum %s liegt nach dem Stichtag" % (cid, c["datum"]))
+    gleiche = {}
+    for c in daten.get("claims", []):
+        b = " ".join(_woerter(c.get("belegstelle")))
+        if b:
+            gleiche.setdefault(b, []).append(c)
+    for b, liste in gleiche.items():
+        if len(liste) >= 5 and len({s for c in liste for s in c.get("quellen", [])}) >= 3:
+            F("Dieselbe belegstelle %r steht bei %d Claims aus verschiedenen Quellen (%s); je Claim die konkrete Stelle nennen"
+              % (liste[0].get("belegstelle"), len(liste), ", ".join(c.get("id") for c in liste[:6]) + (" …" if len(liste) > 6 else "")))
+    for k, v in daten.get("phasen", {}).items():
+        if v not in PHASEN_STATUS:
+            H("phasen.%s: Status %r unbekannt; erlaubt: %s" % (k, v, ", ".join(sorted(PHASEN_STATUS))))
+    pf = daten.get("inhalt", {}).get("portfolio") or {}
+    ab = pf.get("abgleich") or {}
+    for w in ab.get("weggelassen", []):
+        if not isinstance(w, dict) or not w.get("name") or len(str(w.get("grund", ""))) < 20:
+            F("Portfolio: abgleich.weggelassen braucht je Eintrag name und einen Grund (mindestens 20 Zeichen)")
+    if ab:
+        seg, fam = abgleich_offen(daten)
+        for x in seg:
+            F("Portfolio: Segment %r laut Unternehmen fehlt. Als Geschäftsfeld aufnehmen (bei anderem Namen mit "
+              "\"segment\" zuordnen) oder unter abgleich.weggelassen mit Grund nennen" % x)
+        for x in fam:
+            H("Portfolio: Produktfamilie %r laut Unternehmen noch nicht aufgenommen; in einer Vertiefungsrunde prüfen" % x)
     claimset = set(cids)
     stufe_von = {c.get("id"): c.get("stufe") for c in daten.get("claims", [])}
     # Interpretationen

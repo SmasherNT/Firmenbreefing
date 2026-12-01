@@ -204,6 +204,20 @@ class Seite:
                        for a in container.get("ausnahmen", []))
         return out
 
+    def abgleich(self, ab):
+        """Abgleich des Portfolios mit den Segmenten und Produktfamilien, die das Unternehmen selbst nennt."""
+        seg, fam = B.abgleich_offen(self.d)
+        zeilen = [("Grundlage", ab.get("quelle") or "Angaben des Unternehmens"),
+                  ("Segmente laut Unternehmen", ", ".join(ab.get("segmente", [])))]
+        if seg:
+            zeilen.append(("Segmente ohne Geschäftsfeld", ", ".join(seg)))
+        if fam:
+            zeilen.append(("Produktfamilien noch nicht aufgenommen", ", ".join(fam)))
+        for w in ab.get("weggelassen", []):
+            zeilen.append(("Bewusst weggelassen: " + str(w.get("name", "")), w.get("grund", "")))
+        return ("<h4>Abgleich mit den Angaben des Unternehmens</h4>" + "".join(
+            '<dl class="note"><dt>%s</dt><dd>%s</dd></dl>' % (esc(a), esc(b)) for a, b in zeilen) + self.links(ab.get("claims", [])))
+
     # ---------------------------------------------------------- Überblick
     def summary(self):
         s = self.d.get("interpretation", {}).get("summary", {})
@@ -500,6 +514,8 @@ class Seite:
             c = inhalt.get(k)
             if isinstance(c, dict):
                 t = self.luecken(c)
+                if k == "portfolio" and c.get("abgleich"):
+                    t += self.abgleich(c["abgleich"])
                 if k == "cluster" and c.get("berichte"):
                     t += "<h4>Ausgewertete Geschäftsberichte</h4>" + "".join(
                         '<dl class="note"><dt>Akteur</dt><dd>%s</dd><dt>Bericht</dt><dd>%s (%s)</dd><dt>Abschnitte</dt><dd>%s</dd><dt>Status</dt><dd>%s</dd></dl>' % (

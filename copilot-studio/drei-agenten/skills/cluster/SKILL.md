@@ -66,6 +66,14 @@ Widersprüche zu Quote, Datum oder Status offen benennen.
   Überschneidung.
 - Fehlt nach gezielter Suche etwas, Ausnahme mit Suchumfang statt Fülltext.
 
+## Vertiefungsrunde
+
+Mit `stand` beginnen. Leere Bereiche des Netzes zuerst: Kapital (Aktionäre über
+Stimmrechtsmitteilungen, Eigentümer), Konzern (Joint Ventures, Beteiligungen,
+Anteilsbesitzliste im Geschäftsbericht), Technologie (Entwicklungs-, Lizenz- und
+Industriepartner), Markt (Kunden mit Programm und Datum). Dann Querverbindungen
+zwischen Akteuren. Nur Neues und Geändertes, Zusammenführen mit `--ergaenzen`.
+
 ## Teil schreiben
 
 Die HTML zeigt daraus ein Unternehmensnetzwerk mit Tabellen- und Grafikansicht.

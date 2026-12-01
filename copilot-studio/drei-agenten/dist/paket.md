@@ -6,32 +6,32 @@ Automatisch erzeugt von tools/build.py. Nicht von Hand ändern.
 
 | Datei | Größe | SHA-256 (gekürzt) |
 |---|---|---|
-| skills/briefing-grundlagen.zip | 24904 Bytes | 059bd1e40858dea6 |
-| skills/firmenbasis-person.zip | 2217 Bytes | 7bb5b6d32f5acc21 |
-| skills/portfolio.zip | 3105 Bytes | e79acc2251145f28 |
-| skills/cluster.zip | 3808 Bytes | f22e386dcdb14edd |
-| skills/markt-wettbewerb.zip | 3450 Bytes | 7dc63b2f1b8c7fb4 |
-| skills/fokusthema.zip | 1871 Bytes | 731a4b5583fcf2a7 |
+| skills/briefing-grundlagen.zip | 27616 Bytes | bfae6c31d99fc9d1 |
+| skills/firmenbasis-person.zip | 2377 Bytes | 85f5b579e9cc76d3 |
+| skills/portfolio.zip | 3387 Bytes | db9a56b0900f88ca |
+| skills/cluster.zip | 3975 Bytes | 6e2196ecf1352752 |
+| skills/markt-wettbewerb.zip | 3786 Bytes | 9ce2e4f46574f0c0 |
+| skills/fokusthema.zip | 1976 Bytes | b171463847ef0efe |
 | skills/interpretation.zip | 3278 Bytes | c4d0b42df0ce35b3 |
 
 ## Agent „Firmenbriefing Prüfung“
 
 | Datei | Größe | SHA-256 (gekürzt) |
 |---|---|---|
-| skills/briefing-grundlagen.zip | 24904 Bytes | 059bd1e40858dea6 |
-| skills/pruefung-vertiefung.zip | 5860 Bytes | b6a3064313c493e3 |
-| skills/firmenbasis-person.zip | 2217 Bytes | 7bb5b6d32f5acc21 |
-| skills/portfolio.zip | 3105 Bytes | e79acc2251145f28 |
-| skills/cluster.zip | 3808 Bytes | f22e386dcdb14edd |
-| skills/markt-wettbewerb.zip | 3450 Bytes | 7dc63b2f1b8c7fb4 |
-| skills/fokusthema.zip | 1871 Bytes | 731a4b5583fcf2a7 |
+| skills/briefing-grundlagen.zip | 27616 Bytes | bfae6c31d99fc9d1 |
+| skills/pruefung-vertiefung.zip | 5984 Bytes | 3afd7a3648647747 |
+| skills/firmenbasis-person.zip | 2377 Bytes | 85f5b579e9cc76d3 |
+| skills/portfolio.zip | 3387 Bytes | db9a56b0900f88ca |
+| skills/cluster.zip | 3975 Bytes | 6e2196ecf1352752 |
+| skills/markt-wettbewerb.zip | 3786 Bytes | 9ce2e4f46574f0c0 |
+| skills/fokusthema.zip | 1976 Bytes | b171463847ef0efe |
 | skills/interpretation.zip | 3278 Bytes | c4d0b42df0ce35b3 |
 
 ## Agent „Firmenbriefing HTML“
 
 | Datei | Größe | SHA-256 (gekürzt) |
 |---|---|---|
-| skills/briefing-html.zip | 81437 Bytes | 8f961d2272b9b0e7 |
+| skills/briefing-html.zip | 83556 Bytes | 2eae7e2f29d9a573 |
 
 ## Machbarkeitstest
 
