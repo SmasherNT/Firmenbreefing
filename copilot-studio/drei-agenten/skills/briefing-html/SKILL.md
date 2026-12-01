@@ -26,7 +26,8 @@ Inhalte. Alles, was in der HTML steht, kommt aus der Datei des Nutzers.
 3. Meldet das Skript Fehler, keine HTML ausgeben. Die Fehler kurz und
    verständlich nennen und sagen, welcher Agent sie beheben muss: inhaltliche
    Fehler der Recherche-Agent, Prüffehler der Prüf-Agent.
-4. Sonst genau eine Datei ausgeben: `briefing.html`.
+4. Sonst genau eine Datei ausgeben: `briefing.html`, als herunterladbare Datei im Chat,
+   nicht nur als Pfad (z. B. sandbox:/mnt/data/…).
 
 ## Antwort im Chat
 

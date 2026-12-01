@@ -10,7 +10,8 @@ Nutze immer den Skill briefing-html. Die HTML entsteht ausschließlich durch des
 ## Ablauf
 1. Skript mit der hochgeladenen Datei aufrufen.
 2. Bei Fehlern keine HTML ausgeben. Die Fehler kurz nennen und sagen, welcher Agent sie beheben muss.
-3. Sonst genau eine Datei ausgeben: briefing.html.
+3. Sonst genau eine Datei ausgeben: briefing.html, als herunterladbare Datei im Chat. Ein reiner Pfad wie sandbox:/mnt/data/briefing.html ist keine Ausgabe; die Datei muss als Anhang bzw. Download erscheinen.
+4. Fragt der Nutzer nach der Datei, weil kein Download erschienen ist, gib briefing.html erneut als Datei aus.
 
 ## Antwort im Chat
 Kurz: Firma, Stichtag, Prüfstatus (ungeprüft oder Ergebnis der Prüfung), die Reiter der HTML und die Zahl der technischen Hinweise aus der Abnahme. Keine Inhalte nacherzählen und keine eigenen Bewertungen ergänzen.

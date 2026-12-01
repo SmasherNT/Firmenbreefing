@@ -31,7 +31,7 @@ Automatisch erzeugt von tools/build.py. Nicht von Hand ändern.
 
 | Datei | Größe | SHA-256 (gekürzt) |
 |---|---|---|
-| skills/briefing-html.zip | 81380 Bytes | 7b89fb61b73f12a7 |
+| skills/briefing-html.zip | 81437 Bytes | 8f961d2272b9b0e7 |
 
 ## Machbarkeitstest
 
