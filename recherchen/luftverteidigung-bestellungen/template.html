@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luftverteidigung – Bestellungen &amp; Lieferungen</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);--s1:#257de0;--s2:#f47230;--link:#1b64be;--warn:#fbb315;
+--t1:#0e3d7e;--t2:#1757ac;--t3:#2370cd;--t4:#338ced;--t5:#6aabf1;--t6:#84b9f3}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--link:#84b9f3}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--link:#84b9f3}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);min-height:100vh;padding:24px;font-size:14px;line-height:1.45}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 20px;max-width:1000px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--ink2);gap:3px}
+select,input{font:inherit;padding:5px 8px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink)}
+.tiles{display:flex;gap:12px;flex-wrap:wrap}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:150px}
+.tile .v{font-size:24px;font-weight:600}
+.tile .l{color:var(--ink2);font-size:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{font-size:12px;color:var(--ink2);font-weight:600;position:sticky;top:0;background:var(--surface);cursor:pointer;user-select:none}
+tr.row{cursor:pointer}
+tr.row:hover td{background:rgba(37,125,224,.06)}
+.badge{display:inline-block;min-width:22px;text-align:center;border-radius:4px;padding:1px 6px;font-weight:600;font-size:12px}
+.b1,.b2,.b3,.b4{color:#fff}.b5,.b6{color:#0b0b0b}
+.b1{background:var(--t1)}.b2{background:var(--t2)}.b3{background:var(--t3)}.b4{background:var(--t4)}.b5{background:var(--t5)}.b6{background:var(--t6)}
+.tag{font-size:11px;border:1px solid var(--axis);border-radius:10px;padding:0 6px;color:var(--ink2);white-space:nowrap}
+.tag.old{border-color:var(--s2);color:var(--ink)}
+.detail td{background:var(--page)}
+.detail h4{margin:8px 0 4px;font-size:13px}
+.src{margin:4px 0 8px;padding-left:0;list-style:none}
+.src li{margin:6px 0}
+.src .bel{color:var(--ink2);font-size:12px;display:block;margin-left:30px}
+a{color:var(--link)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin:4px 0 8px;flex-wrap:wrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#chart{width:100%;height:260px;display:block}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.15);border-radius:6px;padding:6px 9px;font-size:12px;display:none;z-index:9}
+.muted{color:var(--ink2)}
+.tblwrap{max-height:70vh;overflow:auto}
+.warn{color:var(--ink);border-left:3px solid var(--warn);padding-left:6px}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<h1>Bodengebundene Luftverteidigung – Bestellungen &amp; Lieferungen</h1>
+<p class="sub">IRIS-T SLM/SLS/SLM Naval/SLX · SAMP/T (alt &amp; NG) · HİSAR-A/O · SİPER · NASAMS · NOMADS · EMADS · Patriot. Recherchestand 03.12.2026. Ukraine nur als Empfänger, ohne Abgaben aus Streitkräftebeständen. Zeile anklicken für alle Quellen und Belegstellen.</p>
+
+<div class="card filters" id="filters">
+  <label>System<select id="fSys"><option value="">alle</option></select></label>
+  <label>Käuferland<select id="fLand"><option value="">alle</option></select></label>
+  <label>Status<select id="fSt"><option value="">alle</option></select></label>
+  <label>Bestelltyp<select id="fTyp"><option value="">alle</option></select></label>
+  <label>Vertrauen Bestellung mind.<select id="fV"><option value="6">alle (1–6)</option><option value="1">1</option><option value="2">≤2</option><option value="3">≤3</option><option value="4">≤4</option><option value="5">≤5</option></select></label>
+  <label>SAMP/T-Version<select id="fAlt"><option value="">alle</option><option value="alt">nur alte Version</option><option value="ng">nur NG</option></select></label>
+  <label>Suche<input id="fQ" placeholder="Text…"></label>
+</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="card" style="margin-top:16px">
+  <strong>Feuereinheiten je Jahr – bestellt (Vertrag) vs. erhalten</strong>
+  <div class="muted" style="font-size:12px">Nur Einträge mit belegter Feuereinheiten-Zahl; Absichten und Genehmigungen ausgenommen. Folgt den Filtern oben.</div>
+  <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Bestellt</span><span><span class="sw" style="background:var(--s2)"></span>Erhalten</span></div>
+  <svg id="chart" role="img" aria-label="Balkendiagramm Feuereinheiten je Jahr"></svg>
+</div>
+
+<div class="card">
+  <div class="legend" id="stufenlegende"></div>
+  <div class="tblwrap"><table id="tbl"><thead><tr>
+    <th data-k="sys">System</th><th data-k="ver">Version</th><th data-k="land">Käufer</th><th data-k="typ">Typ</th><th data-k="st">Status</th>
+    <th data-k="jb">Bestellt</th><th data-k="m">Menge</th><th data-k="fe">FE</th><th data-k="lsum">Erhalten</th><th data-k="plan">Geplante Lieferung</th>
+    <th data-k="vb">Vertr. B</th><th data-k="vl">Vertr. L</th><th data-k="nq">Quellen</th>
+  </tr></thead><tbody></tbody></table></div>
+</div>
+<div id="tip"></div>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const badge = v => v ? `<span class="badge b${v}" title="${esc(D.stufen[v])}">${v}</span>` : '<span class="muted">–</span>';
+const sysIdx = s => { const i = D.sysorder.indexOf(s); return i < 0 ? 99 : i; };
+D.recs.forEach(r => {
+  r.lsum = r.lief.reduce((a, l) => a + (l.m || 0), 0) || null;
+  const all = new Set([...r.qb, ...r.qp, ...r.lief.flatMap(l => l.q)]);
+  r.all = [...all].filter(q => D.q[q]);
+  r.nq = r.all.length;
+  r.ns = r.all.filter(q => D.q[q].t === "staatlich").length;
+});
+function fill(id, vals) { const s = $(id); vals.forEach(v => s.insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`)); }
+fill("#fSys", [...new Set(D.recs.map(r => r.sys))].sort((a, b) => sysIdx(a) - sysIdx(b)));
+fill("#fLand", [...new Set(D.recs.map(r => r.land))].sort());
+fill("#fSt", [...new Set(D.recs.map(r => r.st))].sort());
+fill("#fTyp", [...new Set(D.recs.map(r => r.typ).filter(Boolean))].sort());
+$("#stufenlegende").innerHTML = "Vertrauensstufe: " + Object.entries(D.stufen).map(([k, v]) => `<span>${badge(+k)} ${esc(v)}</span>`).join("");
+
+let sortK = "sys", sortDir = 1, open = new Set();
+function filtered() {
+  const fs = $("#fSys").value, fl = $("#fLand").value, st = $("#fSt").value, ty = $("#fTyp").value,
+        fv = +$("#fV").value, fa = $("#fAlt").value, q = $("#fQ").value.toLowerCase();
+  return D.recs.filter(r => (!fs || r.sys === fs) && (!fl || r.land === fl) && (!st || r.st === st) && (!ty || r.typ === ty)
+    && (fv >= 6 || (r.vb && r.vb <= fv))
+    && (!fa || (fa === "alt" ? r.alt === true : r.alt === false))
+    && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+}
+function cmp(a, b) {
+  let x = a[sortK], y = b[sortK];
+  if (sortK === "sys") { x = sysIdx(x) * 1e4 + (a.jb || 0); y = sysIdx(y) * 1e4 + (b.jb || 0); }
+  if (x == null) return 1; if (y == null) return -1;
+  return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+}
+function srcList(ids) {
+  if (!ids.length) return '<p class="muted">keine</p>';
+  return '<ul class="src">' + ids.filter(i => D.q[i]).map(i => { const q = D.q[i];
+    return `<li>${badge(q.s)} <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.ti || q.u)}</a> – ${esc(q.h)} (${esc(q.t)}${q.d ? ", " + esc(q.d) : ""})${q.o ? "" : ' <span class="warn">nicht geöffnet</span>'} <span class="muted">[${esc(i)}]</span><span class="bel">„${esc(q.b)}“</span></li>`; }).join("") + "</ul>";
+}
+function render() {
+  const rows = filtered().sort(cmp);
+  const tb = $("#tbl tbody");
+  tb.innerHTML = rows.map(r => {
+    const verTag = r.alt === true ? ' <span class="tag old">alte Version</span>' : r.alt === false ? ' <span class="tag">NG</span>' : "";
+    let h = `<tr class="row" data-id="${esc(r.id)}"><td>${esc(r.sys)}</td><td>${esc(r.ver)}${verTag}</td><td>${esc(r.land)}</td><td>${esc(r.typ)}</td><td>${esc(r.st)}</td>
+      <td>${esc(r.jb)}</td><td>${r.m != null ? esc(r.m) + " " + esc(r.me || "") : ""}</td><td>${esc(r.fe)}</td>
+      <td>${r.lief.map(l => esc(l.j) + ": " + esc(l.m ?? "?") + " " + esc(l.e || "")).join("<br>")}</td><td>${esc(r.plan)}</td>
+      <td>${badge(r.vb)}</td><td>${badge(r.vl)}</td><td>${r.nq}${r.ns ? ` <span class="muted">(${r.ns} staatl.)</span>` : ""}</td></tr>`;
+    if (open.has(r.id)) {
+      h += `<tr class="detail"><td colspan="13"><strong>${esc(r.id)}</strong> · Originaltext Menge: ${esc(r.mt) || "–"} · Vertragswert: ${esc(r.wert) || "–"}
+        ${r.wid ? `<p class="warn">Widersprüche: ${esc(r.wid)}</p>` : ""}${r.bem ? `<p>${esc(r.bem)}</p>` : ""}
+        <h4>Quellen Bestellung</h4>${srcList(r.qb)}
+        ${r.lief.length ? "<h4>Lieferungen</h4>" + r.lief.map(l => `<p>${esc(l.j)}: ${esc(l.m ?? "?")} ${esc(l.e || "")} – ${esc(l.t)}</p>${srcList(l.q)}`).join("") : ""}
+        ${r.qp.length ? "<h4>Quellen Lieferplan</h4>" + srcList(r.qp) : ""}</td></tr>`;
+    }
+    return h;
+  }).join("");
+  tiles(rows); chart(rows);
+}
+function tiles(rows) {
+  const qs = new Set(rows.flatMap(r => r.all));
+  const st = [...qs].filter(q => D.q[q].t === "staatlich").length;
+  const lands = new Set(rows.map(r => r.land)).size;
+  const fe = rows.filter(r => ["Vertrag unterzeichnet","In Lieferung","Vollständig geliefert"].includes(r.st) && r.typ === "System").reduce((a, r) => a + (r.fe || 0), 0);
+  $("#tiles").innerHTML = [[rows.length, "Datensätze"], [lands, "Käuferländer"], [qs.size, "Quellen"], [st, "davon staatlich"], [fe, "Feuereinheiten bestellt (Vertrag, belegt)"]]
+    .map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+}
+function chart(rows) {
+  const svg = $("#chart"), W = svg.clientWidth || 900, H = 260, m = {l: 36, r: 8, t: 10, b: 28};
+  const b = {}, g = {};
+  rows.forEach(r => {
+    if (["Vertrag unterzeichnet","In Lieferung","Vollständig geliefert"].includes(r.st) && r.typ === "System" && r.fe && r.jb) b[r.jb] = (b[r.jb] || 0) + r.fe;
+    r.lief.forEach(l => { if (l.j && l.m && /^(feuer|batter|system)/i.test(l.e || "")) g[l.j] = (g[l.j] || 0) + l.m; });
+  });
+  const ys = [...new Set([...Object.keys(b), ...Object.keys(g)].map(Number))].sort((a, c) => a - c);
+  if (!ys.length) { svg.innerHTML = `<text x="10" y="30" fill="var(--ink2)">Keine Feuereinheiten-Daten für diese Auswahl.</text>`; return; }
+  const years = []; for (let y = ys[0]; y <= ys[ys.length - 1]; y++) years.push(y);
+  const max = Math.max(1, ...years.map(y => Math.max(b[y] || 0, g[y] || 0)));
+  const step = Math.pow(10, Math.floor(Math.log10(max))), top = Math.ceil(max / step) * step;
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, bw = iw / years.length, barW = Math.max(2, Math.min(14, (bw - 6) / 2));
+  const y = v => m.t + ih - v / top * ih;
+  let s = "";
+  for (let i = 0; i <= 4; i++) { const v = top * i / 4, yy = y(v);
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="var(${i ? "--grid" : "--axis"})"/><text x="${m.l - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${Math.round(v * 10) / 10}</text>`; }
+  const every = Math.ceil(years.length / Math.floor(iw / 40));
+  const bar = (x, v, col) => { if (!v) return ""; const h = ih * v / top, r = Math.min(4, barW / 2, h);
+    return `<path d="M${x},${y(0)}V${y(v) + r}q0,-${r} ${r},-${r}h${barW - 2 * r}q${r},0 ${r},${r}V${y(0)}Z" fill="var(${col})"/>`; };
+  years.forEach((yr, i) => { const cx = m.l + bw * i + bw / 2;
+    s += bar(cx - barW - 1, b[yr], "--s1") + bar(cx + 1, g[yr], "--s2");
+    if (i % every === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${yr}</text>`;
+    s += `<rect x="${m.l + bw * i}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent" data-y="${yr}" data-b="${b[yr] || 0}" data-g="${g[yr] || 0}"/>`; });
+  svg.innerHTML = s;
+}
+const tip = $("#tip");
+$("#chart").addEventListener("mousemove", e => { const t = e.target.closest("rect[data-y]"); if (!t) { tip.style.display = "none"; return; }
+  tip.innerHTML = `<strong>${t.dataset.y}</strong><br><span class="sw" style="background:var(--s1)"></span>Bestellt: ${t.dataset.b} FE<br><span class="sw" style="background:var(--s2)"></span>Erhalten: ${t.dataset.g} FE`;
+  tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+$("#chart").addEventListener("mouseleave", () => tip.style.display = "none");
+$("#tbl tbody").addEventListener("click", e => { const tr = e.target.closest("tr.row"); if (!tr || e.target.closest("a")) return;
+  const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render(); });
+document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
+document.querySelectorAll("#filters select, #filters input").forEach(el => el.addEventListener("input", render));
+window.addEventListener("resize", render);
+render();
+</script>
+</body>
+</html>
