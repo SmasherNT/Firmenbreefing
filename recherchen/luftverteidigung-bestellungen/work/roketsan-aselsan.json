@@ -33,7 +33,7 @@
             "TUR-Q35",
             "TUR-Q7"
           ],
-          "vertrauen": 4
+          "vertrauen": 3
         }
       ],
       "geplante_lieferung": null,
@@ -46,8 +46,8 @@
       "quellen_plan": [],
       "vertrauen_bestellung": 3,
       "vertrauen_lieferung": 3,
-      "widersprueche": "Airforce Technology (2011) nennt €471m für Low-Altitude-Teil eines €721m-Vertrags 2011; Wikipedia nennt einen 'final contract' vom 20.06.2015 mit 314,9 Mio. EUR (Low) – unklar, ob Neuvertrag 2015 oder abweichende Angaben. Wikipedia spricht von 'dozens of Hisar-A+', AA/Defense News nennen keine Menge.",
-      "bemerkung": "Entwicklungs-/Qualifikations- und Erstbeschaffungsvertrag (Hauptauftragnehmer Aselsan, Roketsan Flugkörper). Ob die 2021 gelieferten HİSAR-A+ aus diesem Vertrag stammen, ist naheliegend (Serienvertrag erst 12/2023), aber nicht ausdrücklich belegt. Stückzahlen nie offiziell veröffentlicht. Staatliche Primärquelle (SSB/ssb.gov.tr) war nicht erreichbar (DNS-Fehler)."
+      "widersprueche": "Airforce Technology (2011) nennt €471m für den Low-Altitude-Teil eines €721m-Vertrags von 2011; Wikipedia nennt einen 'final contract' vom 20.06.2015 mit 314,9 Mio. EUR (Low) – unklar, ob Neuvertrag 2015 oder abweichende Angaben. Wikipedia spricht von 'dozens of Hisar-A+', AA/Defense News nennen keine Menge.",
+      "bemerkung": "Entwicklungs-/Qualifikations- und Erstbeschaffungsvertrag (Hauptauftragnehmer Aselsan, Roketsan Flugkörper). Dass die 2021 gelieferten HİSAR-A+ aus diesem Vertrag stammen, ist naheliegend (erster Serienvertrag erst 12/2023), aber nicht ausdrücklich belegt. 'Vollständig geliefert' beruht auf der SSB-Aussage 'tüm unsurlarıyla teslim edildi' (über AA/Defense News, Stufe 3). Stückzahlen nie offiziell veröffentlicht."
     },
     {
       "id": "HISAR-002",
@@ -93,30 +93,31 @@
         }
       ],
       "geplante_lieferung": "bis 2024",
-      "geplante_lieferung_text": "Demir (Juli 2021): HİSAR-O+-Lieferungen bis 2024 abgeschlossen",
+      "geplante_lieferung_text": "Demir (Juli 2021): HİSAR-O+-Lieferungen bis 2024 abgeschlossen; IRIS: letzte HİSAR-Lieferungen 2025",
       "quellen_bestellung": [
         "TUR-Q38",
         "TUR-Q39",
         "TUR-Q7"
       ],
       "quellen_plan": [
-        "TUR-Q35"
+        "TUR-Q35",
+        "TUR-Q78"
       ],
       "vertrauen_bestellung": 3,
       "vertrauen_lieferung": 4,
-      "widersprueche": "Wikipedia: 'final contract' 20.06.2015, Medium-Altitude 241,4 Mio. EUR vs. Airforce Technology 2011: €250m. Lieferbeginn Jan. 2022 (Indomiliter) vs. 19.02.2022 (Wikipedia).",
-      "bemerkung": "Entwicklungs-/Erstbeschaffungsvertrag. Status 'Vollständig geliefert' nur abgeleitet aus Ankündigung (Abschluss 2024) und Übergang zur Serie (12/2023); nicht ausdrücklich belegt. Spätere HİSAR-O-Lieferungen 2025 siehe HISAR-004."
+      "widersprueche": "Wikipedia: 'final contract' 20.06.2015, Medium-Altitude 241,4 Mio. EUR vs. Airforce Technology 2011: €250m. Lieferbeginn Jan. 2022 (Indomiliter) vs. 19.02.2022 (Wikipedia). Abschluss 2024 (Demir 2021) vs. 2025 (IRIS).",
+      "bemerkung": "Entwicklungs-/Erstbeschaffungsvertrag. Status 'Vollständig geliefert' nur abgeleitet aus angekündigtem Abschluss (2024/2025) und dem Übergang zur Serie (12/2023); nicht ausdrücklich belegt. Spätere HİSAR-O-Lieferungen 2025 siehe HISAR-004 (Vertragszuordnung unsicher)."
     },
     {
       "id": "HISAR-003",
       "system": "HİSAR-A+",
-      "version": "HİSAR-A+",
+      "version": "HİSAR-A+ (Serienfertigung; FFS/MLS-Startgeräte, IIR-Flugkörper)",
       "samp_t_alte_version": null,
       "hersteller": "Aselsan / Roketsan",
       "kaeuferland": "Türkei",
       "nutzer": "Heer und Luftwaffe (Kara Kuvvetleri Komutanlığı, Hava Kuvvetleri Komutanlığı)",
       "bestelltyp": "System",
-      "status": "Vertrag unterzeichnet",
+      "status": "In Lieferung",
       "bestellt_jahr": 2023,
       "bestellt_datum": "2023-12-15",
       "bestellt_menge": null,
@@ -126,8 +127,45 @@
       "normalisierung_hinweis": "",
       "vertragswert": null,
       "waehrung": null,
-      "vertragswert_text": "Gemeinsamer Serienvertrag HİSAR-A+/HİSAR-O+/SİPER Ürün-1: ASELSAN-Anteil 428.538.878,16 EUR + 4.884.244.675,07 TL (inkl. Vertragsänderung); Gesamtwert laut Wikipedia 'more than $1.5 billion'; Roketsan-Anteil nicht veröffentlicht – Aufteilung je System unbekannt",
-      "lieferungen": [],
+      "vertragswert_text": "Gemeinsamer Serienvertrag HİSAR-A+/HİSAR-O+/SİPER Ürün-1 vom 15.12.2023: ASELSAN-Anteil 428.538.878,16 EUR + 4.884.244.675,07 TL (inkl. Vertragsänderung; KAP); Gesamtwert laut Wikipedia 'more than $1.5 billion'; Roketsan-Anteil nicht veröffentlicht – Aufteilung je System unbekannt; Wert einmalig in HISAR-005 erfasst",
+      "lieferungen": [
+        {
+          "jahr": 2026,
+          "menge": null,
+          "einheit": null,
+          "text": "SSB-Wochenbulletin 12.01.2026: Abnahmeschuss mit Elementen aus der Serienlinie; 'muhtelif miktarda … HİSAR-A … envantere alındı' (Daily Sabah 30.12.2025: Abnahmeschuss, 'serial deliveries … accelerating')",
+          "quellen": [
+            "TUR-Q48",
+            "TUR-Q65"
+          ],
+          "vertrauen": 1
+        },
+        {
+          "jahr": 2026,
+          "menge": null,
+          "einheit": "Startgeräte und Flugkörper",
+          "text": "Feb. 2026: 'çeşitli miktarlarda Füze Fırlatma Sistemi (FFS) ve Tam Atım Füze' an Kara Kuvvetleri abgenommen (SSB 17.02.2026; MSB-Sprecher Aktürk 12.02.2026)",
+          "quellen": [
+            "TUR-Q51",
+            "TUR-Q69",
+            "TUR-Q70"
+          ],
+          "vertrauen": 1
+        },
+        {
+          "jahr": 2026,
+          "menge": null,
+          "einheit": "Startgeräte",
+          "text": "Juli 2026: erstmals HİSAR-A Füze Fırlatma Sistemi (MLS) an Hava Kuvvetleri Komutanlığı ('muhtelif miktarda'; Menge geheim) (SSB 07.07.2026; MSB 02.07.2026)",
+          "quellen": [
+            "TUR-Q54",
+            "TUR-Q66",
+            "TUR-Q67",
+            "TUR-Q68"
+          ],
+          "vertrauen": 1
+        }
+      ],
       "geplante_lieferung": "2025–2028 (Heer); 2026–2027 (Luftwaffe)",
       "geplante_lieferung_text": "Kara Kuvvetleri zusätzliche Lieferungen 2025–2028; Hava Kuvvetleri 2026–2027; Flugkörper 2025–2029",
       "quellen_bestellung": [
@@ -139,8 +177,10 @@
         "TUR-Q40",
         "TUR-Q27",
         "TUR-Q28",
+        "TUR-Q78",
         "TUR-Q36",
         "TUR-Q10",
+        "TUR-Q1",
         "TUR-Q7"
       ],
       "quellen_plan": [
@@ -148,14 +188,14 @@
         "TUR-Q11"
       ],
       "vertrauen_bestellung": 2,
-      "vertrauen_lieferung": null,
-      "widersprueche": "Envanter Medya nennt den 17.12.2023 als Datum, AA/KAP den 15.12.2023.",
-      "bemerkung": "Serienproduktionsvertrag SSB mit Aselsan/Roketsan vom 15.12.2023 (gemeinsam mit HİSAR-O+ und SİPER Ürün-1; Wert siehe HISAR-005 – hier nicht doppelt gezählt). Vorausgegangen: Beschluss des Savunma Sanayii İcra Komitesi (SSİK) vom 20.12.2022 zur 'new serial production of SİPER, HİSAR and SUNGUR'. KAP nennt nur 'Hava Savunma Sistemleri'; die Zuordnung zu HİSAR/SİPER stammt aus Medienberichten zur Zeremonie am selben Tag. Mengen nicht veröffentlicht. Konkrete HİSAR-A+-Serienlieferungen 2025/2026 nicht gefunden."
+      "vertrauen_lieferung": 1,
+      "widersprueche": "Envanter Medya nennt den 17.12.2023 als Vertragsdatum, AA/KAP/IRIS den 15.12.2023. MSB/SSB bezeichnen die gelieferten Systeme als 'HİSAR-A', der Vertrag laut TurDef 'HİSAR A+'.",
+      "bemerkung": "Serienproduktionsvertrag SSB–Aselsan/Roketsan vom 15.12.2023 (gemeinsam mit HİSAR-O+ und SİPER Ürün-1). Vorausgegangen: SSİK-Beschluss 20.12.2022 ('new serial production of SİPER, HİSAR and SUNGUR'). KAP nennt nur 'Hava Savunma Sistemleri'; die Zuordnung zu HİSAR/SİPER stammt aus den Berichten zur Zeremonie am selben Tag. Mengen nicht veröffentlicht. Zuordnung der Lieferungen 2026 zu diesem Vertrag (statt zum Folgevertrag HISAR-009 von 07/2026) ist zeitlich naheliegend, aber nicht ausdrücklich belegt. Aselsan-Investorenpräsentation: 2024 'HİSAR ve KORKUT'un seri üretim faaliyetleri kapsamında yeni bataryalarının teslimatlarına devam edilmiştir' (Variante nicht genannt, TUR-Q62)."
     },
     {
       "id": "HISAR-004",
       "system": "HİSAR-O+",
-      "version": "HİSAR-O / HİSAR-O+",
+      "version": "HİSAR-O / HİSAR-O+ (Medienbezeichnung beim Çelik-Kubbe-Paket: 'Hisar O 100')",
       "samp_t_alte_version": null,
       "hersteller": "Aselsan / Roketsan",
       "kaeuferland": "Türkei",
@@ -168,10 +208,10 @@
       "bestellt_einheit": null,
       "bestellt_menge_text": null,
       "feuereinheiten_normalisiert": null,
-      "normalisierung_hinweis": "Wikipedia (Hürriyet/Akyol): Standard-Hisar-O-Batterie = 7 Fahrzeuge; 21 Fahrzeuge / 3 Systeme passt zu 3 Batterien, aber nicht ausdrücklich als Batterien bezeichnet – daher nicht normalisiert.",
+      "normalisierung_hinweis": "Aselsan-GM Akyol: HİSAR-Mittelstreckenbatterie 'normalde 7 araçtan oluşan bir batarya'; 21 Fahrzeuge / 3 Systeme entspräche 3 Batterien, wird von den Quellen aber nicht ausdrücklich als Batterien bezeichnet – daher nicht normalisiert.",
       "vertragswert": null,
       "waehrung": null,
-      "vertragswert_text": "Teil des gemeinsamen Serienvertrags (siehe HISAR-005); Einzelwert nicht veröffentlicht",
+      "vertragswert_text": "Gemeinsamer Serienvertrag HİSAR-A+/HİSAR-O+/SİPER Ürün-1 vom 15.12.2023: ASELSAN-Anteil 428.538.878,16 EUR + 4.884.244.675,07 TL (inkl. Vertragsänderung; KAP); Gesamtwert laut Wikipedia 'more than $1.5 billion'; Roketsan-Anteil nicht veröffentlicht – Aufteilung je System unbekannt; Wert einmalig in HISAR-005 erfasst",
       "lieferungen": [
         {
           "jahr": 2025,
@@ -187,24 +227,28 @@
           "jahr": 2025,
           "menge": 3,
           "einheit": "Systeme",
-          "text": "27.08.2025 Çelik-Kubbe-Übergabe: 3 HİSAR (Wikipedia: Hisar-O) mit zusammen 21 Fahrzeugen (Teil des 47-Fahrzeug-Pakets, 460 Mio. USD)",
+          "text": "27.08.2025 Çelik-Kubbe-Übergabe: 3 HİSAR (Wikipedia: Hisar-O; Daily Sabah: 'Hisar O 100') mit zusammen 21 Fahrzeugen (Teil des 47-Fahrzeug-Pakets, 460 Mio. USD)",
           "quellen": [
             "TUR-Q30",
             "TUR-Q31",
+            "TUR-Q76",
+            "TUR-Q77",
+            "TUR-Q63",
             "TUR-Q7",
             "TUR-Q1"
           ],
-          "vertrauen": 4
+          "vertrauen": 3
         },
         {
           "jahr": 2025,
           "menge": null,
           "einheit": null,
-          "text": "18.12.2025 MSB: HİSAR-O bei Kara Kuvvetleri nach Muayene/Kabul im Dienst; Menge nicht genannt",
+          "text": "18./19.12.2025 MSB: HİSAR-O bei Kara Kuvvetleri nach Muayene/Kabul im Dienst; Menge nicht genannt",
           "quellen": [
-            "TUR-Q33"
+            "TUR-Q33",
+            "TUR-Q71"
           ],
-          "vertrauen": 4
+          "vertrauen": 3
         }
       ],
       "geplante_lieferung": "2025–2028 (Heer); 2026–2027 (Luftwaffe)",
@@ -216,8 +260,13 @@
         "TUR-Q9",
         "TUR-Q11",
         "TUR-Q40",
+        "TUR-Q27",
+        "TUR-Q28",
+        "TUR-Q78",
         "TUR-Q36",
-        "TUR-Q10"
+        "TUR-Q10",
+        "TUR-Q1",
+        "TUR-Q7"
       ],
       "quellen_plan": [
         "TUR-Q4",
@@ -225,8 +274,8 @@
       ],
       "vertrauen_bestellung": 2,
       "vertrauen_lieferung": 3,
-      "widersprueche": "AA-Artikel zum 27.08.2025 nennt '3 HİSAR' ohne Variante; Wikipedia spricht von 'three Hisar-O systems with 21 vehicles'. DefenceTurk: erstes HİSAR-Serienmitglied erst Ende 2025 – Lieferungen Feb. 2025 könnten noch aus dem Erstvertrag (HISAR-002) stammen.",
-      "bemerkung": "Zuordnung der Lieferungen 2025 zu diesem Serienvertrag ist nicht ausdrücklich belegt (Vertragszuordnung unklar). Mengen der MSB-Meldungen nicht genannt."
+      "widersprueche": "AA-Artikel zum 27.08.2025 nennt '3 HİSAR' ohne Variante; Wikipedia 'three Hisar-O systems with 21 vehicles'. Präsidialamt (iletisim.gov.tr) nennt nur 47 Fahrzeuge/460 Mio. USD ohne Systemaufschlüsselung. DefenceTurk: erstes HİSAR-Serienmitglied erst Ende 2025 – Lieferungen Feb. 2025 könnten noch aus dem Erstvertrag (HISAR-002) stammen.",
+      "bemerkung": "Zuordnung der Lieferungen 2025 zu diesem Serienvertrag ist nicht ausdrücklich belegt. Mengen der MSB-Meldungen nicht genannt. Görgün (AA 07.04.2026) zählt HİSAR-O zu den gelieferten Systemen (TUR-Q86). Keine belegte HİSAR-O-Lieferung an die Luftwaffe gefunden. Daily-Sabah-Meinungsbeitrag (06/2026): Aselsan werde 'more than 10 batteries of Hisar and Siper' an die Luftwaffe liefern (TUR-Q87, Stufe 5)."
     },
     {
       "id": "HISAR-005",
@@ -247,54 +296,75 @@
       "normalisierung_hinweis": "",
       "vertragswert": 428538878.16,
       "waehrung": "EUR",
-      "vertragswert_text": "ASELSAN-Anteil 428.538.878,16 EUR + 4.884.244.675,07 TL für gemeinsamen Vertrag SİPER Ürün-1 / HİSAR-A+ / HİSAR-O+ (nicht nur SİPER); Wikipedia: Gesamt 'more than $1.5 billion'; Roketsan-Anteil unbekannt",
+      "vertragswert_text": "ASELSAN-Anteil 428.538.878,16 EUR + 4.884.244.675,07 TL für den gemeinsamen Vertrag SİPER Ürün-1 / HİSAR-A+ / HİSAR-O+ (nicht nur SİPER); Wikipedia: gesamt 'more than $1.5 billion'; Roketsan-Anteil unbekannt",
       "lieferungen": [
         {
           "jahr": 2024,
           "menge": null,
           "einheit": null,
-          "text": "28.10.2024 Görgün (X): SİPER Ürün-1 'envantere girdi'; Roketsan: an TSK geliefert; Menge nicht genannt",
+          "text": "28.10.2024 Görgün (X): SİPER Ürün-1 'envantere girdi'; Roketsan: an TSK geliefert; Aselsan: 2024 'ordumuza ilk defa teslim edilmiştir'; Menge nicht genannt",
           "quellen": [
             "TUR-Q29",
+            "TUR-Q62",
+            "TUR-Q63",
             "TUR-Q8"
           ],
-          "vertrauen": 4
+          "vertrauen": 2
         },
         {
           "jahr": 2025,
           "menge": 1,
           "einheit": "System",
-          "text": "27.08.2025: 1 SİPER mit 10 zugehörigen Fahrzeugen im 47-Fahrzeug-Çelik-Kubbe-Paket (460 Mio. USD)",
+          "text": "27.08.2025: 1 SİPER mit 10 zugehörigen Fahrzeugen im 47-Fahrzeug-Çelik-Kubbe-Paket (460 Mio. USD); Aselsan 2025: 'SİPER'in ilave kabulleri gerçekleştirilmiştir'",
           "quellen": [
             "TUR-Q30",
             "TUR-Q31",
+            "TUR-Q76",
+            "TUR-Q77",
+            "TUR-Q62",
             "TUR-Q1",
             "TUR-Q8"
           ],
-          "vertrauen": 4
+          "vertrauen": 3
         },
         {
           "jahr": 2026,
           "menge": 1,
           "einheit": "System/Batterie",
-          "text": "04./05.01.2026 Görgün: 'bir SİPER Sistemi'nin daha' nach Abnahmeschuss einer Serienbatterie ins Inventar",
+          "text": "04.01.2026 Görgün: 'bir SİPER Sistemi'nin daha' nach Abnahmeschuss einer Serienbatterie ins Inventar; SSB-Bulletin 12.01.2026 bestätigt den Abnahmeschuss ('otonom batarya kabulüne yönelik atışlı test')",
           "quellen": [
+            "TUR-Q49",
             "TUR-Q34",
-            "TUR-Q1",
-            "TUR-Q8",
+            "TUR-Q79",
+            "TUR-Q80",
+            "TUR-Q81",
+            "TUR-Q82",
+            "TUR-Q84",
             "TUR-Q47"
           ],
-          "vertrauen": 4
+          "vertrauen": 3
         },
         {
           "jahr": 2026,
           "menge": 1,
           "einheit": "Batterie",
-          "text": "26.03.2026 MSB: 'one more SİPER Product 1 battery' geliefert",
+          "text": "SSB 09.02.2026 / MSB 05.02.2026: 'SİPER-1 Bataryası envantere alındı' (an Hava Kuvvetleri, zusammen mit ALP 100-G)",
           "quellen": [
+            "TUR-Q50",
+            "TUR-Q83"
+          ],
+          "vertrauen": 1
+        },
+        {
+          "jahr": 2026,
+          "menge": 1,
+          "einheit": "Batterie",
+          "text": "SSB 30.03.2026: 'Bir adet Uzun Menzilli Bölge Hava ve Füze Savunma Sistemi SİPER-1 Bataryası … Türk Hava Kuvvetleri envanterine girdi' (MSB 26.03.2026)",
+          "quellen": [
+            "TUR-Q53",
             "TUR-Q32"
           ],
-          "vertrauen": 4
+          "vertrauen": 1
         }
       ],
       "geplante_lieferung": "2024–2029",
@@ -308,9 +378,12 @@
         "TUR-Q40",
         "TUR-Q27",
         "TUR-Q28",
+        "TUR-Q78",
         "TUR-Q36",
         "TUR-Q10",
         "TUR-Q1",
+        "TUR-Q7",
+        "TUR-Q61",
         "TUR-Q8"
       ],
       "quellen_plan": [
@@ -319,14 +392,14 @@
         "TUR-Q1"
       ],
       "vertrauen_bestellung": 2,
-      "vertrauen_lieferung": 4,
-      "widersprueche": "SİPER-Inventarisierung Okt. 2024 vs. DefenceTurk-Plan Serienlieferungen ab Jan. 2026 (Okt. 2024 evtl. Erst-/Vorserienbatterie); Wikipedia-Infobox 'in service 2020' widerspricht Fließtext (Okt. 2024). Vertragsdatum 15.12.2023 (KAP/AA) vs. 17.12.2023 (Envanter Medya). Wikipedia: Türkei '5 or more batteries' – nicht durch Primärquelle belegt.",
-      "bemerkung": "Vertragswert = Aselsan-Anteil am Gesamtvertrag (HİSAR-A+/O+ und SİPER), hier einmal erfasst; nicht auf SİPER allein aufteilbar. Batteriegesamtzahl nicht offengelegt ('Battery totals are not disclosed'). Standardbatterie laut Wikipedia/Hürriyet 14 Fahrzeuge. Weitere Lieferungen nach März 2026 nicht verifiziert."
+      "vertrauen_lieferung": 1,
+      "widersprueche": "Die Meldung vom 04.01.2026 (Abnahmeschuss, 'ein weiteres System') und die Inventarübernahme laut MSB/SSB vom 05./09.02.2026 könnten dieselbe Batterie betreffen – mögliche Doppelzählung. SSB-Bulletin 09.02.2026 nennt SİPER-1 'Orta Menzilli', sonst 'Uzun Menzilli'. SİPER-Inventarisierung Okt. 2024 vs. DefenceTurk-Plan Serienlieferungen ab Jan. 2026 (Okt. 2024 evtl. Erst-/Vorserienbatterie). Wikipedia-Infobox 'in service 2020' widerspricht dem Fließtext (Okt. 2024). Vertragsdatum 15.12.2023 (KAP/AA/IRIS) vs. 17.12.2023 (Envanter Medya). Wikipedia: Türkei '5 or more batteries' – keine Primärquelle.",
+      "bemerkung": "Vertragswert = Aselsan-Anteil am Gesamtvertrag (HİSAR-A+/O+ und SİPER), hier einmal erfasst; nicht auf SİPER allein aufteilbar. Batteriegesamtzahl nicht offengelegt. Standardbatterie laut Aselsan-GM Akyol 14 Fahrzeuge (TUR-Q85). SSB 26.10.2026: SİPER 'Hava Kuvvetleri Komutanlığı envanterindeki' – Blok-I-Schuss in Sinop (TUR-Q59). Weitere Lieferungen nach März 2026 nicht verifiziert. SİPER-Entwicklungsvertrag SSB–ASELSAN/ROKETSAN/TÜBİTAK SAGE (SSB-Projektseite, ohne Datum/Wert) nicht als eigener Datensatz erfasst."
     },
     {
       "id": "HISAR-006",
       "system": "SİPER",
-      "version": "Langstrecken-Luftverteidigung (vermutlich SİPER; im KAP nicht benannt)",
+      "version": "Langstrecken-Luftverteidigung (vermutlich SİPER; in KAP/SSB nicht benannt)",
       "samp_t_alte_version": null,
       "hersteller": "Aselsan / Roketsan",
       "kaeuferland": "Türkei",
@@ -347,21 +420,22 @@
       "geplante_lieferung": null,
       "geplante_lieferung_text": null,
       "quellen_bestellung": [
+        "TUR-Q57",
         "TUR-Q19",
         "TUR-Q20"
       ],
       "quellen_plan": [],
-      "vertrauen_bestellung": 5,
+      "vertrauen_bestellung": 4,
       "vertrauen_lieferung": null,
       "widersprueche": "",
-      "bemerkung": "KAP-Meldung vom 01.10.2026: Zusatzverträge zu 'Uzun Menzilli Hava Savunma Sistemleri'nin devam eden seri üretim projeleri'. KAP nennt kein System; Zuordnung zu SİPER ist Einschätzung der Medien (Envanter Medya ausdrücklich als eigene Bewertung) – daher Vertrauen 5 für die SİPER-Zuordnung (der Vertrag selbst ist durch die KAP-Meldung laut zwei Medien belegt; Original-KAP-Bildirim-Nummer nicht gefunden). Liefertermine/Mengen nicht veröffentlicht."
+      "bemerkung": "SSB-Bulletin 05.10.2026 und KAP 01.10.2026: Zusatzverträge 'Uzun Menzilli Hava Savunma Sistemlerinin devam eden seri üretim projeleri kapsamında' über 1.008.500.000 EUR (Vertrag selbst Stufe 1). Ein System wird nicht genannt; SİPER ist das einzige auf der SSB-Projektliste geführte Langstrecken-Luftverteidigungsprojekt in Serie, die Zuordnung stammt aber nur aus Medien (Envanter Medya ausdrücklich als eigene Einschätzung) – daher vertrauen_bestellung 4 für die Aussage 'SİPER-Bestellung'. Original-KAP-Bildirim-Nummer nicht gefunden. Lieferplan/Mengen nicht veröffentlicht."
     },
     {
       "id": "HISAR-007",
       "system": "HİSAR-O",
       "version": "Trisula-O (auf HİSAR-O/O+-Basis; Trisula-O Missile System + Weapon System)",
       "samp_t_alte_version": null,
-      "hersteller": "Roketsan (Unterauftragnehmer) / Excalibur Army (Hauptauftragnehmer lt. AMR)",
+      "hersteller": "Roketsan (lt. AMR Unterauftragnehmer) / Excalibur Army (lt. AMR Hauptauftragnehmer)",
       "kaeuferland": "Indonesien",
       "nutzer": null,
       "bestelltyp": "System",
@@ -392,14 +466,14 @@
       "vertrauen_bestellung": 1,
       "vertrauen_lieferung": null,
       "widersprueche": "Aviation Week: nur 'memorandum of understanding for the potential purchase of the HISAR'; Kemhan, Defense News, AMR: Kaufvertrag (kontrak jual beli). Nutzer: Defense News 'Indonesian Army', Wikipedia 'Indonesian Air Force'. AMR: Excalibur Hauptauftragnehmer; Kemhan nennt Roketsan als Vertragspartner.",
-      "bemerkung": "Unterzeichnet auf der Indo Defence 2022 (Jakarta) im Beisein von Verteidigungsminister Prabowo. Kemhan nennt 'Trisula'; Gleichsetzung Trisula-O ≈ HİSAR-O stammt aus Medien. Wert, Menge und Lieferplan nicht veröffentlicht; keine Lieferung gefunden (Stand 12/2026)."
+      "bemerkung": "Unterzeichnet auf der Indo Defence 2022 (Jakarta) im Beisein von Verteidigungsminister Prabowo. Kemhan nennt nur 'Trisula'; die Gleichsetzung Trisula-O ≈ HİSAR-O stammt aus Medien (Stufe 4/5). Wert, Menge und Lieferplan nicht veröffentlicht; keine Lieferung gefunden (Stand 12/2026)."
     },
     {
       "id": "HISAR-008",
       "system": "SİPER",
       "version": "Trisula-U (Langstrecke; laut Medien Hisar-U/SİPER-Basis)",
       "samp_t_alte_version": null,
-      "hersteller": "Roketsan (Unterauftragnehmer) / Excalibur Army (Hauptauftragnehmer lt. AMR)",
+      "hersteller": "Roketsan (lt. AMR Unterauftragnehmer) / Excalibur Army (lt. AMR Hauptauftragnehmer)",
       "kaeuferland": "Indonesien",
       "nutzer": null,
       "bestelltyp": "System",
@@ -422,13 +496,177 @@
         "TUR-Q43",
         "TUR-Q46",
         "TUR-Q45",
-        "TUR-Q8"
+        "TUR-Q8",
+        "TUR-Q1"
       ],
       "quellen_plan": [],
       "vertrauen_bestellung": 1,
       "vertrauen_lieferung": null,
-      "widersprueche": "Indomiliter/Airspace Review: Trisula-U = Hisar-U (Langstrecke, ~70 km, damals Prototyp); Wikipedia ordnet Trisula-U SİPER zu; Envanter Medya: SİPER-Bezug von Roketsan nicht bestätigt ('company has not released details').",
-      "bemerkung": "Bestellung durch Kemhan auf Indo Defence 2022 belegt (staatliche Quelle), aber die Zuordnung zum System SİPER ist nur medienseitig (Stufe 4–5). Keine Lieferung gefunden."
+      "widersprueche": "Indomiliter/Airspace Review: Trisula-U = Hisar-U (Langstrecke, ~70 km, damals Prototyp); Wikipedia ordnet Trisula-U SİPER zu; Envanter Medya: SİPER-Bezug von Roketsan nicht bestätigt ('the company has not released details').",
+      "bemerkung": "Bestellung 'Trisula-U' durch Kemhan auf der Indo Defence 2022 staatlich belegt; die Zuordnung zum System SİPER ist nur medienseitig (Stufe 4–5). Keine Lieferung gefunden."
+    },
+    {
+      "id": "HISAR-009",
+      "system": "HİSAR-A",
+      "version": "HİSAR-A (ilave seri üretim)",
+      "samp_t_alte_version": null,
+      "hersteller": "Aselsan / Roketsan",
+      "kaeuferland": "Türkei",
+      "nutzer": null,
+      "bestelltyp": "System",
+      "status": "Vertrag unterzeichnet",
+      "bestellt_jahr": 2026,
+      "bestellt_datum": "2026-07-10",
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": null,
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": "Kein Wert für die HİSAR-Verträge veröffentlicht. Am selben Tag meldete ASELSAN 'separately' einen Vertrag über 1.470.500.012,38 EUR 'hava savunma sistemlerinin devam eden seri üretim projelerine ilave' (KAP 1631439) – ob dies der Aselsan-Anteil an den HİSAR-Verträgen ist, ist nicht belegt.",
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "TUR-Q55",
+        "TUR-Q72",
+        "TUR-Q73",
+        "TUR-Q74",
+        "TUR-Q52"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 1,
+      "vertrauen_lieferung": null,
+      "widersprueche": "",
+      "bemerkung": "SSB-Bulletin 13.07.2026: '18 Şubat 2026 tarihli SSİK kararları doğrultusunda, ASELSAN ve ROKETSAN ile HİSAR-A ve HİSAR-O hava savunma sistemlerinin ilave seri üretimine yönelik sözleşmeler imzalandı'. Datum laut Yeni Şafak/Daily Sabah 10.07.2026. Mengen, Werte, Nutzer und Lieferplan nicht veröffentlicht. Zugehöriger KAP-Vertrag €1,47 Mrd. in luecken bzw. TUR-Q17 dokumentiert."
+    },
+    {
+      "id": "HISAR-010",
+      "system": "HİSAR-O",
+      "version": "HİSAR-O (ilave seri üretim)",
+      "samp_t_alte_version": null,
+      "hersteller": "Aselsan / Roketsan",
+      "kaeuferland": "Türkei",
+      "nutzer": null,
+      "bestelltyp": "System",
+      "status": "Vertrag unterzeichnet",
+      "bestellt_jahr": 2026,
+      "bestellt_datum": "2026-07-10",
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": null,
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": "Kein Wert veröffentlicht (siehe HISAR-009 zum zeitgleichen Aselsan-Vertrag 1.470.500.012,38 EUR ohne Systemnennung).",
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "TUR-Q55",
+        "TUR-Q72",
+        "TUR-Q73",
+        "TUR-Q74",
+        "TUR-Q52"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 1,
+      "vertrauen_lieferung": null,
+      "widersprueche": "",
+      "bemerkung": "Gemeinsam mit HISAR-009 auf Basis der SSİK-Beschlüsse vom 18.02.2026 unterzeichnet (SSB-Bulletin 13.07.2026). Ob HİSAR-O oder HİSAR-O+ gemeint ist, sagt die Quelle nicht. Mengen, Werte, Lieferplan nicht veröffentlicht."
+    },
+    {
+      "id": "HISAR-011",
+      "system": "HİSAR-A",
+      "version": "HİSAR-A (laut OSINT/Video)",
+      "samp_t_alte_version": null,
+      "hersteller": "Aselsan / Roketsan",
+      "kaeuferland": "Sudan",
+      "nutzer": "Sudanesische Streitkräfte (SAF)",
+      "bestelltyp": "System",
+      "status": "In Lieferung",
+      "bestellt_jahr": null,
+      "bestellt_datum": null,
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": null,
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": null,
+      "lieferungen": [
+        {
+          "jahr": null,
+          "menge": null,
+          "einheit": null,
+          "text": "Geliefert vor Mai 2026 (Jahr unbekannt): RSF-Video 21./22.05.2026 (angebliche Zerstörung eines SAF-HİSAR-A in North Kordofan) und Videos von HİSAR-A-Starts über Khartum (Juni 2026)",
+          "quellen": [
+            "TUR-Q89",
+            "TUR-Q90",
+            "TUR-Q91",
+            "TUR-Q7"
+          ],
+          "vertrauen": 6
+        }
+      ],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "TUR-Q89",
+        "TUR-Q90",
+        "TUR-Q7"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 6,
+      "vertrauen_lieferung": 6,
+      "widersprueche": "",
+      "bemerkung": "Nur Einsatzindizien (Videos/Trümmer, RSF-Behauptung); kein Vertrag, kein Datum, keine Menge, keine offizielle Bestätigung durch Türkei/Sudan/Hersteller. Status 'In Lieferung' nur als Platzhalter für 'mindestens teilweise geliefert, Umfang unbekannt'. Laut World Defense News erhielt Sudan türkische Systeme im Rahmen von 'bilateral military cooperation agreements'."
+    },
+    {
+      "id": "HISAR-012",
+      "system": "SİPER",
+      "version": "SİPER (unbestätigt)",
+      "samp_t_alte_version": null,
+      "hersteller": "Aselsan / Roketsan",
+      "kaeuferland": "unbekannt (nicht genannter Exportkunde)",
+      "nutzer": null,
+      "bestelltyp": "System",
+      "status": "Vollständig geliefert",
+      "bestellt_jahr": null,
+      "bestellt_datum": null,
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": null,
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": null,
+      "lieferungen": [
+        {
+          "jahr": 2026,
+          "menge": null,
+          "einheit": null,
+          "text": "Times of Islamabad (12.05.2026): 'Turkish officials confirmed the delivery' eines SİPER an ein ungenanntes Land – ohne Quelle/Käufer/Menge",
+          "quellen": [
+            "TUR-Q88"
+          ],
+          "vertrauen": 5
+        }
+      ],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "TUR-Q88"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 5,
+      "vertrauen_lieferung": 5,
+      "widersprueche": "Envanter Medya (25.09.2026): 'There is no publicly confirmed export contract for SİPER'; Defence MENA: kein bestätigter HİSAR/SİPER-Vertrag am Golf (nicht geöffnet).",
+      "bemerkung": "Einzelne schwache Quelle ohne Primärbeleg; Seiten-Datum unsicher. Nur zur Vollständigkeit erfasst. Keine staatliche oder Herstellerbestätigung gefunden."
     }
   ],
   "quellen": [
@@ -1617,11 +1855,13 @@
     }
   ],
   "luecken": [
-    "Stückzahlen (Batterien/Startgeräte/Flugkörper) der türkischen HİSAR- und SİPER-Verträge werden von SSB/Aselsan/Roketsan nicht veröffentlicht; Lieferungen meist ohne Mengenangabe ('muhtelif miktarda').",
-    "Mehrere Aselsan-KAP-Verträge mit SSB zu 'Hava Savunma Sistemleri' ohne Systemnennung, daher nicht HİSAR/SİPER zugeordnet: 11.11.2025 1.122.139.260 EUR (Lieferungen 2027–2030, TUR-Q21); 16.06.2026 780 Mio. EUR (Lieferungen 2028–2032, TUR-Q18); 10.07.2026 1.470.500.012,38 EUR 'devam eden seri üretim projelerine ilave' (TUR-Q17, TUR-Q16); 05.10.2026 2,46 Mrd. EUR 'Hibrit Hava Savunma' (TUR-Q22); 26.10.2026 523 Mio. EUR 'Yeni Nesil Hava ve Füze Savunma' (TUR-Q15). Wahrscheinlich teilweise HİSAR/SİPER-Serie (Çelik Kubbe), aber nicht belegt.",
-    "Aselsan–Roketsan-Zulieferverträge (23.09.2026 1,234 Mrd. EUR Subsysteme, TUR-Q14/Q13; 16.11.2026 1,28 Mrd. EUR Datalinks/Suchköpfe, TUR-Q26) ohne Programmnennung – vermutlich HİSAR/SİPER-Flugkörper, nicht belegt.",
-    "Aselsan-Exportverträge Luftverteidigung ohne Land/System: 02.10.2026 488,5 Mio. EUR (TUR-Q3/Q25), 03.11.2026 1,1 Mrd. USD (TUR-Q23/Q24). Kein bestätigter HİSAR- oder SİPER-Exportvertrag außer Indonesien (Trisula) gefunden.",
-    "Original-KAP-Bildirim zur Langstrecken-Zusatzbestellung vom 01.10.2026 nicht gefunden; SSB-Portal ssb.gov.tr nicht erreichbar (DNS-Fehler); MSB-SlaytHaber zur Vertragsunterzeichnung nicht abrufbar (Redirect-Schleife).",
-    "Widersprüchliche Vertragsgeschichte HİSAR-A/O: Vertrag Juni 2011 (€721m) vs. 'final contract' 20.06.2015 (Wikipedia) – Primärbeleg fehlt."
+    "Stückzahlen (Batterien/Startgeräte/Flugkörper) der türkischen HİSAR- und SİPER-Verträge werden von SSB/MSB/Aselsan/Roketsan nicht veröffentlicht; Lieferungen meist 'muhtelif miktarda'. Gesamtbestand SİPER/HİSAR unbekannt.",
+    "Aselsan-Verträge mit SSB zu 'Hava Savunma Sistemleri' ohne Systemnennung, daher nicht HİSAR/SİPER zugeordnet: 09.09.2025 ca. 1,9 Mrd. USD/1,65 Mrd. EUR, Lieferungen 2027–2031 (TUR-Q75; Aselsan-Liste 2025: 1.935 Mio. USD und 1.298 Mio. USD 'Hava Savunma Sistemleri', TUR-Q62); 11.11.2025 1.122.139.260 EUR 'devam eden seri üretim projelerine ilave', Lieferungen 2027–2030 (TUR-Q21); 16.06.2026 780 Mio. EUR, Lieferungen 2028–2032 (TUR-Q18); 10.07.2026 1.470.500.012,38 EUR (TUR-Q17/Q55 – zeitgleich mit HİSAR-A/O-Zusatzverträgen, Zuordnung unbelegt); 05.10.2026 2,46 Mrd. EUR 'Hibrit Hava Savunma' (TUR-Q22/Q58); 26.10.2026 523 Mio. EUR 'Yeni Nesil Hava ve Füze Savunma' (Entwicklung, TUR-Q15). Wahrscheinlich teilweise HİSAR/SİPER-Serie (Çelik Kubbe), aber nicht belegt.",
+    "Aselsan–Roketsan-Zulieferverträge (23.09.2026 1,234 Mrd. EUR Subsysteme, TUR-Q14/Q13/Q56; 16.11.2026 1,28 Mrd. EUR Datalinks/Suchköpfe, TUR-Q26) ohne Programmnennung – vermutlich HİSAR/SİPER-Flugkörper, nicht belegt.",
+    "Aselsan-Exportverträge Luftverteidigung ohne Land/System: 2025 'Hava Savunma Sistemleri – Yurt Dışı Müşteri 79 Mio. USD' (TUR-Q62); 02.10.2026 488,5 Mio. EUR (TUR-Q3/Q25/Q57); 03.11.2026 1,1 Mrd. USD (TUR-Q23/Q24/Q60). Kein bestätigter HİSAR- oder SİPER-Exportvertrag außer Indonesien (Trisula) gefunden; für Estland, Lettland, Aserbaidschan, Katar, Saudi-Arabien, Ägypten, Malaysia, Pakistan, Kuwait keine HİSAR/SİPER-Bestellung belegt (nur Delegationsbesuche bzw. unbelegte Medienbehauptungen).",
+    "Indonesien: keine Liefer-/Wert-/Mengenangaben zu Trisula-O/-U seit 2022; Zuordnung Trisula-U zu SİPER unbestätigt. HİSAR/SİPER auf indonesischen Balaputradewa-Fregatten (Marine) außerhalb des Umfangs (nicht bodengebunden).",
+    "Original-KAP-Bildirim zur Langstrecken-Zusatzbestellung vom 01.10.2026 nicht gefunden; MSB-Seiten (msb.gov.tr) nicht abrufbar (Redirect-Schleife/404); SSB-Nachrichtenarchiv nur für 2026 ausgewertet (ältere Bulletins nicht gelistet); Aselsan-Webseiten JS-gerendert (nicht lesbar).",
+    "Widersprüchliche Vertragsgeschichte HİSAR-A/O: Vertrag Juni 2011 (€721m) vs. 'final contract' 20.06.2015 (Wikipedia) – Primärbeleg fehlt.",
+    "Mögliche Doppelzählung SİPER-Lieferung Jan./Feb. 2026 (Abnahmeschuss vs. Inventarübernahme)."
   ]
 }
