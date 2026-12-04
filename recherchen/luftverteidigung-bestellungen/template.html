@@ -50,7 +50,7 @@ a{color:var(--link)}
 <body>
 <div class="viz-root">
 <h1>Bodengebundene Luftverteidigung – Bestellungen &amp; Lieferungen</h1>
-<p class="sub">IRIS-T SLM/SLS/SLM Naval/SLX · SAMP/T (alt &amp; NG) · HİSAR-A/O · SİPER · NASAMS · NOMADS · EMADS · Patriot. Recherchestand 03.12.2026. Ukraine nur als Empfänger, ohne Abgaben aus Streitkräftebeständen. Zeile anklicken für alle Quellen und Belegstellen.</p>
+<p class="sub">IRIS-T SLM/SLS/SLM Naval/SLX · SAMP/T (alt &amp; NG) · HİSAR-A/O · SİPER · NASAMS · NOMADS · EMADS · Patriot. Recherchestand 03./04.12.2026. Ukraine nur als Empfänger, ohne Abgaben aus Streitkräftebeständen. Zeile anklicken für alle Quellen und Belegstellen.</p>
 
 <div class="card filters" id="filters">
   <label>System<select id="fSys"><option value="">alle</option></select></label>
@@ -66,7 +66,7 @@ a{color:var(--link)}
 
 <div class="card" style="margin-top:16px">
   <strong>Feuereinheiten je Jahr – bestellt (Vertrag) vs. erhalten</strong>
-  <div class="muted" style="font-size:12px">Nur Einträge mit belegter Feuereinheiten-Zahl; Absichten und Genehmigungen ausgenommen. Folgt den Filtern oben.</div>
+  <div class="muted" style="font-size:12px">Nur Einträge mit belegter Feuereinheiten-Zahl; Absichten, Genehmigungen und Doppelungen ausgenommen. Folgt den Filtern oben.</div>
   <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Bestellt</span><span><span class="sw" style="background:var(--s2)"></span>Erhalten</span></div>
   <svg id="chart" role="img" aria-label="Balkendiagramm Feuereinheiten je Jahr"></svg>
 </div>
@@ -131,7 +131,8 @@ function render() {
       <td>${r.lief.map(l => esc(l.j) + ": " + esc(l.m ?? "?") + " " + esc(l.e || "")).join("<br>")}</td><td>${esc(r.plan)}</td>
       <td>${badge(r.vb)}</td><td>${badge(r.vl)}</td><td>${r.nq}${r.ns ? ` <span class="muted">(${r.ns} staatl.)</span>` : ""}</td></tr>`;
     if (open.has(r.id)) {
-      h += `<tr class="detail"><td colspan="13"><strong>${esc(r.id)}</strong> · Originaltext Menge: ${esc(r.mt) || "–"} · Vertragswert: ${esc(r.wert) || "–"}
+      h += `<tr class="detail"><td colspan="13"><strong>${esc(r.id)}</strong> · Originaltext Menge: ${esc(r.mt) || "–"} · Vertragswert: ${esc(r.wert) || "–"} · In Jahressumme: ${esc(r.sum)}
+        ${r.feh ? `<p class="muted">Feuereinheiten-Herleitung: ${esc(r.feh)}</p>` : ""}${r.kons ? `<p class="warn">Konsolidierung: ${esc(r.kons)}</p>` : ""}
         ${r.wid ? `<p class="warn">Widersprüche: ${esc(r.wid)}</p>` : ""}${r.bem ? `<p>${esc(r.bem)}</p>` : ""}
         <h4>Quellen Bestellung</h4>${srcList(r.qb)}
         ${r.lief.length ? "<h4>Lieferungen</h4>" + r.lief.map(l => `<p>${esc(l.j)}: ${esc(l.m ?? "?")} ${esc(l.e || "")} – ${esc(l.t)}</p>${srcList(l.q)}`).join("") : ""}
@@ -145,7 +146,7 @@ function tiles(rows) {
   const qs = new Set(rows.flatMap(r => r.all));
   const st = [...qs].filter(q => D.q[q].t === "staatlich").length;
   const lands = new Set(rows.map(r => r.land)).size;
-  const fe = rows.filter(r => ["Vertrag unterzeichnet","In Lieferung","Vollständig geliefert"].includes(r.st) && r.typ === "System").reduce((a, r) => a + (r.fe || 0), 0);
+  const fe = rows.filter(r => r.sum === "ja" && r.typ === "System").reduce((a, r) => a + (r.fe || 0), 0);
   $("#tiles").innerHTML = [[rows.length, "Datensätze"], [lands, "Käuferländer"], [qs.size, "Quellen"], [st, "davon staatlich"], [fe, "Feuereinheiten bestellt (Vertrag, belegt)"]]
     .map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 }
@@ -153,8 +154,8 @@ function chart(rows) {
   const svg = $("#chart"), W = svg.clientWidth || 900, H = 260, m = {l: 36, r: 8, t: 10, b: 28};
   const b = {}, g = {};
   rows.forEach(r => {
-    if (["Vertrag unterzeichnet","In Lieferung","Vollständig geliefert"].includes(r.st) && r.typ === "System" && r.fe && r.jb) b[r.jb] = (b[r.jb] || 0) + r.fe;
-    r.lief.forEach(l => { if (l.j && l.m && /^(feuer|batter|system)/i.test(l.e || "")) g[l.j] = (g[l.j] || 0) + l.m; });
+    if (r.sum === "ja" && r.typ === "System" && r.fe && r.jb) b[r.jb] = (b[r.jb] || 0) + r.fe;
+    r.lief.forEach(l => { if (l.j && l.m && /^(feuer|batter|system)/i.test(l.e || "") && !/bestand|kumul/i.test(l.e || "")) g[l.j] = (g[l.j] || 0) + l.m; });
   });
   const ys = [...new Set([...Object.keys(b), ...Object.keys(g)].map(Number))].sort((a, c) => a - c);
   if (!ys.length) { svg.innerHTML = `<text x="10" y="30" fill="var(--ink2)">Keine Feuereinheiten-Daten für diese Auswahl.</text>`; return; }

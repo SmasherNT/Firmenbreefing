@@ -68,6 +68,10 @@ def domain(url):
         return ""
 
 
+KONS = json.loads((BASE / "konsolidierung.json").read_text(encoding="utf-8")).get("summen_korrekturen", {}) \
+    if (BASE / "konsolidierung.json").exists() else {}
+
+
 def load():
     eintraege, quellen, luecken, agents = [], {}, [], []
     for f in sorted(WORK.glob("*.json")):
@@ -145,6 +149,17 @@ def pruefe(eintraege, quellen):
     return probleme
 
 
+def in_summe(e):
+    k = KONS.get(e.get("id"), {})
+    if e["status_norm"] not in VERTRAG_STATUS:
+        return "nein (kein Vertrag)"
+    if not k.get("summe", True):
+        return "nein (Doppelung)"
+    if "fk_summe" in k:
+        return f"teilweise ({k['fk_summe']})"
+    return "ja"
+
+
 def sys_key(s):
     return (SYSTEM_ORDER.index(s) if s in SYSTEM_ORDER else 99, s)
 
@@ -154,17 +169,20 @@ def jahressummen(eintraege):
     gel = defaultdict(lambda: defaultdict(lambda: {"fe": 0, "fk": 0, "sonst": 0}))
     for e in eintraege:
         s = e.get("system", "?")
-        if e["status_norm"] in VERTRAG_STATUS and e.get("bestellt_jahr"):
+        k = KONS.get(e.get("id"), {})
+        if e["status_norm"] in VERTRAG_STATUS and e.get("bestellt_jahr") and k.get("summe", True):
             c = best[s][e["bestellt_jahr"]]
             c["vertraege"] += 1
             if e.get("bestelltyp") == "System" and e.get("feuereinheiten_normalisiert"):
                 c["fe"] += e["feuereinheiten_normalisiert"]
             if (e.get("bestellt_einheit") or "").lower().startswith("flugk") and e.get("bestellt_menge"):
-                c["fk"] += e["bestellt_menge"]
+                c["fk"] += k.get("fk_summe", e["bestellt_menge"])
         for l in e.get("lieferungen") or []:
             if not l.get("jahr") or l.get("menge") is None:
                 continue
             einheit = (l.get("einheit") or "").lower()
+            if "bestand" in einheit or "kumul" in einheit:
+                continue  # Bestandsangabe, keine Jahreslieferung
             c = gel[s][l["jahr"]]
             if einheit.startswith("flugk"):
                 c["fk"] += l["menge"]
@@ -242,8 +260,11 @@ def build_excel(eintraege, quellen, luecken, agents, probleme, best, gel):
         "Nicht geöffnete Quellen zählen höchstens als Stufe 5.",
         "Ukraine: nur Empfängerland, nur Neubestellungen/Neuproduktion. Abgaben aus Beständen von Streitkräften sind NICHT enthalten.",
         "SAMP/T: Spalte 'SAMP/T alte Version' = ja kennzeichnet SAMP/T (Mamba/Block 1), nein = SAMP/T NG.",
-        "Jahressummen zählen nur unterzeichnete Verträge (Status Vertrag / In Lieferung / Vollständig geliefert); Absichten und Genehmigungen (z. B. DSCA) nicht.",
+        "Lieferangaben mit Einheit (Bestand) sind Bestandsangaben und zählen nicht als Jahreslieferung. Jahressummen zählen nur unterzeichnete Verträge (Status Vertrag / In Lieferung / Vollständig geliefert); Absichten und Genehmigungen (z. B. DSCA) nicht.",
         "Feuereinheiten normalisiert nur, wo die Quelle das hergibt; leere Felder = nicht belegt, nicht null.",
+        "Feuereinheit ist je System/Land unterschiedlich definiert (z. B. Polen: Batterie = 2 FE; Patriot meist 1 Radar + 1 Feuerleitstand = 1 FE). Herleitung je Zeile in 'Normalisierung'.",
+        "Doppelungen (gleicher Kauf in mehreren Vertragsstufen) bleiben als Zeilen erhalten, zählen aber nur einmal in den Jahressummen (Spalte 'In Jahressumme').",
+        "Gebrauchtkäufe zwischen Staaten (z. B. Spanien ex Bundeswehr) sind enthalten und in der Version gekennzeichnet.",
     ]:
         ws.append([t])
     ws.column_dimensions["A"].width = 22
@@ -261,7 +282,7 @@ def build_excel(eintraege, quellen, luecken, agents, probleme, best, gel):
             e.get("hersteller"), e.get("kaeuferland"), e.get("nutzer"), e.get("bestelltyp"),
             e["status_norm"], j(e.get("bestellt_jahr")), e.get("bestellt_datum"),
             j(e.get("bestellt_menge")), e.get("bestellt_einheit"), e.get("bestellt_menge_text"),
-            j(e.get("feuereinheiten_normalisiert")), e.get("vertragswert_text") or (
+            j(e.get("feuereinheiten_normalisiert")), e.get("normalisierung_hinweis"), e.get("vertragswert_text") or (
                 f"{e.get('vertragswert')} {e.get('waehrung')}" if e.get("vertragswert") else ""),
             lief, geliefert_summe or "", e.get("geplante_lieferung"),
             j(e.get("stufe_bestellung")), j(e.get("stufe_lieferung")),
@@ -270,13 +291,14 @@ def build_excel(eintraege, quellen, luecken, agents, probleme, best, gel):
             ", ".join(e.get("quellen_bestellung") or []),
             ", ".join(dict.fromkeys(q for l in (e.get("lieferungen") or []) for q in (l.get("quellen") or []))),
             e.get("widersprueche"), e.get("bemerkung"),
+            in_summe(e), KONS.get(e.get("id"), {}).get("grund", ""),
         ])
     header = ["ID", "System", "Version", "SAMP/T alte Version", "Hersteller", "Käuferland", "Nutzer",
               "Bestelltyp", "Status", "Bestellt Jahr", "Bestellt Datum", "Bestellt Menge", "Einheit",
-              "Menge (Originaltext)", "Feuereinheiten normalisiert", "Vertragswert", "Erhalten (Jahr: Menge)",
+              "Menge (Originaltext)", "Feuereinheiten normalisiert", "Normalisierung", "Vertragswert", "Erhalten (Jahr: Menge)",
               "Erhalten Summe", "Geplante Lieferung", "Vertrauen Bestellung", "Vertrauen Lieferung",
               "Anzahl Quellen", "davon staatlich", "Quellen Bestellung", "Quellen Lieferung",
-              "Widersprüche", "Bemerkung"]
+              "Widersprüche", "Bemerkung", "In Jahressumme", "Konsolidierungshinweis"]
     ws = sheet(wb, "Bestellungen", header, rows,
                {"Version": 22, "Menge (Originaltext)": 40, "Erhalten (Jahr: Menge)": 34, "Bemerkung": 60,
                 "Widersprüche": 40, "Quellen Bestellung": 30, "Quellen Lieferung": 30, "Käuferland": 16})
@@ -327,6 +349,13 @@ def build_excel(eintraege, quellen, luecken, agents, probleme, best, gel):
           {"Lücke / offene Frage": 110})
     sheet(wb, "Pruefprotokoll", ["Hinweis"], [[p] for p in probleme] or [["Keine Konsistenzprobleme"]],
           {"Hinweis": 120}, table=False)
+    sp = BASE / "stichprobe.json"
+    if sp.exists():
+        st = json.loads(sp.read_text(encoding="utf-8"))
+        ws = sheet(wb, "Stichprobe", ["QID", "Quellentyp", "Ergebnis", "Befund"], st["ergebnisse"],
+                   {"Befund": 100}, table=False)
+        ws.append([])
+        ws.append(["Methode", st["methode"]])
     sheet(wb, "Rechercheblöcke", ["Block", "Datei", "Einträge", "Quellen"], [list(a) for a in agents])
     path = OUT / "luftverteidigung-bestellungen.xlsx"
     wb.save(path)
@@ -348,12 +377,13 @@ def build_html(eintraege, quellen, best, gel):
             "alt": e.get("samp_t_alte_version"), "land": e.get("kaeuferland"), "typ": e.get("bestelltyp"),
             "st": e["status_norm"], "jb": e.get("bestellt_jahr"), "m": e.get("bestellt_menge"),
             "me": e.get("bestellt_einheit"), "mt": e.get("bestellt_menge_text"),
-            "fe": e.get("feuereinheiten_normalisiert"), "wert": e.get("vertragswert_text"),
+            "fe": e.get("feuereinheiten_normalisiert"), "feh": e.get("normalisierung_hinweis"), "wert": e.get("vertragswert_text"),
             "lief": [{"j": l.get("jahr"), "m": l.get("menge"), "e": l.get("einheit"), "t": l.get("text"),
                       "q": l.get("quellen") or []} for l in (e.get("lieferungen") or [])],
             "plan": e.get("geplante_lieferung"), "vb": e.get("stufe_bestellung"), "vl": e.get("stufe_lieferung"),
             "qb": e.get("quellen_bestellung") or [], "qp": e.get("quellen_plan") or [],
             "wid": e.get("widersprueche"), "bem": e.get("bemerkung"),
+            "sum": in_summe(e), "kons": KONS.get(e.get("id"), {}).get("grund", ""),
         })
     data = {"recs": recs, "q": {k: q_obj(k) for k in quellen}, "stufen": STUFE_TEXT, "farben": STUFE_FARBE,
             "sysorder": SYSTEM_ORDER}

@@ -1,0 +1,11 @@
+{
+  "_hinweis": "Konsolidierungsentscheidungen des Hauptagenten gegen Doppelzählung in den Jahressummen. Datensätze bleiben vollständig in der Datenbank.",
+  "summen_korrekturen": {
+    "SAMPT-024": {"summe": false, "grund": "Kumulative Ministeraussage (10 Systeme), kein eigener Vertrag; überschneidet sich mit SAMPT-021/-022/-023."},
+    "PATEU-042": {"summe": false, "grund": "FMS-Produktionsauftrag an Raytheon für dieselben 4 Feuereinheiten wie PATEU-041."},
+    "PATEU-001": {"summe": false, "grund": "NSPA-Dachvertrag; Länderanteile (PATEU-002, PATEU-030, PATEU-044) sind eigene Datensätze."},
+    "PATWW-049": {"fk_summe": 1100, "grund": "Mehrjahresvertrag 1.970 PAC-3 MSE schließt die 870 aus PATWW-048 (Juni 2024) ein; in der Summe nur die zusätzlichen ca. 1.100."},
+    "EMADS-015": {"summe": false, "grund": "Industrie-/Komponentenvertrag PGZ–MBDA zu denselben ~1.000 CAMM-ER wie EMADS-014."},
+    "EMADS-019": {"summe": false, "grund": "Fahrgestell-/Integrationsvertrag für dieselben 44 Startgeräte wie EMADS-012."}
+  }
+}
