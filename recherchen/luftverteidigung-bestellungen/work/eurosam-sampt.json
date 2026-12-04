@@ -150,7 +150,7 @@
       "quellen_bestellung": [
         "EUR-Q47",
         "EUR-Q46",
-        "EUR-Q45",
+        "EUR-Q52",
         "EUR-Q26"
       ],
       "quellen_plan": [
@@ -160,7 +160,7 @@
       "vertrauen_bestellung": 3,
       "vertrauen_lieferung": 1,
       "widersprueche": "",
-      "bemerkung": "Teil des OCCAR-Vertrags FSAF Phase 3 (12.11.2003), vorher Billigung durch Verteidigungsausschuss des Senats (Nov. 2003). Genaue Lieferjahre je Batterie nicht amtlich belegt; Bestand 5+1 laut Camera-Dossier 2021 (Lieferung damit vollständig, Jahr der letzten Lieferung unbekannt). Lieferung 2013 nur als Plan. Abgaben an die Ukraine aus Bestand nicht erfasst. Batterien werden zu SAMP/T NG modernisiert (SAMPT-020/023)."
+      "bemerkung": "Vertrauen 3: FlightGlobal (zwei Artikel, eine Redaktion) + Defence Turkey (fünf operative Batterien bestellt) + Camera-Dossier (Bestand). Teil des OCCAR-Vertrags FSAF Phase 3 (12.11.2003), vorher Billigung durch Verteidigungsausschuss des Senats (Nov. 2003). Genaue Lieferjahre je Batterie nicht amtlich belegt; Bestand 5+1 laut Camera-Dossier 2021 (Lieferung damit vollständig, Jahr der letzten Lieferung unbekannt). Lieferung 2013 nur als Plan. Abgaben an die Ukraine aus Bestand nicht erfasst. Batterien werden zu SAMP/T NG modernisiert (SAMPT-020/023)."
     },
     {
       "id": "SAMPT-010",
@@ -220,12 +220,14 @@
           "jahr": 2026,
           "menge": 1,
           "einheit": "Sektion/System",
-          "text": "Un premier exemplaire, livré début 2026 (an CEAM, Erprobung)",
+          "text": "Un premier exemplaire, livré début 2026 – erstes SAMP/T NG an CEAM-AWC Mont-de-Marsan (Februar 2026) zur Erprobung",
           "quellen": [
             "EUR-Q18",
-            "EUR-Q12"
+            "EUR-Q12",
+            "EUR-Q71",
+            "EUR-Q72"
           ],
-          "vertrauen": 4
+          "vertrauen": 3
         }
       ],
       "geplante_lieferung": "2026–2030",
@@ -233,7 +235,9 @@
       "quellen_bestellung": [
         "EUR-Q17",
         "EUR-Q14",
-        "EUR-Q15"
+        "EUR-Q15",
+        "EUR-Q53",
+        "EUR-Q72"
       ],
       "quellen_plan": [
         "EUR-Q17",
@@ -270,16 +274,19 @@
       "geplante_lieferung": "ab 2030",
       "geplante_lieferung_text": "eight SAMP/T NG batteries ... starting in 2030 (LPM 2024-2030) in Aster/MICA-VL-Konfiguration",
       "quellen_bestellung": [
-        "EUR-Q19"
+        "EUR-Q59",
+        "EUR-Q19",
+        "EUR-Q57"
       ],
       "quellen_plan": [
+        "EUR-Q59",
         "EUR-Q19",
         "EUR-Q20"
       ],
-      "vertrauen_bestellung": 4,
+      "vertrauen_bestellung": 2,
       "vertrauen_lieferung": null,
       "widersprueche": "",
-      "bemerkung": "Entwicklungs-/Integrationsauftrag (OCCAR im Auftrag der DGA an Eurosam), keine zusätzlichen Feuereinheiten. DGA-Originalmeldung auf defense.gouv.fr nur per JavaScript abrufbar, Inhalt nicht gelesen. Wert nicht veröffentlicht."
+      "bemerkung": "Entwicklungs-/Integrationsauftrag (OCCAR im Auftrag der DGA an Eurosam), keine zusätzlichen Feuereinheiten. DGA-Originalmeldung auf defense.gouv.fr nur per JavaScript abrufbar, Inhalt nicht gelesen; Eurosam-Pressemitteilung bestätigt Vergabe 30.04.2026. AN-Bericht 2695: bicouche-Entwicklung 'lancé fin 2025'. Wert nicht veröffentlicht."
     },
     {
       "id": "SAMPT-013",
@@ -305,6 +312,7 @@
       "geplante_lieferung": "bis 2030/2035",
       "geplante_lieferung_text": "10 der 12 AAE-Sektionen vor Ende 2030; LPM sah Bestellung von 4 zusätzlichen Sektionen 2027 vor",
       "quellen_bestellung": [
+        "EUR-Q60",
         "EUR-Q20",
         "EUR-Q16",
         "EUR-Q18"
@@ -312,9 +320,10 @@
       "quellen_plan": [
         "EUR-Q20",
         "EUR-Q18",
-        "EUR-Q17"
+        "EUR-Q17",
+        "EUR-Q57"
       ],
-      "vertrauen_bestellung": 3,
+      "vertrauen_bestellung": 2,
       "vertrauen_lieferung": null,
       "widersprueche": "Datum: DGA-Meldung 21.10.2026 vs. Eurosam-Pressemitteilung 22.10.2026 (ES&T nennt 22.10. als Bekanntgabe).",
       "bemerkung": "Zusätzliche (nicht renovierte) Sektionen, ursprünglich für 2027 in der LPM vorgesehen (EUR-Q17), vorgezogen. Vertrag OCCAR im Namen der DGA mit Eurosam. Wert nicht veröffentlicht."
@@ -977,6 +986,175 @@
       "vertrauen_lieferung": null,
       "widersprueche": "",
       "bemerkung": "Status unscharf: Élysée spricht von einer 'commitment made to Eurosam through the USL' (Verpflichtung gegenüber Eurosam, finanziert über EU-Darlehen) und einer 'agreed number' – Menge, Vertragsdatum und ob Neuproduktion oder Bestand nicht belegt. samp_t_alte_version=null, da Aster 30 (B1) für die vorhandenen Alt-SAMP/T in der Ukraine bestimmt ist, Variante aber nicht genannt. Lizenzfertigung von Aster 30 in der Ukraine (vor Ende 2026 autorisiert) ist keine Bestellung und nicht separat erfasst. Lieferung nicht belegt."
+    },
+    {
+      "id": "SAMPT-070",
+      "system": "SAMP/T",
+      "version": "SAMP/T NG",
+      "samp_t_alte_version": false,
+      "hersteller": "Eurosam (MBDA France, MBDA Italia, Thales)",
+      "kaeuferland": "Schweiz",
+      "nutzer": "Schweizer Armee (Bodluv GR2)",
+      "bestelltyp": "System",
+      "status": "Absicht/Auswahl",
+      "bestellt_jahr": 2026,
+      "bestellt_datum": "2026-10-28",
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": "Shortlist: Barak MX und SAMP/T NG für ein zusätzliches System größerer Reichweite",
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": "CHF",
+      "vertragswert_text": "6 Mrd. CHF in Armeefinanzierungs-Botschaft für zusätzliches System + Teil der Patriot-Mehrkosten (nicht SAMP/T-spezifisch)",
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": "Entscheid über weiteres Vorgehen Anfang 2027",
+      "quellen_bestellung": [
+        "EUR-Q61",
+        "EUR-Q62",
+        "EUR-Q63",
+        "EUR-Q64",
+        "EUR-Q12",
+        "EUR-Q70"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 1,
+      "vertrauen_lieferung": null,
+      "widersprueche": "",
+      "bemerkung": "Keine Typenwahl: SAMP/T NG ist einer von zwei verbliebenen Kandidaten (Bundesratsbeschluss 28.10.2026). Hintergrund: Patriot-Lieferverzug. Status 'Absicht/Auswahl' nur im Sinne einer Vorauswahl; keine Bestellung. Technische Evaluation sah laut Tages-Anzeiger (nicht geöffnet) Barak MX vorn."
+    },
+    {
+      "id": "SAMPT-071",
+      "system": "SAMP/T",
+      "version": "SAMP/T NG",
+      "samp_t_alte_version": false,
+      "hersteller": "Eurosam (MBDA France, MBDA Italia, Thales)",
+      "kaeuferland": "Belgien",
+      "nutzer": "Belgische Streitkräfte",
+      "bestelltyp": "System",
+      "status": "Absicht/Auswahl",
+      "bestellt_jahr": 2026,
+      "bestellt_datum": null,
+      "bestellt_menge": 3,
+      "bestellt_einheit": "Batterien",
+      "bestellt_menge_text": "three long-range batteries beginning in 2029 (Typ offen: SAMP/T NG oder Patriot PAC-3)",
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": null,
+      "lieferungen": [],
+      "geplante_lieferung": "ab 2029",
+      "geplante_lieferung_text": "procure three long-range batteries beginning in 2029",
+      "quellen_bestellung": [
+        "EUR-Q66",
+        "EUR-Q65"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 4,
+      "vertrauen_lieferung": null,
+      "widersprueche": "",
+      "bemerkung": "Keine Auswahl getroffen (Stand Juli 2026): SAMP/T NG und Patriot sind die Hauptkandidaten. Die Menge 3 Batterien bezieht sich auf den Langstreckenbedarf, nicht auf eine SAMP/T-Bestellung. Ältere Berichte (2024, La Lettre via Army Recognition, nicht geöffnet) sahen SAMP/T vorn. Kein staatlicher Beleg gefunden."
+    },
+    {
+      "id": "SAMPT-072",
+      "system": "SAMP/T",
+      "version": "SAMP/T (Aster 30) – Kooperationsabkommen",
+      "samp_t_alte_version": true,
+      "hersteller": "Eurosam (MBDA France, MBDA Italia, Thales)",
+      "kaeuferland": "Türkei",
+      "nutzer": null,
+      "bestelltyp": "System",
+      "status": "Absicht/Auswahl",
+      "bestellt_jahr": 2017,
+      "bestellt_datum": "2017-07-14",
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": "cooperation agreement to acquire and coproduce the SAMP/T Aster 30 (keine Menge)",
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": null,
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "EUR-Q68",
+        "EUR-Q67"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 3,
+      "vertrauen_lieferung": null,
+      "widersprueche": "",
+      "bemerkung": "Absichts-/Kooperationsabkommen mit Eurosam (bekanntgegeben von Verteidigungsminister Işık); anschließend 2017/18 Studien zu Ko-Entwicklung eines Langstreckensystems; Prozess seit 2020 blockiert. Keine Bestellung/Lieferung. Ältere Version (vor NG), daher samp_t_alte_version=true."
+    },
+    {
+      "id": "SAMPT-073",
+      "system": "SAMP/T",
+      "version": "SAMP/T NG (voraussichtlich)",
+      "samp_t_alte_version": false,
+      "hersteller": "Eurosam (MBDA France, MBDA Italia, Thales)",
+      "kaeuferland": "Türkei",
+      "nutzer": null,
+      "bestelltyp": "System",
+      "status": "Absicht/Auswahl",
+      "bestellt_jahr": 2026,
+      "bestellt_datum": "2026-04",
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": "Gespräche über Kauf und Koproduktion (keine Menge)",
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": null,
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "EUR-Q67",
+        "EUR-Q12"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 4,
+      "vertrauen_lieferung": null,
+      "widersprueche": "Élysée verwies auf 'significant inaccuracies' im Reuters-Bericht.",
+      "bemerkung": "Gespräche mit Italien (Bloomberg April 2026, nicht geöffnet) und Lockerung der französischen Haltung (Reuters Juli 2026); 'early stage'. Version laut Reuters voraussichtlich neue Generation, daher false mit Vorbehalt."
+    },
+    {
+      "id": "SAMPT-074",
+      "system": "SAMP/T",
+      "version": "SAMP/T NG (Kandidat)",
+      "samp_t_alte_version": false,
+      "hersteller": "Eurosam (MBDA France, MBDA Italia, Thales)",
+      "kaeuferland": "Estland",
+      "nutzer": "Estnische Verteidigungsstreitkräfte",
+      "bestelltyp": "System",
+      "status": "Absicht/Auswahl",
+      "bestellt_jahr": 2026,
+      "bestellt_datum": null,
+      "bestellt_menge": null,
+      "bestellt_einheit": null,
+      "bestellt_menge_text": "Langstrecken-/Raketenabwehr-Tender: Patriot, David's Sling, SAMP/T (NG)",
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": null,
+      "waehrung": null,
+      "vertragswert_text": "Programmvolumen unter oder über 1 Mrd. EUR (unklar)",
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": null,
+      "quellen_bestellung": [
+        "EUR-Q69",
+        "EUR-Q70"
+      ],
+      "quellen_plan": [],
+      "vertrauen_bestellung": 4,
+      "vertrauen_lieferung": null,
+      "widersprueche": "",
+      "bemerkung": "Nur Kandidat; Entscheidung für September 2026 angekündigt, Ergebnis bis 2026-12-04 nicht gefunden. ERR nennt 'SAMP/T', Militarnyi/Bloomberg 'SAMP/T NG'."
     }
   ],
   "quellen": [
@@ -1733,11 +1911,202 @@
       "geoeffnet": true,
       "sprache": "fr",
       "belegstelle": "'Le nombre de systèmes de défense aérienne moyenne portée SAMP/T de nouvelle génération sera porté de 8 à 10, d'ici 2030.'"
+    },
+    {
+      "qid": "EUR-Q59",
+      "titel": "France orders the multi-layered version of the SAMP/T NG air and missile defence system",
+      "url": "https://eurosam.com/france-orders-the-multi-layered-version-of-the-samp-t-ng-air-and-missile-defence-system/",
+      "herausgeber": "Eurosam",
+      "quellentyp": "hersteller",
+      "stufe_einzeln": 2,
+      "datum": "2026-06-11",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "OCCAR 'acting on behalf of France' 'awarded eurosam a contract on April 30, 2026', vorbereitet mit der DGA; Entwicklung der Mehrschichtversion mit MICA VL / MICA NG VL, neue ME-NG-Version; die SAMP/T-NG-Sektionen der LPM 2024-2030 werden 'in this multilayer ASTER / VL MICA configuration' an die AAE geliefert."
+    },
+    {
+      "qid": "EUR-Q60",
+      "titel": "Eurosam receives French order for four more SAMP/T NG air defence units (Eurosam-Pressemitteilung via EuropaWire)",
+      "url": "https://news.europawire.eu/eurosam-receives-french-order-for-four-more-samp-t-ng-air-defence-units/eu-press-release/2026/10/23/17/01/04/184230/",
+      "herausgeber": "Eurosam (Pressemitteilung, verbreitet über EuropaWire)",
+      "quellentyp": "hersteller",
+      "stufe_einzeln": 2,
+      "datum": "2026-10-23",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "'Organisation for Joint Armament Cooperation (OCCAR), acting for France, has awarded eurosam a contract for four more firing units'; 'The additional contract brings France's total orders for SAMP/T NG systems to 12.'; Lieferung an die AAE in 'a multilayer ASTER / MICA VL configuration'; kein Wert, kein Lieferplan."
+    },
+    {
+      "qid": "EUR-Q61",
+      "titel": "Bodengestützte Luftverteidigung grösserer Reichweite: Bundesrat legt Eckwerte für die weiteren Arbeiten fest",
+      "url": "https://www.admin.ch/de/newnsb/jUwp7n9Nx-Id",
+      "herausgeber": "Schweizerischer Bundesrat / VBS",
+      "quellentyp": "staatlich",
+      "stufe_einzeln": 1,
+      "datum": "2026-10-28",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "de",
+      "belegstelle": "Bundesrat beauftragt das VBS, die Abklärungen zu Barak MX (Israel) und SAMP/T NG (Frankreich) weiterzuführen (aus vier Angeboten aus FR, IL, KR); Armeefinanzierungs-Botschaft mit 6 Mrd. Franken für ein zusätzliches System größerer Reichweite und Patriot-Mehrkosten, Beratung voraussichtlich Wintersession 2026; Entscheid über weiteres Vorgehen Anfang 2027; 'An der Beschaffung des Patriot-Systems wird ... festgehalten.'"
+    },
+    {
+      "qid": "EUR-Q62",
+      "titel": "Bodengestützte Luftverteidigung grösserer Reichweite: VBS nimmt Verhandlungen für zweites System auf",
+      "url": "https://www.admin.ch/de/newnsb/AgTYNZLMrJqe",
+      "herausgeber": "Schweizerischer Bundesrat / VBS",
+      "quellentyp": "staatlich",
+      "stufe_einzeln": 1,
+      "datum": "2026-06-24",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "de",
+      "belegstelle": "VBS soll mit Herstellern aus Frankreich, Israel und Südkorea Vertragsverhandlungen für ein zweites System führen; Kriterien u. a. Produktion in der Schweiz/Europa, rasche Verfügbarkeit; 'Sobald Ergebnisse der Vertragsverhandlungen vorliegen, wird der Bundesrat über das weitere Vorgehen befinden.'"
+    },
+    {
+      "qid": "EUR-Q63",
+      "titel": "Schweiz: Nur noch Barak MX und SAMP/T NG im Rennen bei bodengebundener Luftverteidigung größerer Reichweite",
+      "url": "https://www.hartpunkt.de/schweiz-nur-noch-barak-mx-und-samp-t-ng-im-rennen-bei-bodengebundener-luftverteidigung-groesserer-reichweite/",
+      "herausgeber": "hartpunkt",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-10-29",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "de",
+      "belegstelle": "Bundesrat will 'die Auswahl auf die zwei Systeme Barak MX (Israel) und SAMP/T NG (Frankreich) einzugrenzen'; sechs Milliarden Franken für ein zusätzliches System; Parlamentsentscheid nötig."
+    },
+    {
+      "qid": "EUR-Q64",
+      "titel": "Swiss procurement of second missile defence system faces delays",
+      "url": "https://www.swissinfo.ch/eng/foreign-affairs/swiss-procurement-of-second-missile-defence-system-faces-delays/92169562",
+      "herausgeber": "Swissinfo",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-10-05",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "Beschaffung ('Bodluv GR2') wird nicht bis Jahresende abgeschlossen ('The originally planned timetable is no longer feasible'); Eurosam laut Medien 'considered the favourite'; CHF 6 Mrd. vorgesehen."
+    },
+    {
+      "qid": "EUR-Q65",
+      "titel": "Belgium NASAMS / Skyranger air defense procurement",
+      "url": "https://www.armyrecognition.com/news/army-news/2026/belgium-nasams-skyranger-air-defense-procurement",
+      "herausgeber": "Army Recognition (unter Berufung auf Reuters)",
+      "quellentyp": "sekundaer",
+      "stufe_einzeln": 5,
+      "datum": "2026-07-06",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "'Belgium currently plans to procure three long-range batteries beginning in 2029', 'SAMP/T NG using Aster missiles and Patriot PAC-3 remaining the principal candidates'; Langstreckenkomponente im 3,1-Mrd.-EUR-Paket ungelöst."
+    },
+    {
+      "qid": "EUR-Q66",
+      "titel": "Belgium splashes $3.5 billion to build shared air defense arsenal with the Netherlands",
+      "url": "https://breakingdefense.com/2026/07/belgium-splashes-3-5-billion-to-build-shared-air-defense-arsenal-with-the-netherlands/",
+      "herausgeber": "Breaking Defense",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-07",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "'a decision is pending related to a Belgian long-range air defense capability requirement, involving interest in the US Patriot system and MBDA's SAMP/T.'"
+    },
+    {
+      "qid": "EUR-Q67",
+      "titel": "Exclusive: France softens stance on Turkey SAMP/T air defence sale, sources say (Reuters)",
+      "url": "https://www.al-monitor.com/originals/2026/07/exclusive-france-softens-stance-turkey-sampt-air-defence-sale-sources-say",
+      "herausgeber": "Reuters via Al-Monitor",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-07-06",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "Frankreich offen für möglichen Verkauf an die Türkei; Verhandlungen 'remain at an early stage'; Élysée bestätigt Bericht nicht ('significant inaccuracies'); Geschäft würde sich voraussichtlich auf die neue Generation konzentrieren; türkisch-französisch-italienische Kooperation 2017/18 zu Langstreckenprogramm (Studien zu Ko-Entwicklung/-Produktion) seit 2020 blockiert; keine Mengen."
+    },
+    {
+      "qid": "EUR-Q68",
+      "titel": "Turkey Signs Agreement with Eurosam for SAMP/T",
+      "url": "https://missilethreat.csis.org/turkey-signs-agreement-eurosam-sampt/",
+      "herausgeber": "CSIS Missile Defense Project",
+      "quellentyp": "forschung",
+      "stufe_einzeln": 4,
+      "datum": "2017-07-20",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "Verteidigungsminister Fikri Işık gab am 14.07.(2017) ein 'cooperation agreement' mit Eurosam bekannt, um SAMP/T Aster 30 zu erwerben und zu koproduzieren (zwei Stufen: Import, dann Technologietransfer); Wert und Menge nicht genannt."
+    },
+    {
+      "qid": "EUR-Q69",
+      "titel": "Long‑range air defense decision expected in September budget talks",
+      "url": "https://news.err.ee/1610115629/long-range-air-defense-decision-expected-in-september-budget-talks",
+      "herausgeber": "ERR News (Estland)",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-08-21",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "Estland prüft Patriot, David's Sling und 'SAMP/T'; Verteidigungsminister Pevkur: 'fundamental decision during September's state budget talks'; Kosten unklar (unter oder über 1 Mrd. EUR)."
+    },
+    {
+      "qid": "EUR-Q70",
+      "titel": "ЗРК SAMP/T NG цікавляться Угорщина, Кувейт та ще близько 13 країн — Bloomberg",
+      "url": "https://militarnyi.com/uk/news/zrk-samp-t-tsikavlyatsya-ugorshhyna-kuvejt/",
+      "herausgeber": "Militarnyi (unter Berufung auf Bloomberg)",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-06-16",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "uk",
+      "belegstelle": "Eurosam 'обговорює потенційні пакети поставок SAMP/T NG із Кувейтом та Угорщиною'; Estland prüft SAMP/T NG offiziell im Tender; Schweiz, Ukraine, Türkei interessiert; rund 15 (Überschrift: 13) interessierte Länder; Aster-Produktion soll sich auf 180 verdoppeln, 2027 >300 FK/Jahr."
+    },
+    {
+      "qid": "EUR-Q71",
+      "titel": "Франція отримала перший ЗРК SAMP/T NG",
+      "url": "https://militarnyi.com/uk/news/frantsiya-otrymala-pershyj-zrk-samp-t-ng/",
+      "herausgeber": "Militarnyi",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-02-27",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "uk",
+      "belegstelle": "'Air Warfare Center (CEAM-AWC) Збройних сил Франції прийняв перший ЗРК SAMP/T NG' (laut LinkedIn-Seite der Einheit); Frankreich 8 bestellt, Italien 4, Ukraine solle 8 erhalten."
+    },
+    {
+      "qid": "EUR-Q72",
+      "titel": "Tarcza przed Iskanderami. Francja domyka obronę powietrzną",
+      "url": "https://defence24.pl/sily-zbrojne/tarcza-przed-iskanderami-francja-domyka-obrone-powietrzna",
+      "herausgeber": "Defence24",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-10-23",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "pl",
+      "belegstelle": "DGA bestellte am 21.10.2026 vier weitere SAMP/T NG über OCCAR (zweiter Ausführungsvertrag); ein Teil der 12 Systeme sind 'starsze zestawy SAMP/T Mamba, które są podnoszone do standardu SAMP/T NG', 'Pozostałe systemy będą fabrycznie nowe'; erstes System an CEAM, BA 118 Mont-de-Marsan; Italien 10 Sätze; LPM-Ziel 2030 auf 10 angehoben."
     }
   ],
   "luecken": [
-    "Zwischenstand: Recherche läuft (ältere SAMP/T-Bestellungen FR/IT, Singapur, Aster-Flugkörper, weitere Interessenten noch offen).",
-    "OCCAR-, Thales- und EDR-Webseiten sind per WebFetch blockiert (403/Bot-Schutz); Herstellerpressemitteilungen daher nur über Medienwiedergaben belegt.",
-    "Offizielle Vertragswerte für französische NG-Bestellungen (2024, 2026) nicht veröffentlicht."
+    "OCCAR (occar.int), Thales (thalesgroup.com), EDR Magazine, Naval News, Pravda/president.gov.ua, senato.it, web.archive.org sowie Seiten hinter JavaScript-Sperre (defense.gouv.fr-Artikelseiten, DGA-Meldungen) waren nicht abrufbar; archives.defense.gouv.fr und defenseindustrydaily.com im Netz der Sitzung nicht erreichbar. OCCAR-/Thales-Pressemitteilungen daher nur über Medien oder Eurosam belegt.",
+    "Frankreich alt (Mamba): Lieferungen 2011 und 2013 nur als Plan (PAP) belegt; Jahr der Lieferung des 10. Systems (2013 vs. Ende 2014) unklar; Ende 2010 Widerspruch 3 (RAP) vs. 4 Systeme (Sénat).",
+    "Italien alt: keine amtlichen Lieferjahre je Batterie; nur IOC Dez. 2012 (2 Batterien) und Bestand 2021 (5+1).",
+    "Frankreich NG: Aufteilung der 12 Sektionen in renovierte Mamba-Sektionen und Neubauten nicht amtlich beziffert (Ministerium 2024: 8 renoviert; Defence24: teils renoviert, teils neu). Vertragswerte 2024/2026 nicht veröffentlicht (500 Mio. EUR nur Medienschätzung). Lieferungen nach dem ersten System (CEAM, Feb. 2026) nicht belegt.",
+    "Italien NG: Zuordnung der Einzelverträge (Jan. 2023, Juli 2023 = 5 Luftwaffe, Jan. 2024 = 4 Heer) zur Gesamtangabe 10 (Minister) bzw. 6+5 (Programmerlass SMD 11/2021) unklar; Lieferumfang Januar 2026 (Heer) ohne Stückzahl; keine Lieferung an die Luftwaffe belegt; Batterienzahl der 2. Phase (SMD 32/2025) nicht veröffentlicht; Senats-Dossier nicht abrufbar.",
+    "Dänemark: Anzahl SAMP/T NG widersprüchlich (2 Altinget 2025, 4 Vergabebekanntmachung/Defence Nordic, 8 ES&T); TED-Bekanntmachung 269132-2026 und Thales-PM nicht lesbar; genaues Vertragsdatum (März vs. 21.04.2026) offen.",
+    "Ukraine: Kein unterzeichneter SAMP/T-NG-Vertrag gefunden (nur Absichtserklärungen Nov. 2025: 8 Systeme; Juli 2026: 4 Systeme via USL). Aster-30-Lieferungen über USL ohne Menge/Vertragsdatum; Inhalt des am 22.09.2026 angekündigten Radar-/Abfangflugkörper-Vertrags unklar. Überbrückungsabgaben aus FR/IT-Bestand gemäß Vorgabe nicht erfasst.",
+    "Singapur: Stückzahl (2 Batterien, 200 Aster 30) und Wert (ca. 651 Mio. EUR) nur über SIPRI-Angabe in Sekundärquelle; SIPRI-Datenbank selbst nicht abgefragt; MINDEF nennt keine Mengen.",
+    "Aster-Flugkörper: Länder- und Plattformaufteilung (SAMP/T vs. Marine) der OCCAR-Sammelverträge (Dez. 2022: ~700; März 2025: 218) nicht veröffentlicht; französische Aster-Bestellung 2026 (LPM-Aktualisierung) ohne Menge/Vertragsnachweis.",
+    "Interessenten ohne eigenen Eintrag: Kuwait und Ungarn (Gespräche lt. Bloomberg via Militarnyi, EUR-Q70), Rumänien und Griechenland (Gespräche lt. Army Recognition, EUR-Q9); Deutschland (Koproduktionsangebot, nur Blog). Keine belastbaren Hinweise auf Saudi-Arabien, Katar, Marokko, Ägypten, Aserbaidschan gefunden.",
+    "Offene Entscheidungen Stand 2026-12-04: Schweiz (Shortlist Barak MX / SAMP/T NG, Entscheid Anfang 2027), Belgien (SAMP/T NG vs. Patriot), Estland (Entscheid für Sept. 2026 angekündigt, Ergebnis nicht gefunden), Türkei (frühe Gespräche).",
+    "Mehrere Seiten wurden per curl statt WebFetch gelesen (Élysée, Assemblée nationale Rapport 2695); PDF-Quellen (Ministère des Armées, AN, Camera) wurden per WebFetch geladen und lokal mit pdftotext gelesen."
   ]
 }
