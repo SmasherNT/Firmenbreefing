@@ -1671,6 +1671,117 @@
    "bemerkung": "US-DoD-Vertrag (FMS) zur Überführung in Serienproduktion; AMRAAM-ER nur für NASAMS-Bodenstart. Aufteilung je Land unbekannt; nicht doppelt zu den länderspezifischen DSCA-Datensätzen zählen."
   },
   {
+   "id": "NASAMS-046",
+   "system": "NASAMS",
+   "version": "NASAMS (LAND 19 Phase 7B, mit CEA-Radaren, australische Fahrzeuge)",
+   "samp_t_alte_version": null,
+   "hersteller": "Raytheon Australia (Prime) / Kongsberg",
+   "kaeuferland": "Australien",
+   "nutzer": "Australian Army (16th Regiment, GBAD)",
+   "bestelltyp": "System",
+   "status": "Vertrag unterzeichnet",
+   "bestellt_jahr": 2019,
+   "bestellt_datum": "2019-06-24",
+   "bestellt_menge": null,
+   "bestellt_einheit": null,
+   "bestellt_menge_text": "NASAMS-based short range GBAD capability (keine Menge genannt)",
+   "feuereinheiten_normalisiert": null,
+   "normalisierung_hinweis": "",
+   "vertragswert": 680000000,
+   "waehrung": "AUD",
+   "vertragswert_text": "AUD 680 Mio. Erwerbsvertrag (Programm ca. AUD 1,5 Mrd.); Kongsberg-Unterauftrag AUD 270 Mio.",
+   "lieferungen": [],
+   "geplante_lieferung": null,
+   "geplante_lieferung_text": null,
+   "quellen_bestellung": [
+    "KNG-Q97",
+    "KNG-Q98",
+    "KNG-Q63"
+   ],
+   "quellen_plan": [],
+   "vertrauen_bestellung": 3,
+   "vertrauen_lieferung": null,
+   "widersprueche": "",
+   "bemerkung": "Auswahl NASAMS im April 2017 (Kongsberg-PM, KNG-Q63) per Single-Supplier-Tender an Raytheon Australia. ANAO-PDSS (Vertragswert lt. Suchtreffer inzwischen AUD 804,7 Mio.) nicht abrufbar (503). Kongsberg meldete laut Suchtreffer 2024 die letzte Hardwarelieferung (kongsberg.com 403) – Lieferung daher nicht belegt. AMRAAM-Bezug siehe NASAMS-022."
+  },
+  {
+   "id": "NASAMS-047",
+   "system": "NASAMS",
+   "version": "NASAMS (NASAMS II)",
+   "samp_t_alte_version": null,
+   "hersteller": "Kongsberg / Raytheon",
+   "kaeuferland": "Niederlande",
+   "nutzer": "Defensie Grondgebonden Luchtverdedigingscommando (DGLC)",
+   "bestelltyp": "System",
+   "status": "Vollständig geliefert",
+   "bestellt_jahr": 2006,
+   "bestellt_datum": null,
+   "bestellt_menge": null,
+   "bestellt_einheit": null,
+   "bestellt_menge_text": "erste NASAMS-Beschaffung 2006 (keine Menge genannt)",
+   "feuereinheiten_normalisiert": null,
+   "normalisierung_hinweis": "",
+   "vertragswert": null,
+   "waehrung": null,
+   "vertragswert_text": null,
+   "lieferungen": [],
+   "geplante_lieferung": null,
+   "geplante_lieferung_text": null,
+   "quellen_bestellung": [
+    "KNG-Q8",
+    "KNG-Q9",
+    "KNG-Q10"
+   ],
+   "quellen_plan": [],
+   "vertrauen_bestellung": 3,
+   "vertrauen_lieferung": null,
+   "widersprueche": "",
+   "bemerkung": "Nur Jahresangabe ('first acquired NASAMS in 2006'); Menge, Wert und Lieferjahre nicht belegt. Kamerbrief 2024: Projekt 'van twee naar zes MRAD-eenheden' (zwei bestehende Einheiten?) – Bezug unsicher. Status aus fortlaufendem Betrieb abgeleitet (Kamerbrief: bestehende Systeme bleiben bis FOC 2030 in Gebrauch)."
+  },
+  {
+   "id": "NASAMS-048",
+   "system": "NASAMS",
+   "version": "NASAMS (National Capital Region IADS)",
+   "samp_t_alte_version": null,
+   "hersteller": "Raytheon / Kongsberg",
+   "kaeuferland": "USA",
+   "nutzer": "US Army / NORAD – Luftverteidigung National Capital Region (Washington, D.C.)",
+   "bestelltyp": "System",
+   "status": "Vollständig geliefert",
+   "bestellt_jahr": null,
+   "bestellt_datum": null,
+   "bestellt_menge": null,
+   "bestellt_einheit": null,
+   "bestellt_menge_text": "NASAMS 'integrated into the U.S. National Capital Region's air defense system since 2005' (keine Vertragsdaten)",
+   "feuereinheiten_normalisiert": null,
+   "normalisierung_hinweis": "",
+   "vertragswert": null,
+   "waehrung": null,
+   "vertragswert_text": null,
+   "lieferungen": [
+    {
+     "jahr": 2005,
+     "menge": null,
+     "einheit": "System",
+     "text": "integrated into the U.S. National Capital Region's air defense system since 2005",
+     "quellen": [
+      "KNG-Q82"
+     ],
+     "vertrauen": 1
+    }
+   ],
+   "geplante_lieferung": null,
+   "geplante_lieferung_text": null,
+   "quellen_bestellung": [
+    "KNG-Q82"
+   ],
+   "quellen_plan": [],
+   "vertrauen_bestellung": 1,
+   "vertrauen_lieferung": 1,
+   "widersprueche": "",
+   "bemerkung": "Kein Vertrag, Wert oder Mengenangabe gefunden; Datensatz dokumentiert nur Nutzung seit 2005 (CRS nach Raytheon). Kongsberg-PM 2005 'Command and control unit for the US Air Force' (USD 3 Mio., Suchtreffer) nicht abrufbar. US-Army-Beschaffungen für Ukraine/Taiwan/Kuwait sind den Empfängerländern zugeordnet."
+  },
+  {
    "id": "NOMADS-001",
    "system": "NOMADS",
    "version": "NOMADS auf ACSV G5 (SHORAD)",
@@ -2994,7 +3105,42 @@
    "geoeffnet": true,
    "sprache": "es",
    "belegstelle": "JEME: el Ejército recibirá 'los primeros materiales modernizados' en 2025; contrato firmado mediados 2024, 410 M EUR, cuatro años; 7 lanzadores MK II nuevos, 5 Sentinel F1."
+  },
+  {
+   "qid": "KNG-Q97",
+   "titel": "Commonwealth signs NASAMS acquisition contract",
+   "url": "https://www.australiandefence.com.au/defence/joint/commonwealth-signs-nasams-acquisition-contract",
+   "herausgeber": "Australian Defence Magazine",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2019-06-24",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "Ministers Reynolds and Price announced a $680 million acquisition contract between Defence and Raytheon Australia under LAND 19 Phase 7B, part of the '$1.5 billion acquisition' replacing RBS-70; Raytheon separately awarded Kongsberg a $270 million contract for components; CEA radars."
+  },
+  {
+   "qid": "KNG-Q98",
+   "titel": "Contract signed for new air defence system",
+   "url": "https://www.defenceconnect.com.au/land/4280-contract-signed-for-new-air-defence-system",
+   "herausgeber": "Defence Connect",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2019-06-24",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "LAND 19 Phase 7B, about $1.5 billion acquisition, Raytheon Australia prime systems integrator, NASAMS-based, replacing RBS-70; CEA radars on Australian vehicles."
   }
  ],
- "luecken": []
+ "luecken": [
+  "kongsberg.com (Newsarchiv, Geschäftsberichte) durchgehend HTTP 403 – Kongsberg-PMs nur über NTB Kommunikasjon (ab ca. 2023) und Cision (2013–2017) gelesen; Kongsberg-Meldungen 2018–2023 (u. a. Ungarn, Indonesien, Australien, Katar, Spanien 2024, Norwegen 2024, Litauen 2023/24, NL 2024) nicht im Original geöffnet.",
+  "dsca.mil, defense.gov/war.gov (DoD Contract Announcements, Ukraine-Fact-Sheets), federalregister.gov (Web) sowie kam.lt, regjeringen.no, defmin.fi, puolustusvoimat.fi, honvedelem.hu, defence.gov.au blockiert (403); DSCA-Notifizierungen ersatzweise über govinfo.gov/public-inspection gelesen. ANAO-PDSS (503) nicht lesbar.",
+  "Lieferungen je Jahr weitgehend unbelegt: Oman, Indonesien, Katar, Finnland, Australien, Kuwait, Dänemark, Ägypten, Taiwan, US-USAI-Batterien (NASAMS-012), NOMADS Norwegen/NL. Ungarn 2024-Lieferung nur indirekt.",
+  "Mengen (Feuereinheiten) fehlen u. a. für Oman, Katar, Finnland, Australien, Dänemark, Litauen 2023/2024, Kuwait, Belgien (nur '10 Systeme').",
+  "Nicht gefunden/nicht erfasst: Erstbeschaffung Norwegen NASAMS 1 (1990er) und NASAMS II (ca. 2005/06), Spanien-Vertrag 2003 (nur Genehmigung 2001), Niederlande 2006 ohne Details, US-NCR-Verträge, ggf. weitere US-USAI-Folgeaufträge 2023–2025, Litauen 2025 (EUR 187,7 Mio. Anzahlungen, Lieferung 2028), Luxemburg-Anteil an Belgien-Los, Ukraine-Kongsberg-Integrations-/Flugkörper-Kooperationen 2025 (keine NASAMS-Systembestellung).",
+  "Lettland und Bahrain: kein NASAMS-Kauf gefunden (Lettland wählte IRIS-T SLM; spanische NASAMS-Batterie in Lettland nur NATO-Stationierung). Chile: Kauf 2010 nur über Infodefensa belegt.",
+  "Norwegische NASAMS-Abgaben an die Ukraine sowie norwegische FDC/Ausrüstung für litauische Startgeräte bewusst nicht erfasst (Bestandsabgaben). DESNA (Kongsberg, 2026) ist kein NASAMS und nicht erfasst.",
+  "AMRAAM-Notifizierungen für Katar, Ungarn (C-7) und Australien nennen NASAMS, schließen aber Luftfahrzeugnutzung nicht aus – Zuordnung nur teilweise NASAMS."
+ ]
 }
