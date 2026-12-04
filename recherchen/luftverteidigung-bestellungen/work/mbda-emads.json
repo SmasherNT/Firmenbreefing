@@ -44,6 +44,16 @@
             "MBD-Q9"
           ],
           "vertrauen": 4
+        },
+        {
+          "jahr": 2025,
+          "menge": 7,
+          "einheit": "Sky-Sabre-Systeme (Bestand, kumulativ)",
+          "text": "Stand Aug. 2025: 16 RA betreibt sieben Sky-Sabre-Systeme (2 Falklands, 5 Thorney Island) – kumulativer Bestand, keine Jahreslieferung",
+          "quellen": [
+            "MBD-Q60"
+          ],
+          "vertrauen": 4
         }
       ],
       "geplante_lieferung": "Ende der 2010er Jahre",
@@ -57,7 +67,7 @@
       ],
       "vertrauen_bestellung": 4,
       "vertrauen_lieferung": 1,
-      "widersprueche": "Unklar, ob '24 sets' (Navy Lookout via TWZ) Startgeräte oder Flugkörper-/Systemsets meint; amtlich keine Zahl.",
+      "widersprueche": "Unklar, ob '24 sets' (Navy Lookout via TWZ) Startgeräte oder Flugkörper-/Systemsets meint; amtlich keine Zahl. Bestand laut Army Technology 7 Systeme (Aug. 2025); MoD nennt keine Zahl (MBD-Q10).",
       "bemerkung": "Entwicklungs- und Fertigungsvertrag FLAADS(L) (später Land Ceptor, Kern von Sky Sabre), laut Defense News kurz vor Weihnachten 2014 unterzeichnet und damals nicht öffentlich angekündigt; Wert nur von MoD-Sprecherin gegenüber Defense News belegt. Vorangegangen: £36 Mio. Bewertungsphase (Mai 2014, MBD-Q1). Flugkörper separat über EMADS-004 (2017). Stückzahl der ursprünglichen Startgeräte/Feuereinheiten nicht amtlich belegt: MoD verweigert Zahl aus Gründen der operativen Sicherheit (MBD-Q10). TWZ zitiert Navy Lookout mit '24 sets being purchased' (nicht verifiziert, Stufe 5, nicht als Menge übernommen). Status 'In Lieferung' gewählt, da Endumfang/Abschluss nicht belegt."
     },
     {
@@ -86,7 +96,8 @@
       "quellen_bestellung": [
         "MBD-Q3",
         "MBD-Q4",
-        "MBD-Q11"
+        "MBD-Q11",
+        "MBD-Q60"
       ],
       "quellen_plan": [
         "MBD-Q3",
@@ -549,6 +560,52 @@
       "bemerkung": "Kapitalzuführungs-/Investitionsverträge des Staatsschatzministeriums (Fundusz Inwestycji Kapitałowych) für die CAMM-ER-Lizenz-/Komponentenfertigung im Narew-Programm; Industrieinvestition, kein zusätzliches Beschaffungsvolumen. Verhältnis zum MESKO-PGZ-Investitionsvertrag vom 01.04.2026 (EMADS-016) unklar – evtl. gleiche Investition in verschiedenen Vertragsstufen; nicht summieren."
     },
     {
+      "id": "EMADS-019",
+      "system": "EMADS",
+      "version": "Pilica+ (CAMM) – Jelcz-Träger und iLauncher-Integration",
+      "samp_t_alte_version": null,
+      "hersteller": "MBDA",
+      "kaeuferland": "Polen",
+      "nutzer": "Wojska Obrony Przeciwlotniczej (Pilica+)",
+      "bestelltyp": "Komponenten",
+      "status": "In Lieferung",
+      "bestellt_jahr": 2023,
+      "bestellt_datum": "2023-12-xx",
+      "bestellt_menge": 44,
+      "bestellt_einheit": "Trägerfahrzeuge/Integrationen",
+      "bestellt_menge_text": "44 iLaunchers and, therefore 44 vehicles which form part of 22 PILICA+ air defence batteries",
+      "feuereinheiten_normalisiert": null,
+      "normalisierung_hinweis": "",
+      "vertragswert": 550000000,
+      "waehrung": "PLN",
+      "vertragswert_text": "approximately PLN550 million (US$139 million)",
+      "lieferungen": [
+        {
+          "jahr": 2026,
+          "menge": 1,
+          "einheit": "integriertes Startgerät",
+          "text": "23.07.2026 WZU Grudziądz übergibt eine weitere integrierte iLauncher-Startanlage auf Jelcz (Gesamtzahl unbekannt)",
+          "quellen": [
+            "MBD-Q27",
+            "MBD-Q28"
+          ],
+          "vertrauen": 3
+        }
+      ],
+      "geplante_lieferung": "2024–2029",
+      "geplante_lieferung_text": "delivery expected over the next five-to-six years",
+      "quellen_bestellung": [
+        "MBD-Q59"
+      ],
+      "quellen_plan": [
+        "MBD-Q59"
+      ],
+      "vertrauen_bestellung": 4,
+      "vertrauen_lieferung": 3,
+      "widersprueche": "",
+      "bemerkung": "Ausführungsvertrag AU – PGZ-PILICA+ (Jelcz-Fahrgestelle, Integration der MBDA-iLauncher bei WZU). Gleiche 44 Startgeräte wie EMADS-012 – nicht doppelt zählen; Lieferung 2026 ist dieselbe wie in EMADS-012. Genaues Unterzeichnungsdatum laut Army Recognition 12.12.2023 (nicht geöffnet). Keine amtliche Quelle gefunden."
+    },
+    {
       "id": "EMADS-020",
       "system": "EMADS",
       "version": "GRIFO (CAMM-ER)",
@@ -948,6 +1005,19 @@
       "belegstelle": "'MBDA has a secured a £323 million deal for the next batch of Common Anti-air Modular Missiles'; 'the Land Ceptor weapon system will replace the Rapier weapon system in service with the British Army'."
     },
     {
+      "qid": "MBD-Q60",
+      "titel": "UK fills air defence gap with six new Land Ceptor systems",
+      "url": "https://www.army-technology.com/newsletters/uk-fills-air-defence-gap-with-six-new-land-ceptor-systems",
+      "herausgeber": "Army Technology",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2025-08-22",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "16 Regiment Royal Artillery operates seven Sky Sabre systems: two protect the Falkland Islands, five at Baker Barracks, Thorney Island; one returning from Poland (since April 2022); £118m for six new Land Ceptor systems."
+    },
+    {
       "qid": "MBD-Q14",
       "titel": "Ważne umowy na modernizację Wojska Polskiego podpisano w Kielcach",
       "url": "https://www.gov.pl/web/obrona-narodowa/wazne-umowy-na-modernizacje-wojska-polskiego-podpisano-w-kielcach",
@@ -1338,6 +1408,19 @@
       "belegstelle": "Strzelania bojowe Mała Narew – 'wszystkie trzy cele zostały osiągnięte'; umowa podpisana w kwietniu 2022, sprzęt dostarczony w październiku 2022; jednostka ogniowa dla 15. pułku jeszcze w 2023 r."
     },
     {
+      "qid": "MBD-Q59",
+      "titel": "Vehicles ordered for Poland's PILICA+ short-range air defence system",
+      "url": "https://shephardmedia.com/news/landwarfareintl/vehicles-ordered-for-polands-pilica-air-defence-system",
+      "herausgeber": "Shephard Media",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2023-12-14",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "PGZ-PILICA+ consortium signed deal with the armaments agency for Jelcz chassis and integration with iLaunchers; 'The contract has been valued at approximately PLN550 million.'; 'The total order consists of 44 iLaunchers and, therefore 44 vehicles which form part of 22 PILICA+ air defence batteries.'; delivery over five to six years; integration at Military Armament Works (WZU)."
+    },
+    {
       "qid": "MBD-Q44",
       "titel": "Dossier Atto del Governo 417 – Schema di D.M. programma SMD/17 E.F. 2022 'Rinnovamento SHORAD GRIFO su missile CAMM-ER'",
       "url": "https://documenti.camera.it/leg18/dossier/pdf/DI0524.pdf",
@@ -1534,6 +1617,14 @@
     }
   ],
   "luecken": [
-    "Zwischenstand: UK, Polen, Italien, Brasilien erfasst; weitere Exporte offen"
+    "Vereinigtes Königreich: Stückzahl der ursprünglichen Land-Ceptor-Startgeräte/Feuereinheiten aus dem Vertrag 2014 (£228 Mio.) amtlich nicht veröffentlicht (MoD verweigert Zahl, UIN 15519); Bestand 7 Systeme nur medial. Jährliche Lieferungen 2018–2024 nicht belegt. Kein separater Land-CAMM-Flugkörperauftrag nach 2017 gefunden; der £323-Mio.-Los 2017 ist Heer/Marine gemischt.",
+    "Vereinigtes Königreich: Wikipedia nennt einen £618-Mio.-Vertrag 2016 mit Rafael als Hauptauftragnehmer – nicht durch geöffnete Primärquelle bestätigt, daher nicht aufgenommen. Lieferant/Wert der zusätzlichen SAMOC (CUP1) offen.",
+    "Polen: Keine amtliche gov.pl/AU-Mitteilung zu den Narew-Ausführungsverträgen vom 05.09.2023 und zum Pilica+-Vertrag mit MBDA (28.04.2023) gefunden; Werte der Narew-Verträge (ca. 54 Mrd. PLN) nur medial. Exakte CAMM-Stückzahl für Pilica+ ('kilkaset', inoffiziell ~750) und Mała Narew offen. Lieferzahlen Pilica+-Startgeräte/Flugkörper 2025–2026 nicht beziffert. Narew-CAMM-ER-Lieferungen erst ab 2027 geplant.",
+    "Polen: CAMM-MR nur Entwicklungsabkommen (24.11.2026); mögliche Zwischenlösung mit anderem CAMM-Flugkörper (Bejda Sept. 2026) ohne Vertrag.",
+    "Italien: Stückzahlen/Werte für MAADS (Luftwaffe) sowie für Vertragsänderung 1 (24.09.2023) und 2 (17.04.2024) nicht veröffentlicht; OCCAR-Seiten und parlamento.it-Dossier A.G. 340 nicht abrufbar (403/Cloudflare). GRIFO-Lieferumfang seit 22.01.2026 nicht beziffert; MAADS-Lieferungen nicht belegt. Flugkörperzahlen CAMM-ER Italien unbekannt.",
+    "Brasilien: Nur Beschaffungsrichtlinie (22.12.2025) und G2G-Verhandlungen mit Italien; kein unterzeichneter Vertrag (Stand 25.11.2026), konkurrierendes EDGE-Angebot. Avibras/MBDA-Landvariante AV-MMA (2014) nur Konzept – nicht aufgenommen. Marine-CAMM (Tamandaré) ist naval und ausgeschlossen.",
+    "Ukraine: Keine bodengebundene EMADS/CAMM-Neubestellung oder -lieferung für die Ukraine gefunden (UK lieferte Raven/ASRAAM und Gravehawk, nicht CAMM). Daher kein Eintrag.",
+    "Weitere Exporte: Keine weiteren bodengebundenen EMADS-Bestellungen gefunden. Schweden (CAMM für Visby, Sea Ceptor), Neuseeland, Chile, Kanada, Brasilien-Marine sind naval und ausgeschlossen. Malaysia (EMADS-Angebot DSA 2024) und Ägypten (Gespräche 2023, Plattform unklar) nur laut Wikipedia als Interessenten, nicht verifiziert; Finnland (David's Sling) und Schweiz (kein Angebot) verloren/zurückgezogen.",
+    "Methodik: Einige staatliche Seiten (parallelparliament.co.uk, occar.int, parlamento.it, EDR Magazine, Naval News) lieferten 403; OCCAR-Amendment-1-Seite als 'geoeffnet: false' geführt. Brasilianische Portaria über Spiegel forte.jor.br gelesen (Originalpublikation im Boletim do Exército nicht abgerufen)."
   ]
 }

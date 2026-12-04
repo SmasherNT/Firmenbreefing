@@ -124,7 +124,8 @@
     "DHL-Q25",
     "DHL-Q27",
     "DHL-Q13",
-    "DHL-Q22"
+    "DHL-Q22",
+    "DHL-Q96"
    ],
    "quellen_plan": [],
    "vertrauen_bestellung": 1,
@@ -146,24 +147,28 @@
    "bestellt_datum": "2023-12-20",
    "bestellt_menge": 1280,
    "bestellt_einheit": "Flugkörper",
-   "bestellt_menge_text": "Rahmenvereinbarung über bis zu 1.280 Lenkflugkörper Iris-T kurzer Reichweite, Festbeauftragungsanteil 120 (Ersatz nach Abgabe an die Ukraine) (hartpunkt); 'more than 1,200 IRIS-T guided missiles' (Diehl)",
+   "bestellt_menge_text": "Rahmenvereinbarung über bis zu 1.280 Lenkflugkörper IRIS-T (Laufzeit bis 2030), davon 120 fest beauftragt (Wiederbeschaffung nach Abgabe an die Ukraine, ~108 Mio. EUR aus Einzelplan 60); Diehl: 'more than 1,200'",
    "feuereinheiten_normalisiert": null,
    "normalisierung_hinweis": "",
-   "vertragswert": null,
+   "vertragswert": 108000000,
    "waehrung": "EUR",
-   "vertragswert_text": "nicht veröffentlicht",
+   "vertragswert_text": "Festabruf 120 FK: rund 108 Mio. EUR (Ertüchtigungstitel Epl. 60); Rahmenvolumen nicht veröffentlicht",
    "lieferungen": [],
-   "geplante_lieferung": null,
-   "geplante_lieferung_text": null,
+   "geplante_lieferung": "2026 (Festabruf)",
+   "geplante_lieferung_text": "'2026 sollen die Lenkflugkörper geliefert werden' (BMVg)",
    "quellen_bestellung": [
+    "DHL-Q97",
     "DHL-Q12",
+    "DHL-Q98",
     "DHL-Q19"
    ],
-   "quellen_plan": [],
-   "vertrauen_bestellung": 2,
+   "quellen_plan": [
+    "DHL-Q97"
+   ],
+   "vertrauen_bestellung": 1,
    "vertrauen_lieferung": null,
    "widersprueche": "Menge: Diehl 'more than 1,200', hartpunkt 'bis zu 1.280' (Rahmen-Höchstmenge).",
-   "bemerkung": "Grenzfall: Der IRIS-T-Kurzstrecken-FK ist identisch für Kampfflugzeuge und IRIS-T SLS; Diehl nennt keine Variante. Aufgenommen, weil hartpunkt die Nutzung als bodengebundener Zweitflugkörper (Iris-T SLS für NNbS) ausdrücklich nennt; überwiegender Anteil vermutlich Luft-Luft – bei Auswertung bodengebundener Bestände nur eingeschränkt zählen. Fest beauftragt nur 120 FK (Ersatz für an die Ukraine abgegebene Bundeswehr-FK). Haushaltsausschuss-Befassung Mitte Dezember 2023 laut hartpunkt; amtliche Drucksache nicht geöffnet."
+   "bemerkung": "Grenzfall: BMVg beschreibt Verwendung als Bewaffnung von Eurofighter/Tornado (Luft-Luft); esut: nach Softwareanpassung auch von Bodenfahrzeugen verschießbar; hartpunkt: als Zweitflugkörper (IRIS-T SLS) für NNbS vorgesehen. Aufnahme nur als Rahmenvertrag mit möglichem bodengebundenem Anteil – bei Zählung bodengebundener Bestände nicht voll ansetzen. HHA-Freigabe 13.12.2023, Unterzeichnung 20.12.2023."
   },
   {
    "id": "IRIS-005",
@@ -224,7 +229,8 @@
    "geplante_lieferung_text": "'Ein Prototyp soll 2027 fertig sein.'",
    "quellen_bestellung": [
     "DHL-Q40",
-    "DHL-Q23"
+    "DHL-Q23",
+    "DHL-Q99"
    ],
    "quellen_plan": [
     "DHL-Q23"
@@ -232,7 +238,7 @@
    "vertrauen_bestellung": 2,
    "vertrauen_lieferung": null,
    "widersprueche": "",
-   "bemerkung": "Nur Entwicklung unter Vertrag, Serienbeschaffung offen (esut). Haushaltsausschuss-Billigung als eine von zwölf 25-Mio-Vorlagen am 23.09.2026 (laut Suchergebnis suv.report; Seite noch nicht geöffnet). Demonstrator 2025 auf Fregatte Baden-Württemberg."
+   "bemerkung": "Haushaltsausschuss stimmte am 23.09.2026 der 'Beauftragung einer maritimen Anpassung' zu (suv.report); Vertrag BAAINBw–Diehl 02.10.2026. Nur Entwicklung/Prototypen unter Vertrag, Serienbeschaffung offen; geplant je Fregatte zwei Startgeräte à 16 FK (4 Fregatten = rechnerisch 128 FK, esut). Demonstrator-Schießen Oktober 2025 in Nordnorwegen (Fregatte Baden-Württemberg)."
   },
   {
    "id": "IRIS-007",
@@ -245,10 +251,10 @@
    "bestelltyp": "System",
    "status": "Absicht/Auswahl",
    "bestellt_jahr": 2025,
-   "bestellt_datum": "2025-10-xx",
+   "bestellt_datum": "2025-10-29",
    "bestellt_menge": 14,
    "bestellt_einheit": "Feuereinheiten",
-   "bestellt_menge_text": "POLITICO (Okt. 2025): 3,18 Mrd. EUR für 14 weitere Feuereinheiten und 694 Mio. EUR für 396 Flugkörper",
+   "bestellt_menge_text": "Planung: 14 weitere Luftverteidigungssysteme IRIS-T SLM für 3,18 Mrd. EUR, dazu 396 IRIS-T SLM-LFK (694 Mio. EUR) und 300 IRIS-T-LFK (300 Mio. EUR) – Gesamt ~4,2 Mrd. EUR",
    "feuereinheiten_normalisiert": 14,
    "normalisierung_hinweis": "",
    "vertragswert": 3180000000,
@@ -258,13 +264,17 @@
    "geplante_lieferung": null,
    "geplante_lieferung_text": null,
    "quellen_bestellung": [
-    "DHL-Q23"
+    "DHL-Q94",
+    "DHL-Q23",
+    "DHL-Q95",
+    "DHL-Q27",
+    "DHL-Q102"
    ],
    "quellen_plan": [],
    "vertrauen_bestellung": 4,
    "vertrauen_lieferung": null,
-   "widersprueche": "",
-   "bemerkung": "Nur Planungsunterlagen (POLITICO via esut), kein Haushaltsausschuss-Beschluss und kein Vertrag für weitere Feuereinheiten gefunden (Stand 12/2026). suv.report nennt Bedarf 'bis zu 50 Feuereinheiten'. POLITICO-Original nicht geöffnet."
+   "widersprueche": "Planungsumfang: 14 weitere FE (POLITICO/suv.report, 10/2025) vs. 44 weitere FE bis 50 gesamt (hartpunkt 02/2026, vom BMVg nicht bestätigt) und bis zu 25 Systeme für das Heer; Großwald führt das 14-FE-Paket als 'Ordered' – kein Haushaltsausschuss-Beschluss/Vertrag für weitere FE gefunden.",
+   "bemerkung": "Nur Planungsunterlagen (POLITICO via suv.report/esut), kein Haushaltsausschuss-Beschluss und kein Vertrag für weitere Feuereinheiten gefunden (Stand 04.12.2026). Die Lenkflugkörper-Anteile könnten über IRIS-002/IRIS-003/IRIS-004 abgedeckt sein. POLITICO-Original nicht geöffnet."
   },
   {
    "id": "IRIS-008",
@@ -384,22 +394,24 @@
    "bestellt_menge_text": "The purchase order includes one fire unit (Radar, TOC, vier Startgeräte) + IRIS-T SL-FK",
    "feuereinheiten_normalisiert": 1,
    "normalisierung_hinweis": "",
-   "vertragswert": null,
+   "vertragswert": 146820000,
    "waehrung": "EUR",
-   "vertragswert_text": "~200 Mio. EUR (suv.report)",
+   "vertragswert_text": "EUR 146,82 Mio. ohne MwSt. 'for the complete system with all supporting elements and missiles' (MoD Slowenien); suv.report ~200 Mio. EUR",
    "lieferungen": [],
    "geplante_lieferung": null,
    "geplante_lieferung_text": null,
    "quellen_bestellung": [
+    "DHL-Q107",
+    "DHL-Q106",
     "DHL-Q4",
     "DHL-Q5",
     "DHL-Q21"
    ],
    "quellen_plan": [],
-   "vertrauen_bestellung": 2,
+   "vertrauen_bestellung": 1,
    "vertrauen_lieferung": null,
-   "widersprueche": "",
-   "bemerkung": "BAAINBw zeichnete im Auftrag Sloweniens (ESSI-Standardvertrag, erstmals genutzt). Lieferstatus nicht belegt."
+   "widersprueche": "Wert: 146,82 Mio. EUR netto (MoD) vs. ~200 Mio. EUR (suv.report; evtl. brutto inkl. MwSt.).",
+   "bemerkung": "Programmvereinbarung SI–DE am 06.12.2023 (erste ESSI-Programmvereinbarung), Zuschlag an Diehl rechtskräftig 10.01.2024, Bestellung über BAAINBw 25.01.2024. Lieferstatus nicht belegt; Großwald nennt erste Lieferung 2027 (Stufe 5)."
   },
   {
    "id": "IRIS-011",
@@ -422,13 +434,17 @@
    "waehrung": "EUR",
    "vertragswert_text": "nicht veröffentlicht",
    "lieferungen": [],
-   "geplante_lieferung": null,
-   "geplante_lieferung_text": null,
+   "geplante_lieferung": "2028",
+   "geplante_lieferung_text": "laut Großwald 2. und 3. Feuereinheit 2028 (erste 2027)",
    "quellen_bestellung": [
     "DHL-Q5",
-    "DHL-Q21"
+    "DHL-Q108",
+    "DHL-Q21",
+    "DHL-Q102"
    ],
-   "quellen_plan": [],
+   "quellen_plan": [
+    "DHL-Q102"
+   ],
    "vertrauen_bestellung": 2,
    "vertrauen_lieferung": null,
    "widersprueche": "",
@@ -531,18 +547,22 @@
    "waehrung": null,
    "vertragswert_text": "nicht veröffentlicht",
    "lieferungen": [],
-   "geplante_lieferung": null,
-   "geplante_lieferung_text": null,
+   "geplante_lieferung": "2026",
+   "geplante_lieferung_text": "'hurtigst muligt og senest i 2026 skal kunne levere effekt'",
    "quellen_bestellung": [
+    "DHL-Q103",
     "DHL-Q7",
     "DHL-Q35",
-    "DHL-Q8"
+    "DHL-Q8",
+    "DHL-Q105"
    ],
-   "quellen_plan": [],
-   "vertrauen_bestellung": 2,
+   "quellen_plan": [
+    "DHL-Q103"
+   ],
+   "vertrauen_bestellung": 1,
    "vertrauen_lieferung": null,
    "widersprueche": "",
-   "bemerkung": "Unterzeichnung durch Diehl und BAAINBw (DALO als dänische Beschaffungsbehörde laut Janes). Interimslösung vor 'SBAMD Permanent Solution'."
+   "bemerkung": "Kontrakt FMI–Diehl 29.07.2025 (Unterzeichnung Diehl/BAAINBw-Vizepräsident) als Interimslösung nach Regierungsentscheidung Juni 2025; Lieferung bis Stichtag nicht belegt."
   },
   {
    "id": "IRIS-015",
@@ -568,15 +588,18 @@
    "geplante_lieferung": null,
    "geplante_lieferung_text": null,
    "quellen_bestellung": [
+    "DHL-Q104",
     "DHL-Q8",
     "DHL-Q35",
-    "DHL-Q21"
+    "DHL-Q21",
+    "DHL-Q105",
+    "DHL-Q102"
    ],
    "quellen_plan": [],
-   "vertrauen_bestellung": 2,
+   "vertrauen_bestellung": 1,
    "vertrauen_lieferung": null,
    "widersprueche": "Diehl/Janes nennen keine Stückzahl; suv.report: 3 fest + 8 Optionen. Gesamtzahl inkl. Juli-Einheit unklar.",
-   "bemerkung": "Vertrag in Koblenz am 04.12.2025 (über BAAINBw). Folgeauftrag zum Juli-2025-Vertrag."
+   "bemerkung": "FMI: dritte GBAD-Kontrakt, 'et antal IRIS-T SLM-systemer' über ESSI (Vertrag Koblenz 04.12.2025, Meldung 09.12.2025). Teil der politischen Entscheidung vom 17.09.2025 über acht Systeme (SAMP/T + Mittelstrecke NASAMS/IRIS-T/VL MICA). Stückzahl nur aus suv.report (3 fest + 8 Optionen)."
   },
   {
    "id": "IRIS-016",
@@ -876,7 +899,9 @@
     "DHL-Q46",
     "DHL-Q44",
     "DHL-Q21",
-    "DHL-Q47"
+    "DHL-Q47",
+    "DHL-Q113",
+    "DHL-Q62"
    ],
    "quellen_plan": [
     "DHL-Q42",
@@ -1147,6 +1172,107 @@
    "vertrauen_lieferung": null,
    "widersprueche": "",
    "bemerkung": "Parlament genehmigte Armeebotschaft 2026 am 15.09.2026 (Nationalrat nach Ständerat). Vertragsunterzeichnung für die zwei FE bis Stichtag nicht belegt. Kombiniert Systeme und Flugkörper (Lenkwaffenanteil nicht beziffert)."
+  },
+  {
+   "id": "IRIS-029",
+   "system": "IRIS-T SLS",
+   "version": "IRIS-T SLS-Startgerät im norwegischen Mobile GBAD (NOMADS), Kongsberg als Generalunternehmer",
+   "samp_t_alte_version": null,
+   "hersteller": "Diehl Defence",
+   "kaeuferland": "Norwegen",
+   "nutzer": "Heer (Hæren)",
+   "bestelltyp": "Komponenten",
+   "status": "Vertrag unterzeichnet",
+   "bestellt_jahr": 2019,
+   "bestellt_datum": "2019-10/11",
+   "bestellt_menge": null,
+   "bestellt_einheit": "Systeme",
+   "bestellt_menge_text": "Diehl-Auftrag zur Unterstützung von Entwicklung und Produktion; IRIS-T-Flugkörper und IRIS-T SLS-Startgerät auf Basis von Diehl-Schlüsselkomponenten",
+   "feuereinheiten_normalisiert": null,
+   "normalisierung_hinweis": "",
+   "vertragswert": 60000000,
+   "waehrung": "EUR",
+   "vertragswert_text": "rund 60 Mio. EUR – Gesamtauftrag an Kongsberg (nicht Diehl-Anteil)",
+   "lieferungen": [],
+   "geplante_lieferung": null,
+   "geplante_lieferung_text": null,
+   "quellen_bestellung": [
+    "DHL-Q109",
+    "DHL-Q110",
+    "DHL-Q81"
+   ],
+   "quellen_plan": [],
+   "vertrauen_bestellung": 3,
+   "vertrauen_lieferung": null,
+   "widersprueche": "",
+   "bemerkung": "Überschneidung mit Kongsberg-Datensatz (NOMADS) möglich – hier nur der IRIS-T-SLS-Anteil. FMV-/Forsvarsmateriell-Original nicht gefunden. Menge/Lieferung nicht belegt; laut Sekundärquellen nutzt NOMADS anfangs IRIS-T aus F-16-Beständen (nicht verifiziert). Keine norwegische IRIS-T SLM-Bestellung gefunden."
+  },
+  {
+   "id": "IRIS-030",
+   "system": "IRIS-T SLM",
+   "version": "IRIS-T SLM",
+   "samp_t_alte_version": null,
+   "hersteller": "Diehl Defence",
+   "kaeuferland": "Rumänien",
+   "nutzer": null,
+   "bestelltyp": "System",
+   "status": "Absicht/Auswahl",
+   "bestellt_jahr": 2026,
+   "bestellt_datum": "2026-04-xx",
+   "bestellt_menge": 3,
+   "bestellt_einheit": "Systeme",
+   "bestellt_menge_text": "SAFE-Position 'Diehl IRIS-T SLM', '3 \"systems\"' (Ministeriumsdokument laut Warsight)",
+   "feuereinheiten_normalisiert": null,
+   "normalisierung_hinweis": "",
+   "vertragswert": 547830000,
+   "waehrung": "EUR",
+   "vertragswert_text": "547,83 Mio. EUR (zuvor 450 Mio. EUR), SAFE-Finanzierung",
+   "lieferungen": [],
+   "geplante_lieferung": null,
+   "geplante_lieferung_text": null,
+   "quellen_bestellung": [
+    "DHL-Q101",
+    "DHL-Q100"
+   ],
+   "quellen_plan": [],
+   "vertrauen_bestellung": 4,
+   "vertrauen_lieferung": null,
+   "widersprueche": "",
+   "bemerkung": "BMVg (Jan. 2026, via hartpunkt): Rumänien prüft IRIS-T SLM/Skyranger; Warsight (04/2026) stützt Auswahl auf geleakte MApN-Dokumente (gemeinsame Beschaffung mit Deutschland). Kein Vertrag und keine rumänische Regierungsmitteilung gefunden; MApN-Original nicht gelesen."
+  },
+  {
+   "id": "IRIS-031",
+   "system": "IRIS-T SLM",
+   "version": "IRIS-T-Flugkörper (Typ nicht genannt; SLM/SLS)",
+   "samp_t_alte_version": null,
+   "hersteller": "Diehl Defence",
+   "kaeuferland": "Ukraine",
+   "nutzer": "Streitkräfte der Ukraine",
+   "bestelltyp": "Flugkörper",
+   "status": "Vertrag unterzeichnet",
+   "bestellt_jahr": 2026,
+   "bestellt_datum": "2026-11-23",
+   "bestellt_menge": 1000,
+   "bestellt_einheit": "Flugkörper",
+   "bestellt_menge_text": "'ein neuer Vertrag zur Herstellung von 1.000 Iris-T-Flugkörpern' (Pistorius)",
+   "feuereinheiten_normalisiert": null,
+   "normalisierung_hinweis": "",
+   "vertragswert": null,
+   "waehrung": "EUR",
+   "vertragswert_text": "nicht veröffentlicht; Finanzierung offen",
+   "lieferungen": [],
+   "geplante_lieferung": null,
+   "geplante_lieferung_text": null,
+   "quellen_bestellung": [
+    "DHL-Q111",
+    "DHL-Q102",
+    "DHL-Q112"
+   ],
+   "quellen_plan": [],
+   "vertrauen_bestellung": 4,
+   "vertrauen_lieferung": null,
+   "widersprueche": "Kyiv sprach laut Großwald von 'preliminary agreements' – Vertragsstatus damit unsicher.",
+   "bemerkung": "Neuproduktion (Herstellungsvertrag). Typ (SLM/SLS) nicht genannt. Separat: kurzfristige Abgabe von IRIS-T SLM-FK aus Bundeswehrbeständen (12/2026) – nach Regel 7 NICHT erfasst. Ankündigung, die Ukraine werde mehrere Tausend IRIS-T über den EU Ukraine Support Loan bestellen, nicht separat belegt. Ukraine-Regel: Neuproduktion durch Diehl, finanziert über die Ertüchtigungsinitiative der Bundesregierung (Industrielieferungen, keine Bundeswehr-Bestandsabgaben)."
   }
  ],
  "quellen": [
@@ -2358,6 +2484,266 @@
    "geoeffnet": true,
    "sprache": "de",
    "belegstelle": "Nachtragskredit 970 Mio. CHF 'um die Liefertermine ... zu sichern'; davon 650 Mio. CHF Anzahlungen für Bodluv MR; Armeebotschaft 2026 umfasst 'weitere IRIS-T SLM Luftabwehrsysteme'."
+  },
+  {
+   "qid": "DHL-Q94",
+   "titel": "Bundeswehr will 14 weitere IRIS-T SLM Flugabwehrsysteme beschaffen",
+   "url": "https://suv.report/bundeswehr-will-14-weitere-iris-t-slm-flugabwehrsysteme-beschaffen/",
+   "herausgeber": "Sicherheit & Verteidigung (suv.report)",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2025-10-29",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "'Die Bundeswehr plant, 14 weitere Luftverteidigungssysteme des Typs IRIS-T SLM zu beschaffen.' 'Die Kosten dafür sollen sich auf 3,18 Milliarden Euro belaufen.'; zusätzlich 396 IRIS-T SLM-LFK (694 Mio. EUR) und 300 IRIS-T-LFK (300 Mio. EUR); Zustimmung der Ausschüsse ausstehend; Quelle: vertrauliches Dokument laut POLITICO."
+  },
+  {
+   "qid": "DHL-Q95",
+   "titel": "Bedarf für Iris-T SLM steigt: Luftwaffe und Heer als Betreiber vorgesehen",
+   "url": "https://www.hartpunkt.de/bedarf-fuer-iris-t-slm-steigt-luftwaffe-und-heer-als-betreiber-vorgesehen/",
+   "herausgeber": "hartpunkt",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-02-11",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "'Nachdem für die Luftwaffe bislang sechs Systeme geordert wurden, sollen weitere 44 Feuereinheiten dazukommen' – 'die geplante Beschaffung von 50 Systemen'; BMVg wollte Zahlen nicht bestätigen; Heer: 'Die Rede ist von bis zu 25 Systemen'."
+  },
+  {
+   "qid": "DHL-Q96",
+   "titel": "Bundeswehr bestellt IRIS-T Flugkörper für Luft-Luft- und Boden-Luft-Anwendungen",
+   "url": "https://esut.de/2026/02/meldungen/67674/bundeswehr-bestellt-iris-t-flugkoerper-fuer-luft-luft-und-boden-luft-anwendungen/",
+   "herausgeber": "Europäische Sicherheit & Technik (esut.de)",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-02-08",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "BAAINBw und Diehl schlossen 'mehrere Verträge über die Beschaffung bzw. Nachbeschaffung von Flugkörpern aus der IRIS-T-Familie'; Bezug auf Bereitstellung der Mittel durch den Haushaltsausschuss am 18. Dezember 2025; keine Mengen/Werte."
+  },
+  {
+   "qid": "DHL-Q97",
+   "titel": "Parlament genehmigt Lenkflugkörper-Beschaffung",
+   "url": "https://www.bmvg.de/de/aktuelles/parlament-genehmigt-lenkflugkoerper-beschaffung-5716966",
+   "herausgeber": "Bundesministerium der Verteidigung",
+   "quellentyp": "staatlich",
+   "stufe_einzeln": 1,
+   "datum": "2023-12-14",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "'Die zunächst 120 festbeauftragten Lenkflugkörper sind Teil einer Rahmenvereinbarung mit dem Hersteller über die mögliche Produktion und Lieferung von bis zu 1.280 Lenkflugkörpern'; 'Bei den bestellten 120 Lenkflugkörpern plus Zubehör geht es um eine Wiederbeschaffung im Zuge der Ukraine-Unterstützung'; 'rund 108 Millionen Euro ... aus dem Ertüchtigungstitel im Einzelplan 60'; Bewaffnung von Eurofighter und Tornado; Lieferung 2026."
+  },
+  {
+   "qid": "DHL-Q98",
+   "titel": "Rahmenvertrag für bis zu 1.280 Lenkflugkörper IRIS-T abgeschlossen",
+   "url": "https://esut.de/en/2023/12/meldungen/46336/rahmenvertrag-fuer-bis-zu-1-280-lenkflugkoerper-iris-t-abgeschlossen/",
+   "herausgeber": "Europäische Sicherheit & Technik (esut.de)",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2023-12-21",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "BAAINBw–Diehl Rahmenvertrag über 'bis zu 1.280 Lenkflugkörpern (LFK) IRIS-T', Laufzeit bis 2030; '120 LFK als Festbeauftragung sofort abgerufen' (108 Mio. EUR); Standardbewaffnung Eurofighter/Tornado, nach Softwareanpassung auch 'von Bodenfahrzeugen verschossen'; HHA-Freigabe 13. Dezember."
+  },
+  {
+   "qid": "DHL-Q99",
+   "titel": "Haushaltsausschuss billigt zwölf Vorhaben: Kampfboote, Laserzielmarkierer und Iris-T SLM für die F125",
+   "url": "https://suv.report/haushaltsausschuss-billigt-zwoelf-vorhaben-kampfboote-laserzielmarkierer-und-iris-t-slm-fuer-die-f125/",
+   "herausgeber": "Sicherheit & Verteidigung (suv.report)",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-09-24",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "HHA 'in seiner Sitzung am 23. September 2026 zwölf sogenannte 25-Millionen-Euro-Vorlagen freigegeben'; 'Der Ausschuss stimmte der Beauftragung einer maritimen Anpassung zu'; 'pro Fregatte zwei senkrecht angeordnete Startgeräte mit je 16 Flugkörpern'; 'Ein Prototyp soll 2027 fertig sein'; 'Anschließend wäre eine Serienbeschaffung möglich.'"
+  },
+  {
+   "qid": "DHL-Q100",
+   "titel": "Iris-T SLM und Skyranger: Rumänien prüft die Beschaffung deutscher Luftverteidigungssysteme",
+   "url": "https://www.hartpunkt.de/iris-t-slm-und-skyranger-rumaenien-prueft-die-beschaffung-deutscher-luftverteidigungssysteme/",
+   "herausgeber": "hartpunkt",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-01-29",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "Laut BMVg wird 'die Beschaffung von Systemen wie Iris-T SLM oder Skyranger geprüft'; Rumänien kann über SAFE 'auf Kredite in Höhe von über 16 Milliarden Euro zugreifen'."
+  },
+  {
+   "qid": "DHL-Q101",
+   "titel": "Romania to award Rheinmetall EUR 5 billion in SAFE contracts",
+   "url": "https://warsight.com/2026/04/28/romania-to-award-rheinmetall-5-billion/",
+   "herausgeber": "Warsight",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-04-28",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "SAFE-Position SAFE_RO_2_C_016 'Diehl IRIS-T SLM', '3 \"systems\"', Wert von 450 auf 547,83 Mio. EUR erhöht; Update 29.04.2026: zweites MApN-Dokument bestätigt 'Romania's choice of air defence system would indeed be from the IRIS-T series'; gemeinsame Beschaffung mit Deutschland."
+  },
+  {
+   "qid": "DHL-Q102",
+   "titel": "European Air and Missile Defence: Who Is Buying What (Tracker)",
+   "url": "https://www.grosswald.org/european-air-and-missile-defence-tracker/",
+   "herausgeber": "Großwald (Analyse-Website)",
+   "quellentyp": "sekundaer",
+   "stufe_einzeln": 5,
+   "datum": "2026-12-03",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "Slowenien: 'Slovenia orders two more IRIS-T SLM fire units, with first delivery in 2027' (2. und 3. 2028); Dänemark: Tri-System-Paket (IRIS-T SLM, NASAMS, VL MICA) > DKK 6 Mrd. (10.06.2025); Ukraine: Pistorius nannte am 23.11.2026 Vertrag über 1.000 IRIS-T-FK, 'preliminary agreements' laut Kyiv; Deutschland: 14 weitere FE (~4,2 Mrd. EUR-Paket, Nov. 2025, Planungsstand)."
+  },
+  {
+   "qid": "DHL-Q103",
+   "titel": "Endnu et system til den indledende opbygning af jordbaseret luftforsvar",
+   "url": "https://www.fmi.dk/da/nyheder/2025/endnu-et-system-til-den-indledende-opbygning-af-jordbaseret-luftforsvar/",
+   "herausgeber": "Forsvarsministeriets Materiel- og Indkøbsstyrelse (FMI)",
+   "quellentyp": "staatlich",
+   "stufe_einzeln": 1,
+   "datum": "2025-07-29",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "da",
+   "belegstelle": "FMI 'har netop indgået en kontrakt med Diehl Defence GmbH & Co. KG om levering af IRIS-T SLM-systemet' – 'en såkaldt IRIS-T SLM \"fire unit\"' (Radar, Leitstand, Startgeräte, FK); Ziel: 'hurtigst muligt og senest i 2026 skal kunne levere effekt'."
+  },
+  {
+   "qid": "DHL-Q104",
+   "titel": "Kontrakt på tyskproduceret jordbaseret luftforsvar underskrevet",
+   "url": "https://www.fmi.dk/da/nyheder/2025/kontrakt-pa-tyskproduceret-jordbaseret-luftforsvar-underskrevet/",
+   "herausgeber": "Forsvarsministeriets Materiel- og Indkøbsstyrelse (FMI)",
+   "quellentyp": "staatlich",
+   "stufe_einzeln": 1,
+   "datum": "2025-12-09",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "da",
+   "belegstelle": "'FMI har underskrevet en tredje kontrakt på et jordbaseret luftforsvarssystem.' 'Der anskaffes et antal IRIS-T SLM-systemer fra den tyske leverandør Diehl Defence' über ESSI; keine Menge/Wert/Lieferung."
+  },
+  {
+   "qid": "DHL-Q105",
+   "titel": "Parties to the Defence Agreement approve historic investment in ground-based air and missile defence systems",
+   "url": "https://www.fmn.dk/en/news/2025/parties-to-the-defence-agreement-approve-historic-investment-in-ground-based-air-and-missile-defence-systems/",
+   "herausgeber": "Forsvarsministeriet (Dänemark)",
+   "quellentyp": "staatlich",
+   "stufe_einzeln": 1,
+   "datum": "2025-09-17",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "'The decision entails the procurement of eight systems, comprising both long-range and medium-range capabilities'; Langstrecke SAMP/T, Mittelstrecke Auswahl aus NASAMS, IRIS-T und VL MICA; nach Juni-2025-Entscheidung rasch beschaffte Mittelstreckensysteme zählen dazu."
+  },
+  {
+   "qid": "DHL-Q106",
+   "titel": "State Secretary Dr Damir Črnčec signs programme agreement with Germany for the procurement of air defence systems in Berlin",
+   "url": "https://www.gov.si/en/news/2023-12-06-state-secretary-dr-damir-crncec-signs-programme-agreement-with-germany-for-the-procurement-of-air-defence-systems-in-berlin",
+   "herausgeber": "Verteidigungsministerium Slowenien (gov.si)",
+   "quellentyp": "staatlich",
+   "stufe_einzeln": 1,
+   "datum": "2023-12-06",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "Programmvereinbarung zwischen dem Verteidigungsministerium Sloweniens und Deutschland (Črnčec/Zimmer) unterzeichnet; Slowenien kauft 'an IRIS-T medium-range air defence system'."
+  },
+  {
+   "qid": "DHL-Q107",
+   "titel": "Decision on the selection of the provider of the medium range air defence system becomes final",
+   "url": "https://www.gov.si/en/news/2024-01-12-decision-on-the-selection-of-the-provider-of-the-medium-range-air-defence-system-becomes-final/",
+   "herausgeber": "Verteidigungsministerium Slowenien (gov.si)",
+   "quellentyp": "staatlich",
+   "stufe_einzeln": 1,
+   "datum": "2024-01-12",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "Zuschlag an Diehl Defence rechtskräftig am 10.01.2024; 'The price for the complete system with all supporting elements and missiles is EUR 146.82 million, excluding VAT.'"
+  },
+  {
+   "qid": "DHL-Q108",
+   "titel": "Slovenia Orders Two Additional IRIS-T SLM Air Defense Batteries",
+   "url": "https://militarnyi.com/en/news/slovenia-orders-two-additional-iris-t-slm-air-defense-batteries/",
+   "herausgeber": "Militarnyi",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2025-08-04",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "'two additional IRIS-T SLM air defense missile systems', Vertrag 'signed in July 2025' über BAAINBw im ESSI-Rahmen; je eigene Radare, Gefechtsstände, 'four launchers'."
+  },
+  {
+   "qid": "DHL-Q109",
+   "titel": "Diehl Defence to support new Norway ground based air defence system",
+   "url": "https://www.army-technology.com/news/diehl-defence-norway-air-defence/",
+   "herausgeber": "Army Technology",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2019-11-15",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "Diehl 'has received a contract to support the development and production of a new mobile ground-based air defence system for Norway'; liefert 'IRIS-T short-range air-to-air missiles' und unterstützt Kongsberg bei Integration des IRIS-T SLS; Kongsberg-Auftrag der Forsvarsmateriell im Vormonat."
+  },
+  {
+   "qid": "DHL-Q110",
+   "titel": "Diehl Defence an Luftverteidigungssystem für Norwegen beteiligt",
+   "url": "https://esut.de/en/2019/11/meldungen/ruestung2/16687/diehl-defence-an-luftverteidigungssystem-fuer-norwegen-beteiligt/",
+   "herausgeber": "Europäische Sicherheit & Technik (esut.de)",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2019-11-13",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "Kongsberg als Generalunternehmer 'für rund 60 Millionen Euro beauftragt'; 'Luft-Luft-Lenkflugkörper IRIS-T von Diehl Defence verwendet'; IRIS-T SLS Startgerät 'basierend auf Schlüsselkomponenten von Diehl Defence'."
+  },
+  {
+   "qid": "DHL-Q111",
+   "titel": "Ukraine: 1.000 neue Iris-T für die Luftverteidigung",
+   "url": "https://www.hartpunkt.de/ukraine-1-000-neue-iris-t-fuer-die-luftverteidigung/",
+   "herausgeber": "hartpunkt",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-11-24",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "Pistorius nannte 'ein neuer Vertrag zur Herstellung von 1.000 Iris-T-Flugkörpern'; 'Wie die Herstellung der neuen 1.000 Flugkörper finanziert wird, ließen die Minister gestern offen.'; zuvor angekündigt: Ukraine werde mehrere Tausend Iris-T bestellen, 'finanziert über den Ukraine Support Loan der EU'."
+  },
+  {
+   "qid": "DHL-Q112",
+   "titel": "Pistorius: Kurzfristig Flugkörper IRIS-T SLM für Ukraine",
+   "url": "https://defence-network.com/flugkoerper-iris-t-slm-fuer-ukraine/",
+   "herausgeber": "defence-network.com",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-12-03",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "de",
+   "belegstelle": "IRIS-T SLM-Lenkflugkörper 'aus Beständen der Bundeswehr'; 'Wie viele Flugkörper es insgesamt sein werden, wurde nicht bekannt.'; Ukraine bot Rücklieferung aus für 2027 geplanten Diehl-Bestellungen an."
+  },
+  {
+   "qid": "DHL-Q113",
+   "titel": "Germany IRIS-T Ukraine (Botschafter Thoms)",
+   "url": "https://thedefensepost.com/2026/01/30/germany-iris-t-ukraine/",
+   "herausgeber": "The Defense Post",
+   "quellentyp": "medien",
+   "stufe_einzeln": 4,
+   "datum": "2026-01-30",
+   "abgerufen": "2026-12-03",
+   "geoeffnet": true,
+   "sprache": "en",
+   "belegstelle": "Botschafter Heiko Thoms: 'Germany has already transferred nine IRIS-T systems to Ukraine, with more expected to arrive soon'."
   }
  ],
  "luecken": [
