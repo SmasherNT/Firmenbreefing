@@ -737,6 +737,44 @@
       "vertrauen_lieferung": null,
       "widersprueche": "",
       "bemerkung": "Keine Vertragsunterzeichnung für die drei weiteren GRIFO-Systeme belegt (Stand Quellen). DPP-Profil umfasst die gesamten CAMM-ER-Programme (SMD 35/2019, 04/2021, 17/2022 – Entwicklung, MAADS, GRIFO) und ist kein neuer Vertrag; Summe selbst gebildet aus den Jahreswerten. Nicht mit EMADS-020/-021 addieren."
+    },
+    {
+      "id": "EMADS-030",
+      "system": "EMADS",
+      "version": "EMADS (CAMM-ER) – Sis AAAe Me Altu/Me Alc",
+      "samp_t_alte_version": null,
+      "hersteller": "MBDA",
+      "kaeuferland": "Brasilien",
+      "nutzer": "Exército Brasileiro – 12º Grupo de Artilharia Antiaérea (Jundiaí-SP), 1. Phase",
+      "bestelltyp": "System",
+      "status": "Absicht/Auswahl",
+      "bestellt_jahr": 2025,
+      "bestellt_datum": "2025-12-22",
+      "bestellt_menge": 6,
+      "bestellt_einheit": "Startgeräte",
+      "bestellt_menge_text": "1 Grupo: 1 Bateria Comando + 2 Baterias de Mísseis; 3 lançadores por bateria (6 unidades); 48 mísseis operacionais e 12 inertes por Grupo; 4 radares Kronos Land",
+      "feuereinheiten_normalisiert": 2,
+      "normalisierung_hinweis": "Diretriz nennt 2 Flugkörperbatterien (plus 1 Führungsbatterie) mit je 3 Startgeräten; als 2 Feuereinheiten/Batterien normalisiert.",
+      "vertragswert": null,
+      "waehrung": "BRL",
+      "vertragswert_text": "bis zu R$ 3,4 Mrd. (CNN Brasil) bzw. 'quase R$ 4 bilhões' (Folha via Sociedade Militar) – Schätz-/Verhandlungswerte",
+      "lieferungen": [],
+      "geplante_lieferung": null,
+      "geplante_lieferung_text": "G2G-Abkommen mit Italien 'de 2025 a 2039'; Vertragsabschluss laut CNN für 2026 erwartet",
+      "quellen_bestellung": [
+        "MBD-Q55",
+        "MBD-Q56",
+        "MBD-Q57",
+        "MBD-Q58"
+      ],
+      "quellen_plan": [
+        "MBD-Q55",
+        "MBD-Q57"
+      ],
+      "vertrauen_bestellung": 1,
+      "vertrauen_lieferung": null,
+      "widersprueche": "Mengen: Diretriz/Janes nennen 2 Flugkörperbatterien mit zusammen 48 operativen + 12 inerten CAMM-ER; CNN Brasil nennt 'duas baterias, cada uma com 96 mísseis' in drei Standorten. Janes spricht von 'three batteries' (inkl. Führungsbatterie). Wert R$ 3,4 Mrd. vs. knapp R$ 4 Mrd.",
+      "bemerkung": "Staatliche Auswahl-/Beschaffungsrichtlinie (Diretriz de Obtenção EB20-D-04.022), nicht unterzeichneter Vertrag. Beschaffung als G2G mit Italien, abhängig von außerordentlichen Haushaltsmitteln. Zweite Phase (zweites GAAAe, nationale Radare) geplant. Stand 25.11.2026: kein Vertrag, konkurrierendes Angebot von EDGE (VAE) im Gespräch. Portaria-Nummer im OCR unleserlich ('1.686' nur im Dateinamen). Marine-CAMM (Tamandaré, Sea Ceptor) nicht erfasst."
     }
   ],
   "quellen": [
@@ -1441,9 +1479,61 @@
       "geoeffnet": false,
       "sprache": "en",
       "belegstelle": "Nicht geöffnet (HTTP 403/Cloudflare, auch per curl). Laut Suchtreffer: erste Vertragsänderung am 24.09.2023 in Rom unterzeichnet, Beschaffung weiterer SHORAD-Systeme für Luftwaffe (MAADS) und Heer (GRIFO). Daher nur Stufe 5."
+    },
+    {
+      "qid": "MBD-Q55",
+      "titel": "Portaria EME/C Ex de 22 de dezembro de 2025 – Diretriz de Obtenção do Sistema de Artilharia Antiaérea de Média Altura/Médio Alcance (EB20-D-04.022)",
+      "url": "https://www.forte.jor.br/wp-content/uploads/2026/01/port_1.686_eme_aprov_dtz_osaa_ama_eb20-D-04.022.pdf",
+      "herausgeber": "Exército Brasileiro – Estado-Maior do Exército (Dokument; Kopie gehostet bei forte.jor.br)",
+      "quellentyp": "staatlich",
+      "stufe_einzeln": 1,
+      "datum": "2025-12-22",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "pt",
+      "belegstelle": "'decide pelo prosseguimento da obtenção direta de material de prateleira e celebração de acordo G2G com a República da Itália, de 2025 a 2039'; 'A obtenção deve valer-se de um instrumento de acordo Governo-Governo com a República da Itália para obtenção do Sistema EMADS'; 1ª fase: 12º GAAAe (Jundiaí-SP), 1 Grupo com 1 Bateria Comando e 2 Baterias de Mísseis; lançadores (8 células) 3 por bateria (6 unidades); radar KRONUS LND (4 unidades); mísseis CAMM ER: 48 operacionais e 12 inertes por Grupo; aquisição 'condicionado ao recebimento de recursos extraorçamentários' (25ª CONSURT)."
+    },
+    {
+      "qid": "MBD-Q56",
+      "titel": "Brazilian Army picks MBDA for medium-range GBAD system project",
+      "url": "https://www.janes.com/defence-intelligence-insights/defence-news/c4isr/brazilian-army-picks-mbda-for-medium-range-gbad-system-project",
+      "herausgeber": "Janes",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2026-01-22",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "en",
+      "belegstelle": "Army announcement of 9 January: 'The Brazilian Army has selected MBDA Enhanced Modular Air Defence Solutions (EMADS)'; guideline 'formally approved by the Army High Staff on 22 December 2025'; 'Brazil seeks to acquire three batteries of the EMADS system through a government-to-government deal'; 'A contract is yet to be signed'."
+    },
+    {
+      "qid": "MBD-Q57",
+      "titel": "Força avança em compra de defesa antiaérea; Itália deve fornecer sistema",
+      "url": "https://www.cnnbrasil.com.br/economia/investimentos/forca-avanca-em-compra-de-defesa-antiaerea-italia-deve-fornecer-sistema/",
+      "herausgeber": "CNN Brasil",
+      "quellentyp": "medien",
+      "stufe_einzeln": 4,
+      "datum": "2025-12-25",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "pt",
+      "belegstelle": "Negócio deve ser fechado em 2026 por até R$ 3,4 bilhões; chefe do EME assinou as 'diretrizes de obtenção'; favorecem a MBDA (Emads); modelo governo a governo com a Itália; duas baterias, cada uma com 96 mísseis, em três localidades (Jundiaí, Brasília, Norte)."
+    },
+    {
+      "qid": "MBD-Q58",
+      "titel": "Disputa por sistema de defesa antiaérea de quase R$ 4 bilhões do Exército Brasileiro pode mudar de rumo após proposta dos Emirados Árabes Unidos",
+      "url": "https://www.sociedademilitar.com.br/2026/11/disputa-por-sistema-de-defesa-antiaerea-de-quase-r-4-bilhoes-do-exercito-brasileiro-pode-mudar-de-rumo-apos-proposta-dos-emirados-arabes-unidos-ganhar-forca-em-brasilia-afch.html",
+      "herausgeber": "Revista Sociedade Militar",
+      "quellentyp": "medien",
+      "stufe_einzeln": 5,
+      "datum": "2026-11-25",
+      "abgerufen": "2026-12-03",
+      "geoeffnet": true,
+      "sprache": "pt",
+      "belegstelle": "Kein Vertrag unterzeichnet; 'Ainda não existe confirmação oficial de que a escolha tenha sido alterada'; 20.05.2026 Delegation der italienischen Rüstungsdirektion in Brasília zu EMADS; EDGE (VAE) Absichtserklärung 13.10.2026 mit VAE-Verteidigungsministerium, EME und IMBEL; Struktur: seis lançadores, 48 mísseis operacionais e 12 para treinamento."
     }
   ],
   "luecken": [
-    "Zwischenstand: UK, Polen, Italien erfasst; Brasilien und weitere Exporte offen"
+    "Zwischenstand: UK, Polen, Italien, Brasilien erfasst; weitere Exporte offen"
   ]
 }
