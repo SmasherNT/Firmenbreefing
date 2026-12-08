@@ -126,6 +126,8 @@ Jede Faktenphase (firmenbasis, person, portfolio, cluster, markt, je Fokus
 wesentlich Neues brachte → `fertig`. Bringt eine Runde nichts Neues, sofort
 `fertig`. Erst dann das nächste Modul. Die Interpretation kommt zuletzt, ohne
 Vertiefungsrunden. `stand` nennt den nächsten Schritt.
+Ob die Runden in getrennten Antworten (Nutzer schreibt „weiter“) oder ohne Pause
+alle in einer Antwort laufen, legen die Instructions des Agenten fest.
 
 ## Mindestregeln und Ausnahmen
 

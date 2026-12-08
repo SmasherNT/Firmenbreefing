@@ -6,7 +6,7 @@ Automatisch erzeugt von tools/build.py. Nicht von Hand ändern.
 
 | Datei | Größe | SHA-256 (gekürzt) |
 |---|---|---|
-| skills/briefing-grundlagen.zip | 27616 Bytes | bfae6c31d99fc9d1 |
+| skills/briefing-grundlagen.zip | 27690 Bytes | d442b18124becb3c |
 | skills/firmenbasis-person.zip | 2377 Bytes | 85f5b579e9cc76d3 |
 | skills/portfolio.zip | 3387 Bytes | db9a56b0900f88ca |
 | skills/cluster.zip | 3975 Bytes | 6e2196ecf1352752 |
@@ -18,8 +18,8 @@ Automatisch erzeugt von tools/build.py. Nicht von Hand ändern.
 
 | Datei | Größe | SHA-256 (gekürzt) |
 |---|---|---|
-| skills/briefing-grundlagen.zip | 27616 Bytes | bfae6c31d99fc9d1 |
-| skills/pruefung-vertiefung.zip | 5984 Bytes | 3afd7a3648647747 |
+| skills/briefing-grundlagen.zip | 27690 Bytes | d442b18124becb3c |
+| skills/pruefung-vertiefung.zip | 6025 Bytes | f9ca6d1f3903694f |
 | skills/firmenbasis-person.zip | 2377 Bytes | 85f5b579e9cc76d3 |
 | skills/portfolio.zip | 3387 Bytes | db9a56b0900f88ca |
 | skills/cluster.zip | 3975 Bytes | 6e2196ecf1352752 |

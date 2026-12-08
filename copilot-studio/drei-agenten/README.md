@@ -15,11 +15,22 @@ Quellenregister und nach einer Prüfung Prüfbericht mit Änderungsprotokoll.
 
 Einrichtung Schritt für Schritt: ANLEITUNG.md. Grafik: architektur.png.
 
+## Zwei Fassungen
+
+| Paket | Ablauf |
+|---|---|
+| dist/firmenbriefing-drei-agenten.zip | Recherche Modul für Modul in vielen Runden, jeweils mit „weiter“ |
+| dist/firmenbriefing-ein-durchlauf.zip | Jeder Agent erledigt seinen Auftrag in einer Antwort: Recherche, Prüfung, HTML je ein Durchlauf, ohne „weiter“. Anleitung: ANLEITUNG-EIN-DURCHLAUF.md |
+
+Beide nutzen dieselben Skills und denselben HTML-Agenten; nur die Instructions von
+Recherche und Prüfung unterscheiden sich (agenten/ bzw. agenten-ein-durchlauf/).
+
 ## Dateien
 
 | Pfad | Inhalt |
 |---|---|
 | agenten/ | Instructions und Einstellungen je Agent |
+| agenten-ein-durchlauf/ | Instructions und Einstellungen für Recherche und Prüfung in der Ein-Durchlauf-Fassung |
 | skills/ | Quellordner der neun Skills |
 | skills/briefing-grundlagen/scripts/briefing.py | Zusammenführen, Validieren, Mindestregeln, Prüfung auswerten, Excel |
 | skills/briefing-html/scripts/briefing_html.py | Seitenzusammenbau; nutzt die Claude-Bausteine *-html.py und die eingebetteten Vorlagen in vorlagen.py |

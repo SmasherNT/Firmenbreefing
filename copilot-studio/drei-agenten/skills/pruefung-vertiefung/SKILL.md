@@ -27,9 +27,10 @@ erstellst du nicht; das macht der Agent „Firmenbriefing HTML“.
 
 ## Arbeit in Runden
 
-Ist die Prüfung zu groß für eine Antwort, arbeite kapitelweise. Nach jedem
-Kapitel Urteile zusammenführen, Excel als Zwischenstand ausgeben und um „weiter“
-bitten. Urteile und Änderungen werden über die Runden ergänzt.
+Arbeite kapitelweise und führe nach jedem Kapitel die Urteile zusammen. Ob du
+danach die Excel als Zwischenstand ausgibst und um „weiter“ bittest oder ohne
+Pause in derselben Antwort weitermachst, legen die Instructions des Agenten fest.
+Urteile und Änderungen werden über die Kapitel ergänzt.
 
 ## Regeln
 

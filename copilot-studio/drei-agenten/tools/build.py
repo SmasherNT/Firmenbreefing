@@ -37,6 +37,48 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 IGNORIEREN = ("__pycache__", ".pyc", ".DS_Store")
 
 
+# Zwei Fassungen mit denselben Skills: die bisherige mit „weiter“-Runden und die Ein-Durchlauf-Fassung,
+# in der Recherche und Prüfung den ganzen Auftrag in einer Antwort erledigen. Die HTML ist in beiden gleich.
+FASSUNGEN = {
+    "firmenbriefing-drei-agenten.zip": {"wurzel": "firmenbriefing-drei-agenten", "ordner": "agenten",
+                                        "anleitung": "ANLEITUNG.md"},
+    "firmenbriefing-ein-durchlauf.zip": {"wurzel": "firmenbriefing-ein-durchlauf", "ordner": "agenten-ein-durchlauf",
+                                         "anleitung": "ANLEITUNG-EIN-DURCHLAUF.md"},
+}
+
+
+def instructions_pfad(fassung, agent, datei):
+    """Instructions/Einstellungen der Fassung; fehlt ein Agent dort (HTML), gilt die bisherige Datei."""
+    pfad = os.path.join(BASIS, fassung["ordner"], agent, datei)
+    return pfad if os.path.exists(pfad) else os.path.join(BASIS, "agenten", agent, datei)
+
+
+def gesamtpaket(fassung, pakete):
+    w = fassung["wurzel"]
+    gesamt = [(os.path.join(BASIS, q), w + "/" + z) for q, z in (
+        ("README.md", "README.md"), (fassung["anleitung"], "ANLEITUNG.md"), ("architektur.png", "architektur.png"),
+        ("machbarkeitstest/README.md", "machbarkeitstest/README.md"), ("machbarkeitstest/testprotokoll.md", "machbarkeitstest/testprotokoll.md"))
+        if os.path.exists(os.path.join(BASIS, q))]
+    for agent in AGENTEN:
+        for datei, ziel in (("instructions.md", "%s-instructions.md" % agent), ("agent.md", "%s-einstellungen.md" % agent)):
+            gesamt.append((instructions_pfad(fassung, agent, datei), "%s/agenten/%s/%s" % (w, agent, ziel)))
+    puffer = io.BytesIO()
+    with zipfile.ZipFile(puffer, "w", zipfile.ZIP_DEFLATED) as z:
+        def schreibe(name, inhalt):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, inhalt)
+        for pfad, name in gesamt:
+            with open(pfad, "rb") as f:
+                schreibe(name, f.read())
+        for name, inhalt in sorted(pakete.items()):
+            if name.endswith(".zip") and name not in FASSUNGEN:
+                schreibe(w + "/" + name, inhalt)
+        schreibe(w + "/paket.md", pakete["paket.md"])
+    return puffer.getvalue()
+
+
 def dateien(ordner):
     for wurzel, dirs, files in os.walk(ordner):
         dirs[:] = sorted(d for d in dirs if d not in IGNORIEREN)
@@ -147,11 +189,12 @@ def bauen():
         n = sum(len(list(dateien(os.path.join(BASIS, "skills", s)))) for s in liste if s in skills)
         if n > GRENZEN["dateien_je_agent"]:
             fehler.append("%s: %d Dateien in allen Skills, erlaubt 350" % (agent, n))
-        text = open(os.path.join(BASIS, "agenten", agent, "instructions.md"), encoding="utf-8").read()
-        if len(text) > GRENZEN["instructions_zeichen"]:
-            fehler.append("%s: Instructions haben %d Zeichen, erlaubt 8000" % (agent, len(text)))
+        for fassung in FASSUNGEN.values():
+            text = open(instructions_pfad(fassung, agent, "instructions.md"), encoding="utf-8").read()
+            if len(text) > GRENZEN["instructions_zeichen"]:
+                fehler.append("%s (%s): Instructions haben %d Zeichen, erlaubt 8000" % (agent, fassung["ordner"], len(text)))
     for name, daten in pakete.items():
-        if len(daten) > GRENZEN["zip_bytes"] and not name.startswith("firmenbriefing-drei-agenten"):
+        if len(daten) > GRENZEN["zip_bytes"] and name not in FASSUNGEN:
             fehler.append("%s größer als 10 MB" % name)
     zeilen = ["# Pakete zum Hochladen", "", "Automatisch erzeugt von tools/build.py. Nicht von Hand ändern.", ""]
     for agent, liste in AGENTEN.items():
@@ -164,29 +207,9 @@ def bauen():
     zeilen += ["## Machbarkeitstest", "", "| Datei | Größe | SHA-256 (gekürzt) |", "|---|---|---|",
                "| machbarkeitstest/briefing-machbarkeit.zip | %d Bytes | %s |" % (len(d), hashlib.sha256(d).hexdigest()[:16]), ""]
     pakete["paket.md"] = "\n".join(zeilen).encode("utf-8")
-    # Gesamtpaket: alles, was der Nutzer zum Einrichten braucht, in einer Datei.
-    gesamt = [(os.path.join(BASIS, q), "firmenbriefing-drei-agenten/" + z) for q, z in (
-        ("README.md", "README.md"), ("ANLEITUNG.md", "ANLEITUNG.md"), ("architektur.png", "architektur.png"),
-        ("machbarkeitstest/README.md", "machbarkeitstest/README.md"), ("machbarkeitstest/testprotokoll.md", "machbarkeitstest/testprotokoll.md"))
-        if os.path.exists(os.path.join(BASIS, q))]
-    for agent in AGENTEN:
-        for datei, ziel in (("instructions.md", "%s-instructions.md" % agent), ("agent.md", "%s-einstellungen.md" % agent)):
-            gesamt.append((os.path.join(BASIS, "agenten", agent, datei), "firmenbriefing-drei-agenten/agenten/%s/%s" % (agent, ziel)))
-    puffer = io.BytesIO()
-    with zipfile.ZipFile(puffer, "w", zipfile.ZIP_DEFLATED) as z:
-        def schreibe(name, inhalt):
-            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            info.external_attr = 0o644 << 16
-            info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, inhalt)
-        for pfad, name in gesamt:
-            with open(pfad, "rb") as f:
-                schreibe(name, f.read())
-        for name, inhalt in sorted(pakete.items()):
-            if name.endswith(".zip"):
-                schreibe("firmenbriefing-drei-agenten/" + name, inhalt)
-        schreibe("firmenbriefing-drei-agenten/paket.md", pakete["paket.md"])
-    pakete["firmenbriefing-drei-agenten.zip"] = puffer.getvalue()
+    # Gesamtpakete: je Fassung alles, was der Nutzer zum Einrichten braucht, in einer Datei.
+    for zipname, fassung in FASSUNGEN.items():
+        pakete[zipname] = gesamtpaket(fassung, pakete)
     return fehler, pakete
 
 
@@ -219,7 +242,7 @@ def main():
         with open(ziel, "wb") as f:
             f.write(daten)
     print("%d Dateien nach dist/ geschrieben" % len(pakete))
-    print("Gesamtpaket: dist/firmenbriefing-drei-agenten.zip")
+    print("Gesamtpakete: " + ", ".join("dist/" + n for n in FASSUNGEN))
     return 0
 
 
