@@ -9,6 +9,7 @@ nur blockierende Mehrdeutigkeit klären. „Auch“ setzt keinen Vorgängerlauf 
 | Auftrag | Verbindlicher Ablauf |
 |---|---|
 | Vollständige HTML | company-briefing → facts-briefing → interpretation-briefing → briefing-output |
+| Vollständige HTML in drei Durchgängen | durchgang-1-recherche → durchgang-2-pruefung → durchgang-3-html; je Start ohne Zwischenstopp; references/drei-durchgaenge.md |
 | Nur Faktenbasis/Faktenagenten-Test | facts-briefing; mode=facts-v2; references/faktenphase.md |
 | Vorhandene Fakten interpretieren | interpretation-briefing; mode=interpret-v2; references/interpretationsphase.md |
 | Einzelmodule/Teilanalysen/Modultests | module-briefing und module-contractor; references/modultest.md |
