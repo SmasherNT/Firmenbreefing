@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Firmenbriefing in Claude Code: Agentenaufbau</title><style>
+:root{--main:#111827;--f:#1d4ed8;--fbg:#dbeafe;--r:#b45309;--rbg:#fef3c7;--i:#7c3aed;--ibg:#ede9fe;--h:#047857;--hbg:#d1fae5;--loc:#475569;--locbg:#f1f5f9;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:"DejaVu Sans",Arial,sans-serif;color:#1f2937;background:#fff}
+#c{width:1500px;padding:30px 36px 28px}
+h1{margin:0 0 4px;font-size:26px}.sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.row{display:flex;gap:16px;align-items:stretch}
+.phase{display:flex;gap:16px;align-items:stretch}
+.lbl{width:150px;flex:none;border-radius:10px;padding:10px 12px;font-weight:bold;font-size:14px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.lbl small{font-weight:normal;font-size:11.5px;opacity:.9;margin-top:4px;line-height:1.35}
+.box{border:2px solid #9ca3af;border-radius:10px;padding:10px 12px;background:#fff;flex:1;min-width:0}
+.t{font-weight:bold;font-size:14.5px;margin-bottom:4px}.d{font-size:12px;line-height:1.45;color:#374151}
+.m{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#fff;border:1px solid #cbd5e1;margin:5px 4px 0 0}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:11.5px}
+.f .box{border-color:var(--f);background:var(--fbg)}.f .lbl{background:var(--f)}
+.r .box{border-color:var(--r);background:var(--rbg)}.r .lbl{background:var(--r)}
+.i .box{border-color:var(--i);background:var(--ibg)}.i .lbl{background:var(--i)}
+.h .box{border-color:var(--h);background:var(--hbg)}.h .lbl{background:var(--h)}
+.loc{border-color:var(--loc)!important;background:var(--locbg)!important;border-style:dashed!important}
+.main{border-color:var(--main);border-width:3px}
+.arrow{text-align:center;color:#6b7280;font-size:20px;line-height:24px;margin:2px 0 2px 166px}
+.arrow span{font-size:12px;margin-left:8px;vertical-align:middle}
+.back{font-size:12px;color:#b91c1c;margin:4px 0 0 166px}
+.legend{margin-top:18px;display:flex;gap:18px;font-size:12.5px;color:#374151;border-top:1px solid #e5e7eb;padding-top:10px;flex-wrap:wrap}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+</style></head><body><div id="c">
+<h1>Firmenbriefing in Claude Code: Aufbau der Agenten</h1>
+<div class="sub">Ordner in Claude Code öffnen, Auftrag schreiben. Der Hauptagent steuert alles; jede Rolle arbeitet in eigenem Kontext und schreibt nur ihre eigenen Dateien. Ergebnis: runs/&lt;Lauf&gt;/output/briefing.html und abnahme.md.</div>
+
+<div class="row">
+ <div class="box" style="flex:0 0 360px"><div class="t">Nutzer</div><div class="d">„Erstelle ein vollständiges HTML-Briefing zu [Firma]. Fokusthema: [Thema]. Gesprächspartner: [Name], [Position].“</div></div>
+ <div class="box main"><div class="t">Hauptagent · Skill company-briefing</div><div class="d">Liest CLAUDE.md, legt runs/&lt;Lauf&gt;/input/auftrag.md und das Manifest an, startet die Rollen, führt Ergebnisse lokal zusammen, schreibt Checkpoints für die Wiederaufnahme und erzeugt die HTML per Skript. Erstellt selbst keine Fakten und keine Bewertungen.</div><span class="m">Opus 5.5 · Medium</span><span class="m mono">.claude/settings.json</span></div>
+</div>
+<div class="arrow">▼<span>Schritt 1: Fakten, parallel</span></div>
+
+<div class="phase f">
+ <div class="lbl">1 · Fakten<small>Websuche, Quellen lesen, Claims mit Belegstelle</small></div>
+ <div class="box"><div class="t">company-context-analyst</div><div class="d">Firmenbasis, aktuelle Entwicklungen (4 Monate), berufliches Profil des Gesprächspartners · T/H-Claims</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box"><div class="t">portfolio-analyst</div><div class="d">Alle Geschäftsfelder und Produkte, belegter Status, regionale Präsenz · P-Claims</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box"><div class="t">cluster-analyst</div><div class="d">Eigentum, Töchter, JVs, Kunden, Partner, Netzwerk, Geschäftsberichte · C-Claims</div><span class="m">Opus 5.5 · High</span></div>
+ <div class="box"><div class="t">market-facts-analyst</div><div class="d">Länder, Markt, Wettbewerber nach vorher festgelegtem Vergleichsplan · M-Claims</div><span class="m">Opus 5.5 · High</span></div>
+ <div class="box"><div class="t">focus-analyst · je Fokusthema einer</div><div class="d">Neutrales Themen-/Marktbriefing: Grundlagen, Kennzahlen, Akteure, Timeline · F-Claims</div><span class="m">Sonnet 5.5 · Medium</span></div>
+</div>
+<div class="arrow">▼<span>lokal: prepare-facts.py bündelt alles zum Prüfpaket · source-cache.py hält die gelesenen Quellen</span></div>
+
+<div class="phase r">
+ <div class="lbl">2 · Basis-Review<small>Fakten gegen Originalquellen</small></div>
+ <div class="box"><div class="t">source-document-reviewer · bis zu 3 parallel</div><div class="d">Jede Quelle genau einem Prüfer zugeteilt (review-shards.py). Liest das Original und urteilt je Claim: geprüft, Korrektur, offen.</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box"><div class="t">source-reviewer · Leitprüfung</div><div class="d">Quervergleich, Abdeckung, Zuordnungen, A/B-Prüftiefe; gibt frei oder schickt Korrekturen an die zuständige Faktenrolle.</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box loc"><div class="t">lokal</div><div class="d"><span class="mono">review-shards.py merge</span> + <span class="mono">stamp-review.py</span> → review-basis.md</div></div>
+</div>
+<div class="back">↺ Korrekturen zurück an die Faktenrolle, höchstens zwei Runden; danach blockiert der Lauf statt fehlerhaft auszugeben.</div>
+<div class="arrow">▼<span>nur freigegebene A-Fakten gehen weiter</span></div>
+
+<div class="phase i">
+ <div class="lbl">3 · Interpretation<small>keine Webrecherche</small></div>
+ <div class="box"><div class="t">positioning-analyst</div><div class="d">Executive Summary, Highlights, Capability Matrix, Portfolio-Reife, regionale Präsenz (1–5), Keyfacts je Modul · I-Claims</div><span class="m">Opus 5.5 · High</span></div>
+ <div class="box"><div class="t">swot-analyst</div><div class="d">SWOT aus geprüften Fakten und Positionierung, drei belegte Punkte je Quadrant · S-Claims</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box loc"><div class="t">lokal</div><div class="d"><span class="mono">check-interpretation.py</span> prüft Bezüge und Fingerprints mechanisch</div></div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="phase r">
+ <div class="lbl">4 · Schluss-Review<small>Ableitungen und neue Fakten</small></div>
+ <div class="box"><div class="t">source-document-reviewer · nur bei neuen Quellen</div><div class="d">Unveränderte geprüfte Fakten werden übernommen, nicht neu gelesen.</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box"><div class="t">source-reviewer · Leitprüfung</div><div class="d">Prüft jede I-/S-Aussage gegen ihre Faktenbasis; Korrekturen an Positionierung bzw. SWOT.</div><span class="m">Sonnet 5.5 · Medium</span></div>
+ <div class="box loc"><div class="t">lokal</div><div class="d">→ review-final.md</div></div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="phase h">
+ <div class="lbl">5 · HTML<small>Skript, kein Modell</small></div>
+ <div class="box loc" style="flex:2"><div class="t">render-briefing.py --full</div><div class="d">Feste Vorlage: Überblick (Summary, Portfolio-Reife, Netzwerk, Präsenz, Capability Matrix, SWOT) · Gesprächspartner · je Fokusthema eine Seite · Quellen und Prüfbericht. Danach Browser-, Link- und Druckprüfung.</div></div>
+ <div class="box"><div class="t">Ergebnis</div><div class="d"><span class="mono">runs/&lt;Lauf&gt;/output/briefing.html</span><br><span class="mono">runs/&lt;Lauf&gt;/output/abnahme.md</span></div></div>
+</div>
+
+<div class="legend">
+ <span><b style="background:var(--f)"></b>Recherche-Agenten</span>
+ <span><b style="background:var(--r)"></b>Prüf-Agenten</span>
+ <span><b style="background:var(--i)"></b>Interpretations-Agenten</span>
+ <span><b style="background:var(--locbg);border:1px dashed var(--loc)"></b>lokale Python-Skripte</span>
+ <span>Außerhalb des Vollbriefings: module-contractor (Sonnet 5.5 · Medium) für Einzelmodul-Tests.</span>
+ <span>Unterbrochen? resume-run.py setzt am geprüften Checkpoint fort.</span>
+</div>
+</div></body></html>
